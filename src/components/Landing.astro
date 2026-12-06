@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Offer from './Offer.astro';
+import Process from './Process.astro';
+import Types from './Types.astro';
+import Faq from './Faq.astro';
+import Contact from './Contact.astro';
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang];
+const skip = t.lang === 'en' ? 'Skip to content' : 'Lewati ke konten';
+---
+
+<Base t={t}>
+  <a class="skip-link" href="#main">{skip}</a>
+  <Nav t={t} />
+  <main id="main">
+    <div class="sheet">
+      <Hero t={t} />
+      <Offer t={t} />
+      <Process t={t} />
+      <Types t={t} />
+      <Faq t={t} />
+    </div>
+    <Contact t={t} />
+  </main>
+</Base>

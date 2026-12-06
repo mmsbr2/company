@@ -1,0 +1,203 @@
+---
+import Folio from './Folio.astro';
+import Icon from './Icon.astro';
+import type { Content } from '../i18n/content';
+import { photos, type PhotoKey } from '../data/photos';
+
+interface Props {
+  t: Content;
+}
+const { t } = Astro.props;
+---
+
+<section class="section types" id="work" aria-labelledby="types-title">
+  <div class="wrap">
+    <div class="head title-row">
+      <h2 class="display h2" id="types-title">{t.types.title[0]}<br />{t.types.title[1]}</h2>
+      <Folio text={t.types.folioRight} />
+    </div>
+
+    <ul class="list">
+      {
+        t.types.items.map((item) => {
+          const p = photos[item.photo as PhotoKey];
+          return (
+            <li class="item">
+              <a class="tile" href={`/work/${item.photo}/`}>
+                <img
+                  src={p.src}
+                  srcset={p.srcset}
+                  sizes="(max-width: 64rem) 50vw, 22rem"
+                  alt={item.alt}
+                  width="640"
+                  height="589"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="tag">{t.types.tag}</span>
+                <p class="goal"><span>{item.goal}</span></p>
+                <h3 class="name"><span>{item.name}</span></h3>
+                <p class="sub"><span>{item.sub}</span></p>
+              </a>
+              <p class="small muted desc">{item.text}</p>
+              <a class="open small" href={`/work/${item.photo}/`}>
+                {t.types.open}
+                <Icon name="arrow-up-right" />
+                <span class="sr-only">: {item.name}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .title-row {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .desc {
+    max-width: 32ch;
+    margin-top: 1.1rem;
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .open :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .item:hover .open {
+    text-decoration: underline;
+  }
+
+  .item:hover .open :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .tile {
+    display: block;
+    text-decoration: none;
+    position: relative;
+    aspect-ratio: 1 / 0.92;
+    overflow: hidden;
+    container-type: inline-size;
+    background: var(--ink);
+    color: var(--ground-raised);
+  }
+
+  .tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  .item:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Labels sit on ink knockouts so they stay legible on any photo. */
+  .goal span,
+  .name span,
+  .sub span {
+    padding: 0.08em 0.3em;
+    background: var(--ink);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .tag,
+  .goal,
+  .name,
+  .sub {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .tag {
+    top: 7cqi;
+    left: 7cqi;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--kunyit);
+    color: var(--ink);
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+  }
+
+  .goal {
+    top: 6.5cqi;
+    right: calc(7cqi - 0.3em);
+    max-width: 55%;
+    text-align: right;
+    font-size: clamp(0.875rem, 7cqi, 1.125rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .name {
+    left: calc(7cqi - 0.3em);
+    right: 7cqi;
+    bottom: 14cqi;
+    font-size: clamp(0.9375rem, 8.5cqi, 1.375rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .sub {
+    left: calc(7cqi - 0.3em);
+    bottom: 6cqi;
+    font-size: 0.6875rem;
+    font-weight: 550;
+  }
+
+  @media (max-width: 63.99rem) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 3rem;
+    }
+  }
+
+  @media (max-width: 29.99rem) {
+    .list {
+      column-gap: 0.75rem;
+      row-gap: 2rem;
+    }
+
+    .goal {
+      top: auto;
+      bottom: 26cqi;
+      left: calc(7cqi - 0.3em);
+      right: auto;
+      max-width: none;
+      text-align: left;
+    }
+
+    .desc {
+      font-size: 0.8125rem;
+    }
+  }
+</style>

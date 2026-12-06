@@ -1,0 +1,303 @@
+---
+// Shell for the fictional sample sites under /work/. Every page carries a
+// visible "sample" bar so no visitor mistakes it for a real business.
+import '@fontsource-variable/geist';
+import { site, whatsappLink } from '../data/site';
+
+interface Props {
+  title: string;
+  business: string;
+  description: string;
+  themeColor: string;
+}
+const { title, business, description, themeColor } = Astro.props;
+const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a website like this.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Sample site by {site.name}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
+  </head>
+  <body>
+    <div class="sample-bar" role="note">
+      <a class="back" href="/#work">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+        <span>Lontar<span class="dot">.</span></span>
+      </a>
+      <p><strong>Sample site.</strong> {business} is a fictional business. Photos are stock; prices and details are made up.</p>
+      <a class="get" href={whatsappLink(waText)} target="_blank" rel="noopener">Get one like this</a>
+    </div>
+
+    <slot />
+
+    <div class="sample-toast" role="status" aria-live="polite" data-sample-toast hidden>
+      <p>
+        <strong>This is a sample.</strong> On a real {business} site this goes straight to the owner's WhatsApp.
+      </p>
+      <a href={whatsappLink(waText)} target="_blank" rel="noopener">Build mine with Lontar</a>
+      <button type="button" data-sample-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <style is:global>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      figure,
+      dl,
+      dd {
+        margin: 0;
+      }
+
+      ul,
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+
+      img,
+      svg {
+        display: block;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+    </style>
+
+    <style>
+      .sample-bar {
+        position: relative;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 2.5rem;
+        padding: 0.4rem 1rem;
+        background: #121211;
+        color: #f4f4f1;
+        font-size: 0.8125rem;
+        line-height: 1.35;
+      }
+
+      .sample-bar p {
+        flex: 1;
+        color: #c9c9c4;
+      }
+
+      .sample-bar strong {
+        color: #f4f4f1;
+        font-weight: 600;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .back svg {
+        width: 1rem;
+        height: 1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .dot {
+        color: #ffb300;
+      }
+
+      .get {
+        flex: none;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        background: #ffb300;
+        color: #121211;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .sample-bar :focus-visible {
+        outline-color: #ffb300;
+      }
+
+      @media (max-width: 40rem) {
+        .sample-bar p {
+          display: none;
+        }
+
+        .back {
+          margin-right: auto;
+        }
+
+        .back::after {
+          content: 'Sample site';
+          margin-left: 0.5rem;
+          color: #c9c9c4;
+          font-weight: 500;
+          letter-spacing: 0;
+        }
+      }
+
+      .sample-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1rem;
+        z-index: 70;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: min(36rem, calc(100% - 2rem));
+        padding: 0.9rem 0.9rem 0.9rem 1.2rem;
+        border-radius: 1rem;
+        background: #121211;
+        color: #f4f4f1;
+        font-size: 0.9375rem;
+        box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.5);
+        transform: translateX(-50%);
+      }
+
+      .sample-toast[hidden] {
+        display: none;
+      }
+
+      .sample-toast p {
+        flex: 1;
+        color: #c9c9c4;
+      }
+
+      .sample-toast strong {
+        color: #f4f4f1;
+      }
+
+      .sample-toast a {
+        flex: none;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        background: #ffb300;
+        color: #121211;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .sample-toast button {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: 50%;
+        background: #2a2a28;
+        cursor: pointer;
+      }
+
+      .sample-toast button svg {
+        width: 1rem;
+        height: 1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+
+      @media (max-width: 30rem) {
+        .sample-toast {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+
+    <script>
+      // Any form or button marked data-sample-action shows the "this is a sample" toast
+      // instead of pretending to send anything.
+      const toast = document.querySelector<HTMLElement>('[data-sample-toast]');
+      const close = toast?.querySelector<HTMLButtonElement>('[data-sample-close]');
+      let timer: number | undefined;
+
+      const show = () => {
+        if (!toast) return;
+        toast.hidden = false;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => (toast.hidden = true), 9000);
+      };
+
+      document.addEventListener('submit', (e) => {
+        const form = e.target as HTMLElement;
+        if (form.matches('[data-sample-action]')) {
+          e.preventDefault();
+          show();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest('a[data-sample-action], button[data-sample-action]');
+        if (el) {
+          e.preventDefault();
+          show();
+        }
+      });
+      close?.addEventListener('click', () => {
+        if (toast) toast.hidden = true;
+      });
+    </script>
+  </body>
+</html>

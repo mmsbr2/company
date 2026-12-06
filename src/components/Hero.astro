@@ -1,0 +1,359 @@
+---
+import Icon from './Icon.astro';
+import type { Content } from '../i18n/content';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+  t: Content;
+}
+const { t } = Astro.props;
+const otherHref = t.lang === 'en' ? '/id/' : '/';
+const otherLang = t.lang === 'en' ? 'id' : 'en';
+---
+
+<section class="hero" id="studio" aria-labelledby="hero-title">
+  <p class="watermark hero-mark" aria-hidden="true">lontar</p>
+
+  <div class="top">
+    <p class="lang small">
+      <span class="current" aria-current="true">{t.lang.toUpperCase()}</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={otherHref} hreflang={otherLang} lang={otherLang}>
+        <span aria-hidden="true">{otherLang.toUpperCase()}</span>
+        <span class="sr-only">{t.nav.switchLabel}</span>
+      </a>
+    </p>
+    <p class="blurb small">{t.hero.blurb}</p>
+  </div>
+
+  <div class="main">
+    <h1 class="display headline" id="hero-title">
+      {
+        t.hero.lines.map((line, i) => (
+          <span class="line" style={`--i:${i}`}>
+            <span>{line}</span>
+          </span>
+        ))
+      }
+    </h1>
+
+    <a class="action" href={whatsappLink(t.waMessage)} target="_blank" rel="noopener">
+      <span class="action-dot"><Icon name="arrow-right" /></span>
+      <span class="action-label">{t.hero.cta}</span>
+    </a>
+  </div>
+
+  <aside class="leaf" aria-label="Lontar Studio">
+    <p class="leaf-name">Lontar Studio</p>
+    <p class="leaf-text small">{t.hero.cardText}</p>
+    <p class="leaf-strong small">{t.hero.cardStrong}</p>
+    <a class="leaf-link small" href="#offer">
+      {t.hero.cardLink}
+      <Icon name="arrow-right" />
+    </a>
+  </aside>
+
+  <div class="foot small">
+    <p class="foot-left">
+      <span class="foot-label">{t.hero.footLeftLabel}</span>
+      <span class="foot-place">{t.hero.footLeft}</span>
+    </p>
+    <p class="foot-right">{t.hero.footRight[0]}<br />{t.hero.footRight[1]}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(15rem, 19rem) 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'top top'
+      'leaf main'
+      'leaf foot';
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    min-height: calc(100svh - var(--sheet-inset));
+    padding: clamp(1.25rem, 2.4vw, 2rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+    isolation: isolate;
+  }
+
+  .hero-mark {
+    left: 18%;
+    bottom: -0.16em;
+    font-size: clamp(9rem, 31vw, 34rem);
+    color: rgb(18 18 17 / 0.055);
+  }
+
+  .top {
+    grid-area: top;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    min-height: 3.5rem;
+  }
+
+  .lang {
+    display: flex;
+    gap: 0.4rem;
+    padding-top: 0.6rem;
+    font-weight: 600;
+  }
+
+  .lang a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .lang a:hover {
+    color: var(--ink);
+  }
+
+  .sep {
+    color: var(--rule);
+  }
+
+  .blurb {
+    max-width: 17rem;
+    padding-top: clamp(3.25rem, 5vw, 4rem);
+    text-align: right;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding-block: clamp(1rem, 3vw, 2rem);
+  }
+
+  .headline {
+    font-size: clamp(3rem, 8.4vw, 7.75rem);
+    line-height: 0.9;
+    text-align: right;
+  }
+
+  .line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.04em;
+  }
+
+  .line > span {
+    display: block;
+  }
+
+  :global(html.motion) .line > span {
+    animation: rise 1.1s var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .action-dot {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ground-raised);
+    transition:
+      transform 0.5s var(--ease-out),
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .action-dot :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .action:hover .action-dot {
+    background: var(--kunyit);
+    color: var(--ink);
+    transform: rotate(-45deg);
+  }
+
+  .action:hover .action-label {
+    text-decoration: underline;
+  }
+
+  /* The kunyit card, shaped like a lontar leaf with its binding hole. */
+  .leaf {
+    grid-area: leaf;
+    align-self: end;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: min(31rem, 64svh);
+    padding: 1.5rem 1.4rem 1.4rem;
+    background: var(--kunyit);
+    color: var(--ink);
+    /* Punched binding hole, like a lontar leaf, cut through to the ground. */
+    --hole: radial-gradient(circle 0.8rem at var(--hole-x, 50%) var(--hole-y, 62%), #0000 97%, #000 100%);
+    -webkit-mask: var(--hole);
+    mask: var(--hole);
+  }
+
+  .leaf-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .leaf-text {
+    max-width: 15rem;
+    font-size: 0.8125rem;
+  }
+
+  .leaf-strong {
+    max-width: 14rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+
+  .leaf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .leaf-link :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .leaf-link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .leaf :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .foot {
+    grid-area: foot;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .foot-left {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .foot-label {
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+
+  .foot-place {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .foot-right {
+    text-align: right;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 47.99rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto auto;
+      grid-template-areas:
+        'top'
+        'main'
+        'leaf'
+        'foot';
+      row-gap: 2rem;
+      min-height: 0;
+      padding-top: 5.5rem;
+    }
+
+    .hero-mark {
+      left: -0.04em;
+      bottom: auto;
+      top: 38%;
+      font-size: 46vw;
+    }
+
+    .top {
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 0;
+    }
+
+    .lang {
+      padding-top: 0;
+    }
+
+    .blurb {
+      max-width: 22rem;
+      padding-top: 0;
+      text-align: left;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    .main {
+      align-items: flex-start;
+      padding-block: 0;
+    }
+
+    .headline {
+      font-size: clamp(2.5rem, 12vw, 4.5rem);
+      text-align: left;
+    }
+
+    .leaf {
+      --hole-x: calc(100% - 2.5rem);
+      --hole-y: 50%;
+      min-height: 17rem;
+      padding-right: 4.5rem;
+    }
+
+    .leaf-text,
+    .leaf-strong {
+      max-width: 20rem;
+      font-size: 0.9375rem;
+    }
+
+    .leaf-link {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

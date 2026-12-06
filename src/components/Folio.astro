@@ -1,0 +1,30 @@
+---
+// Short note set on the same row as a section heading (right-aligned).
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<p class="note small">{text}</p>
+
+<style>
+  .note {
+    flex: none;
+    max-width: 16rem;
+    padding-top: 0.6rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-align: right;
+  }
+
+  :global(.on-night) .note {
+    color: var(--night-muted);
+  }
+
+  @media (max-width: 47.99rem) {
+    .note {
+      display: none;
+    }
+  }
+</style>

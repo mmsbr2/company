@@ -1,0 +1,334 @@
+---
+import Icon from './Icon.astro';
+import type { Content } from '../i18n/content';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+  t: Content;
+}
+const { t } = Astro.props;
+const links = [
+  { id: 'studio', label: t.nav.home },
+  { id: 'offer', label: t.nav.offer },
+  { id: 'process', label: t.nav.process },
+  { id: 'work', label: t.nav.types },
+  { id: 'faq', label: t.nav.faq },
+];
+---
+
+<header class="nav-shell">
+  <nav class="nav" aria-label="Main" data-nav>
+    <a class="wordmark" href="#studio">lontar<span aria-hidden="true">.</span><span class="sr-only"> Studio</span></a>
+    <ul class="links" id="nav-links" data-links>
+      <li class="indicator" aria-hidden="true" data-indicator></li>
+      {
+        links.map((l) => (
+          <li>
+            <a href={`#${l.id}`} data-link={l.id}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <button
+      class="menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-links"
+      data-menu
+      data-open-label={t.nav.menu}
+      data-close-label={t.nav.close}
+    >
+      <span data-menu-label>{t.nav.menu}</span>
+    </button>
+    <a class="cta" href={whatsappLink(t.waMessage)} target="_blank" rel="noopener">
+      {t.nav.cta}
+      <Icon name="arrow-up-right" />
+    </a>
+  </nav>
+</header>
+
+<style>
+  .nav-shell {
+    position: fixed;
+    inset: clamp(0.875rem, 1.6vw, 1.25rem) 0 auto;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    pointer-events: none;
+  }
+
+  .nav {
+    --nav-bg: var(--ground-raised);
+    --nav-text: var(--ink);
+    --nav-muted: var(--muted);
+    --nav-indicator: var(--ground);
+    --nav-ring: rgb(18 18 17 / 0.08);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem 0.3rem 0.3rem 1.1rem;
+    border-radius: 999px;
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    box-shadow:
+      0 0 0 1px var(--nav-ring),
+      0 6px 24px -10px rgb(18 18 17 / 0.25);
+    pointer-events: auto;
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .nav[data-theme='night'] {
+    --nav-bg: var(--night-raised);
+    --nav-text: var(--night-text);
+    --nav-muted: var(--night-muted);
+    --nav-indicator: var(--night-rule);
+    --nav-ring: rgb(255 255 255 / 0.06);
+  }
+
+  .wordmark {
+    margin-right: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+  }
+
+  .wordmark span[aria-hidden] {
+    color: var(--kunyit);
+  }
+
+  .links {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .links a {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    color: var(--nav-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .links a:hover,
+  .links a[aria-current='true'] {
+    color: var(--nav-text);
+  }
+
+  .indicator {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 2.1rem;
+    width: var(--w, 0);
+    border-radius: 999px;
+    background: var(--nav-indicator);
+    opacity: var(--o, 0);
+    transform: translate(var(--x, 0), -50%);
+    transition:
+      transform 0.55s var(--ease-out),
+      width 0.55s var(--ease-out),
+      opacity 0.3s ease,
+      background-color 0.45s ease;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.4rem;
+    padding: 0.55rem 0.9rem 0.55rem 1.05rem;
+    border-radius: 999px;
+    background: var(--kunyit);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease;
+  }
+
+  .cta:hover {
+    background: #ffc233;
+  }
+
+  .cta :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .menu-btn {
+    display: none;
+    padding: 0.55rem 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--nav-indicator);
+    font-size: 0.875rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+
+  .nav[data-theme='night'] :focus-visible {
+    outline-color: var(--kunyit);
+  }
+
+  @media (max-width: 47.99rem) {
+    .nav {
+      width: 100%;
+      max-width: 26rem;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      margin-right: auto;
+    }
+
+    .menu-btn {
+      display: block;
+    }
+
+    .indicator {
+      display: none;
+    }
+
+    .links {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.5rem;
+      border-radius: 1.25rem;
+      background: var(--nav-bg);
+      box-shadow:
+        0 0 0 1px var(--nav-ring),
+        0 16px 40px -16px rgb(18 18 17 / 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.35s var(--ease-out),
+        visibility 0s linear 0.35s;
+    }
+
+    .nav[data-open] .links {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition:
+        opacity 0.25s ease,
+        transform 0.35s var(--ease-out);
+    }
+
+    .links a {
+      padding: 0.85rem 1rem;
+      font-size: 1.0625rem;
+      color: var(--nav-text);
+    }
+
+    .links a[aria-current='true'] {
+      background: var(--nav-indicator);
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const list = nav?.querySelector<HTMLElement>('[data-links]');
+  const indicator = nav?.querySelector<HTMLElement>('[data-indicator]');
+  const menu = nav?.querySelector<HTMLButtonElement>('[data-menu]');
+  const menuLabel = menu?.querySelector<HTMLElement>('[data-menu-label]');
+  const links = [...(nav?.querySelectorAll<HTMLAnchorElement>('[data-link]') ?? [])];
+
+  if (nav && list && indicator && menu && menuLabel) {
+    let active: HTMLAnchorElement | undefined;
+
+    const placeIndicator = () => {
+      if (!active) {
+        indicator.style.setProperty('--o', '0');
+        return;
+      }
+      const listBox = list.getBoundingClientRect();
+      const box = active.getBoundingClientRect();
+      indicator.style.setProperty('--x', `${box.left - listBox.left}px`);
+      indicator.style.setProperty('--w', `${box.width}px`);
+      indicator.style.setProperty('--o', '1');
+    };
+
+    const setActive = (id: string) => {
+      active = links.find((l) => l.dataset.link === id);
+      links.forEach((l) => l.setAttribute('aria-current', String(l === active)));
+      placeIndicator();
+    };
+
+    // A section is active while it crosses the middle band of the viewport.
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    );
+    links.forEach((l) => {
+      const section = document.getElementById(l.dataset.link ?? '');
+      if (section) sectionObserver.observe(section);
+    });
+
+    // Invert the pill while a dark section sits under it.
+    const night = document.querySelectorAll('[data-night]');
+    const nightObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            nav.dataset.theme = 'night';
+            setActive('');
+          } else if (entry.boundingClientRect.top > 0) {
+            delete nav.dataset.theme;
+          }
+        }
+      },
+      { rootMargin: '0px 0px -94% 0px' },
+    );
+    night.forEach((el) => nightObserver.observe(el));
+
+    const setOpen = (open: boolean) => {
+      if (open) nav.dataset.open = '';
+      else delete nav.dataset.open;
+      menu.setAttribute('aria-expanded', String(open));
+      menuLabel.textContent = open ? menu.dataset.closeLabel! : menu.dataset.openLabel!;
+    };
+
+    menu.addEventListener('click', () => setOpen(!('open' in nav.dataset)));
+    links.forEach((l) => l.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && 'open' in nav.dataset) {
+        setOpen(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if ('open' in nav.dataset && !nav.contains(e.target as Node)) setOpen(false);
+    });
+
+    window.addEventListener('resize', placeIndicator, { passive: true });
+    document.fonts?.ready.then(placeIndicator);
+  }
+</script>

@@ -1,0 +1,201 @@
+---
+import Folio from './Folio.astro';
+import Icon from './Icon.astro';
+import type { Content } from '../i18n/content';
+
+interface Props {
+  t: Content;
+}
+const { t } = Astro.props;
+---
+
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="grid">
+      <h2 class="display title" id="process-title">
+        {t.process.title.map((w) => <span>{w}</span>)}
+      </h2>
+
+      <div class="body">
+        <div class="body-note"><Folio text={t.process.folioRight} /></div>
+        <ol class="steps">
+          {
+            t.process.steps.map((s, i) => (
+              <li class="step">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="step-title">{s.title}</h3>
+                <p class="step-text small muted">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="card">
+          <p class="arc" aria-label={`${t.process.cardFrom} → ${t.process.cardTo}, ${t.process.cardDays}`}>
+            <span aria-hidden="true">{t.process.cardFrom}</span>
+            <Icon name="arrow-right" class="arc-arrow" />
+            <span aria-hidden="true">{t.process.cardTo}</span>
+            <small aria-hidden="true">{t.process.cardDays}</small>
+          </p>
+          <ol class="mini">
+            {
+              t.process.cardSteps.map((s, i) => (
+                <li>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {s}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .title {
+    position: sticky;
+    top: 6.5rem;
+    font-size: clamp(3.5rem, 9.5vw, 8.5rem);
+    line-height: 0.88;
+  }
+
+  .title span {
+    display: block;
+  }
+
+  .body-note {
+    display: flex;
+    justify-content: flex-end;
+    margin: -0.6rem 0 1.5rem;
+  }
+
+  .steps {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 0.9fr) minmax(0, 1.3fr);
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .num {
+    font-size: 0.875rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-title {
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  .step-text {
+    max-width: 30ch;
+    font-size: 0.875rem;
+  }
+
+
+  .card {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    min-height: clamp(9rem, 18vh, 14rem);
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+    padding: clamp(1.4rem, 2.5vw, 2rem);
+    background: var(--kunyit);
+  }
+
+  .arc {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .arc :global(.arc-arrow) {
+    width: 0.8em;
+    height: 0.8em;
+    align-self: center;
+    stroke-width: 2.5;
+  }
+
+  .arc small {
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .mini {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+  }
+
+  .mini li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .mini span {
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 63.99rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .title {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.25em;
+      font-size: clamp(3rem, 12vw, 6rem);
+    }
+  }
+
+  @media (max-width: 35.99rem) {
+    .step {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      grid-template-areas:
+        'num title'
+        '. text';
+      row-gap: 0.4rem;
+    }
+
+    .num {
+      grid-area: num;
+    }
+
+    .step-title {
+      grid-area: title;
+    }
+
+    .step-text {
+      grid-area: text;
+    }
+  }
+</style>

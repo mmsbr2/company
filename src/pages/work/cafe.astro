@@ -1,0 +1,1022 @@
+---
+import '@fontsource/caprasimo';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/caveat';
+import Demo from '../../layouts/Demo.astro';
+import { img } from '../../data/photos';
+
+const hero = img('1541167760496-1628856ab772', 1.15, [480, 800, 1200]);
+const space = img('1555396273-367ea4eb4db5', 0.7, [640, 1000, 1500]);
+const team = img('1763272594094-946e5be3ccbe', 1, [480, 720, 1080]);
+
+type Item = { name: string; desc: string; price: string; tags?: string[]; pick?: boolean };
+const menu: { id: string; label: string; photo: ReturnType<typeof img>; alt: string; items: Item[] }[] = [
+  {
+    id: 'coffee',
+    label: 'Coffee',
+    photo: img('1529892485617-25f63cd7b1e9', 1, [480, 720]),
+    alt: 'Four cups of latte art on a round wooden table',
+    items: [
+      { name: 'Flat white', desc: 'Double shot, Kintamani beans', price: '38k', pick: true },
+      { name: 'Iced kopi susu', desc: 'Palm sugar, fresh milk', price: '35k' },
+      { name: 'Pour over', desc: 'Single origin, ask what is on today', price: '45k', tags: ['V'] },
+      { name: 'Cold brew tonic', desc: 'Twelve-hour brew over tonic and lime', price: '42k', tags: ['V'] },
+      { name: 'Oat cappuccino', desc: 'Any coffee with oat milk, no extra charge', price: '38k', tags: ['V'] },
+      { name: 'Kopi tubruk', desc: 'Balinese style, grounds in the cup', price: '25k', tags: ['V'] },
+    ],
+  },
+  {
+    id: 'brunch',
+    label: 'Brunch',
+    photo: img('1557965983-f580847ec2d1', 1, [480, 720]),
+    alt: 'A brunch plate with eggs, toast and greens',
+    items: [
+      { name: 'Nasi goreng pagi', desc: 'Fried rice, fried egg, sambal matah', price: '65k', pick: true },
+      { name: 'Smashed avocado', desc: 'Sourdough, chilli, lime, poached egg', price: '78k' },
+      { name: 'Banana pancakes', desc: 'Coconut cream, palm sugar syrup', price: '58k' },
+      { name: 'Tempeh bowl', desc: 'Brown rice, greens, peanut dressing', price: '72k', tags: ['V', 'GF'] },
+      { name: 'Big breakfast', desc: 'Eggs, sausage, beans, mushrooms, toast', price: '95k' },
+      { name: 'Jaffle', desc: 'Cheese and ham, or tomato and basil', price: '55k' },
+    ],
+  },
+  {
+    id: 'bowls',
+    label: 'Bowls & juice',
+    photo: img('1627308594190-a057cd4bfac8', 1, [480, 720]),
+    alt: 'A smoothie bowl topped with fruit and granola',
+    items: [
+      { name: 'Açaí bowl', desc: 'Banana, berries, granola, coconut', price: '75k', tags: ['V'], pick: true },
+      { name: 'Dragon fruit bowl', desc: 'Pitaya, mango, chia, bee pollen', price: '72k', tags: ['GF'] },
+      { name: 'Green juice', desc: 'Kale, apple, cucumber, ginger', price: '45k', tags: ['V', 'GF'] },
+      { name: 'Young coconut', desc: 'Straight from the tree', price: '30k', tags: ['V', 'GF'] },
+      { name: 'Jamu shot', desc: 'Turmeric, tamarind, ginger', price: '20k', tags: ['V', 'GF'] },
+      { name: 'Mango lassi', desc: 'Fresh mango, yoghurt, cardamom', price: '42k', tags: ['GF'] },
+    ],
+  },
+];
+
+const week = [
+  ['Tue', '15:00', 'Latte art class, 4 seats'],
+  ['Thu', 'from 14:00', 'Two cold brews for one'],
+  ['Sat', '16:00', 'Acoustic set in the garden'],
+  ['Sun', '8:00', 'Kids make their own pancakes'],
+];
+
+const hours = [
+  ['Mon – Fri', '7:00 – 17:00'],
+  ['Sat – Sun', '7:00 – 18:00'],
+];
+---
+
+<Demo
+  title="Kopi Pagi"
+  business="Kopi Pagi"
+  description="Sample café website by Lontar Studio: Kopi Pagi, a coffee and brunch spot in Canggu (fictional)."
+  themeColor="#2b1d14"
+>
+  <div class="cafe">
+    <header class="nav">
+      <a class="brand" href="#top">kopi pagi</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#beans">Our beans</a></li>
+          <li><a href="#week">This week</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+      <a class="pill pill-dark" href="#reserve">Reserve</a>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="cafe-title">
+      <div class="hero-copy">
+        <p class="open" data-open>
+          <span class="open-dot" aria-hidden="true"></span>
+          <span data-open-text>Open daily from 7:00 · Canggu</span>
+        </p>
+        <h1 id="cafe-title">Slow mornings, good coffee.</h1>
+        <p class="lede">Bali-grown beans, brunch all day and a garden table waiting for you. Come for one coffee, stay for three.</p>
+        <div class="actions">
+          <a class="pill pill-green" href="#menu">See the menu</a>
+          <a class="pill pill-line" href="#reserve">Reserve a table</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 56rem) 100vw, 45vw" alt="A barista pouring latte art into a cup" width="800" height="920" fetchpriority="high" />
+        <figcaption class="scribble">
+          <span>today: Kintamani natural, fruity!</span>
+          <svg viewBox="0 0 80 50" aria-hidden="true"><path d="M4 6 C 30 4, 58 14, 70 40 M58 34 L70 41 L74 28" /></svg>
+        </figcaption>
+        <p class="sticker">Roasted<br /><strong>every Monday</strong></p>
+      </figure>
+    </section>
+
+    <section class="sec menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">On the menu</h2>
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          {
+            menu.map((m, i) => (
+              <button type="button" role="tab" id={`tab-${m.id}`} aria-controls={`panel-${m.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab>
+                {m.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      {
+        menu.map((m, i) => (
+          <div class="panel" role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`tab-${m.id}`} hidden={i !== 0} data-panel>
+            <img src={m.photo.src} srcset={m.photo.srcset} sizes="(max-width: 56rem) 100vw, 26vw" alt={m.alt} width="720" height="720" loading="lazy" />
+            <ul class="items">
+              {m.items.map((it) => (
+                <li class={it.pick ? 'is-pick' : undefined}>
+                  <div>
+                    <h3>
+                      {it.name}
+                      {it.tags?.map((t) => (
+                        <abbr class="tag" title={t === 'V' ? 'Vegan' : 'Gluten-free'}>
+                          {t}
+                        </abbr>
+                      ))}
+                    </h3>
+                    <p>{it.desc}</p>
+                    {it.pick && <span class="pick">our favourite</span>}
+                  </div>
+                  <span class="price">{it.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="menu-note">Prices in IDR, tax included. V vegan · GF gluten-free. Ask us about allergies.</p>
+    </section>
+
+    <section class="sec beans" id="beans" aria-labelledby="beans-title">
+      <h2 id="beans-title">Grown 70 km up the road, roasted here.</h2>
+      <p class="beans-lede">
+        Our beans come from one family farm in Kintamani, on the slopes of Mount Batur. We roast them in the café every Monday, so
+        nothing in your cup is older than a week.
+      </p>
+      <dl class="origin">
+        <div><dt>Farm</dt><dd>Pak Nyoman, Kintamani</dd></div>
+        <div><dt>Altitude</dt><dd>1,450 m</dd></div>
+        <div><dt>Process</dt><dd>Natural and washed</dd></div>
+        <div><dt>Tastes like</dt><dd>Brown sugar, orange, cacao</dd></div>
+      </dl>
+      <p class="beans-note">Take a bag home: 250 g for 120k, ground for you if you like.</p>
+    </section>
+
+    <section class="sec week" id="week" aria-labelledby="week-title">
+      <div class="board">
+        <h2 id="week-title">This week at Kopi Pagi</h2>
+        <ul class="board-list">
+          {
+            week.map(([d, t, what]) => (
+              <li>
+                <span class="day">{d}</span>
+                <span class="when">{t}</span>
+                <span class="what">{what}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="board-foot">Sign up at the counter, or ask on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="sec space" aria-labelledby="space-title">
+      <img class="space-photo" src={space.src} srcset={space.srcset} sizes="(max-width: 56rem) 100vw, 55vw" alt="Wooden tables inside a rustic café with hanging lamps" width="1000" height="700" loading="lazy" />
+      <div class="space-copy">
+        <h2 id="space-title">A garden café, five minutes from the beach.</h2>
+        <p>Big wooden tables, plenty of shade and a playground corner. Laptops welcome until noon, then we make room for brunch.</p>
+        <ul class="perks">
+          <li>Wi-Fi at 100 Mbps</li>
+          <li>Plugs at every table</li>
+          <li>Dogs welcome in the garden</li>
+          <li>Kids' corner</li>
+          <li>Scooter parking</li>
+        </ul>
+        <div class="team">
+          <img src={team.src} srcset={team.srcset} sizes="5rem" alt="Two baristas smiling behind the counter" width="160" height="160" loading="lazy" />
+          <p>Komang and Dewi run the bar. Say hi, they remember your order by the second visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit-info">
+        <h2 id="visit-title">Come say hi</h2>
+        <p class="addr">Jalan Pantai Batu, Canggu, Bali. Five minutes from Batu Bolong beach.</p>
+        <dl class="hours">
+          {
+            hours.map(([d, h]) => (
+              <div>
+                <dt>{d}</dt>
+                <dd>{h}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="kitchen">Kitchen closes 30 minutes before we do.</p>
+      </div>
+      <form class="reserve" id="reserve" data-sample-action aria-labelledby="reserve-title">
+        <h3 id="reserve-title">Reserve a table</h3>
+        <label>
+          <span>Name</span>
+          <input name="name" autocomplete="name" required />
+        </label>
+        <div class="row">
+          <label>
+            <span>Date</span>
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            <span>Time</span>
+            <select name="time">
+              <option>8:00</option>
+              <option>9:00</option>
+              <option selected>10:00</option>
+              <option>11:00</option>
+              <option>12:00</option>
+              <option>13:00</option>
+            </select>
+          </label>
+          <label>
+            <span>People</span>
+            <select name="people">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5+</option>
+            </select>
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="garden" checked />
+          <span>Garden table if possible</span>
+        </label>
+        <button class="pill pill-green" type="submit">Send via WhatsApp</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p class="brand">kopi pagi</p>
+      <p>Coffee &amp; brunch · Canggu, Bali</p>
+    </footer>
+  </div>
+</Demo>
+
+<script>
+  // Live open/closed line, computed in Bali time (WITA).
+  const open = document.querySelector<HTMLElement>('[data-open]');
+  const text = document.querySelector<HTMLElement>('[data-open-text]');
+  if (open && text) {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Makassar', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+    const weekend = ['Sat', 'Sun'].includes(get('weekday'));
+    const mins = Number(get('hour')) * 60 + Number(get('minute'));
+    const close = weekend ? 18 : 17;
+    if (mins >= 7 * 60 && mins < close * 60) {
+      text.textContent = `Open now until ${close}:00 · Canggu`;
+    } else {
+      open.classList.add('is-closed');
+      text.textContent = 'Closed now, back at 7:00 · Canggu';
+    }
+  }
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+  const select = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = !on;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      next.focus();
+      select(next);
+    });
+  });
+</script>
+
+<style>
+  .cafe {
+    --ground: #f4ede1;
+    --ink: #2b1d14;
+    --muted: #6b5848;
+    --green: #2f5d46;
+    --sun: #f2c14e;
+    --card: #fbf7f0;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --display: 'Caprasimo', Georgia, serif;
+    --hand: 'Caveat Variable', cursive;
+
+    background: var(--ground);
+    color: var(--ink);
+    font-family: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    accent-color: var(--green);
+  }
+
+  .cafe ::selection {
+    background: var(--sun);
+  }
+
+  .cafe :focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(2.4rem, 4.8vw, 4.25rem);
+  }
+
+  .sec {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: clamp(4rem, 10vh, 7rem) var(--gutter);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.1rem var(--gutter);
+  }
+
+  .brand {
+    margin-right: auto;
+    font-family: var(--display);
+    font-size: 1.75rem;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 1.6rem;
+    font-weight: 550;
+  }
+
+  .nav ul a {
+    text-decoration: none;
+  }
+
+  .nav ul a:hover {
+    text-decoration: underline wavy var(--sun);
+    text-underline-offset: 0.3em;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+  }
+
+  .pill:hover {
+    transform: translateY(-2px);
+  }
+
+  .pill-dark {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .pill-green {
+    border: 0;
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .pill-green:hover {
+    background: #244a37;
+  }
+
+  .pill-line {
+    border: 2px solid var(--ink);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    min-height: calc(100svh - 2.5rem - 5.1rem);
+    padding: 0 var(--gutter) clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .open-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #3aa86b;
+    box-shadow: 0 0 0 3px rgb(58 168 107 / 0.2);
+  }
+
+  .open.is-closed .open-dot {
+    background: #c0643a;
+    box-shadow: 0 0 0 3px rgb(192 100 58 / 0.2);
+  }
+
+  h1 {
+    margin-top: 1.4rem;
+    font-size: clamp(3.4rem, 7vw, 6rem);
+    line-height: 0.95;
+  }
+
+  .lede {
+    max-width: 40ch;
+    margin-top: 1.4rem;
+    color: var(--muted);
+    font-size: 1.1875rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-photo {
+    position: relative;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    max-height: calc(100svh - 12rem);
+    aspect-ratio: 20 / 23;
+    object-fit: cover;
+    border-radius: 1.5rem;
+  }
+
+  .scribble {
+    position: absolute;
+    top: 5%;
+    left: -10.5rem;
+    width: 9.5rem;
+    font-family: var(--hand);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--green);
+    transform: rotate(-6deg);
+  }
+
+  .scribble svg {
+    width: 4.5rem;
+    margin: 0.2rem 0 0 2.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sticker {
+    position: absolute;
+    left: -1.5rem;
+    bottom: 1.75rem;
+    display: grid;
+    place-items: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    background: var(--sun);
+    font-size: 0.875rem;
+    line-height: 1.15;
+    text-align: center;
+    transform: rotate(-10deg);
+    box-shadow: 0 10px 20px -10px rgb(43 29 20 / 0.45);
+  }
+
+  .sticker strong {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 400;
+  }
+
+  :global(html.motion) .sticker {
+    animation: spin 18s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(350deg);
+    }
+  }
+
+  /* ---------- Menu ---------- */
+  .menu {
+    background: var(--card);
+  }
+
+  .menu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-bottom: clamp(1.75rem, 4vh, 2.5rem);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: var(--ground);
+  }
+
+  .tabs button {
+    min-height: 2.6rem;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .tabs button[aria-selected='true'] {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel > img {
+    width: 100%;
+    height: auto;
+    max-height: 58svh;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1.25rem;
+  }
+
+  .items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2.5rem;
+  }
+
+  .items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed #d7c8b4;
+  }
+
+  .items h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  .items p {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .tag {
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.35rem;
+    background: #e3eee6;
+    color: var(--green);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .pick {
+    display: inline-block;
+    margin-top: 0.2rem;
+    font-family: var(--hand);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #b0532a;
+    transform: rotate(-3deg);
+  }
+
+  .price {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu-note {
+    margin-top: 1.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  /* ---------- Beans ---------- */
+  .beans {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .beans h2 {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .beans-lede {
+    max-width: 52ch;
+    margin-top: 1.75rem;
+    color: #d8c9b6;
+    font-size: 1.1875rem;
+  }
+
+  .origin {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 6vh, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(244 237 225 / 0.2);
+  }
+
+  .origin dt {
+    color: var(--sun);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .origin dd {
+    margin-top: 0.4rem;
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.15;
+  }
+
+  .beans-note {
+    margin-top: 2.25rem;
+    font-family: var(--hand);
+    font-size: 1.6rem;
+    color: var(--sun);
+  }
+
+  /* ---------- Week board ---------- */
+  .week {
+    align-items: center;
+    background: var(--ground);
+  }
+
+  .board {
+    width: min(100%, 58rem);
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    border: 0.75rem solid #8a5a35;
+    border-radius: 1.25rem;
+    background: radial-gradient(120% 90% at 30% 20%, #35624c, #23463a);
+    color: #f5f1e6;
+    box-shadow: 0 24px 40px -24px rgb(43 29 20 / 0.6);
+  }
+
+  .board h2 {
+    font-family: var(--hand);
+    font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .board-list {
+    margin-top: 1.75rem;
+  }
+
+  .board-list li {
+    display: grid;
+    grid-template-columns: 4.5rem 7rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 2px dashed rgb(245 241 230 / 0.25);
+    font-family: var(--hand);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.1;
+  }
+
+  .board-list .day {
+    color: var(--sun);
+    font-weight: 700;
+  }
+
+  .board-list .when {
+    color: #b9d6c4;
+  }
+
+  .board-foot {
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+    color: #cfe0d5;
+  }
+
+  /* ---------- Space ---------- */
+  .space {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    align-content: center;
+    background: var(--card);
+  }
+
+  .space-photo {
+    width: 100%;
+    height: auto;
+    max-height: 72svh;
+    aspect-ratio: 10 / 7;
+    object-fit: cover;
+    border-radius: 1.5rem;
+  }
+
+  .space-copy > p {
+    max-width: 44ch;
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+
+  .perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.5rem;
+  }
+
+  .perks li {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: var(--ground);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+
+  .team {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .team img {
+    flex: none;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--sun);
+  }
+
+  .team p {
+    font-family: var(--hand);
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  /* ---------- Visit ---------- */
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    align-content: center;
+    background: var(--green);
+    color: #fff;
+  }
+
+  .addr {
+    max-width: 36ch;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .hours {
+    max-width: 22rem;
+    margin-top: 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  .hours dd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kitchen {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: #d3e4da;
+  }
+
+  .reserve {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 1.5rem;
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .reserve h3 {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 400;
+  }
+
+  .reserve label {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .reserve input:not([type='checkbox']),
+  .reserve select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0 0.85rem;
+    border: 1.5px solid #d7c8b4;
+    border-radius: 0.8rem;
+    background: #fff;
+    font-weight: 500;
+  }
+
+  .reserve .row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .reserve .check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+
+  .reserve .check input {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .reserve button {
+    margin-top: 0.25rem;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem var(--gutter) 2rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .footer .brand {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.35rem;
+  }
+
+  @media (max-width: 56rem) {
+    .nav ul {
+      display: none;
+    }
+
+    .hero,
+    .panel,
+    .space,
+    .visit {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: 0;
+      padding-top: 1rem;
+    }
+
+    .hero-photo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scribble {
+      position: static;
+      order: -1;
+      width: auto;
+      margin: 0 0.5rem 0.4rem auto;
+      text-align: right;
+      transform: rotate(-3deg);
+    }
+
+    .scribble svg {
+      display: none;
+    }
+
+    .sticker {
+      left: 0.75rem;
+      bottom: -1.5rem;
+    }
+
+    .items {
+      grid-template-columns: 1fr;
+    }
+
+    .panel > img {
+      max-height: 14rem;
+      aspect-ratio: 16 / 9;
+    }
+
+    .origin {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .board-list li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .board-list .what {
+      grid-column: 2;
+    }
+
+    .board-list .when {
+      font-size: 1.25rem;
+    }
+
+    .reserve .row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .reserve .row label:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .sec {
+      min-height: 0;
+    }
+  }
+</style>

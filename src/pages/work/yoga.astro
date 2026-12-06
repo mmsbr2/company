@@ -1,0 +1,938 @@
+---
+import '@fontsource/marcellus';
+import '@fontsource-variable/manrope';
+import Demo from '../../layouts/Demo.astro';
+import { img } from '../../data/photos';
+
+const arch = img('1600618528240-fb9fc964b853', 1.35, [480, 720, 1080]);
+const forest = img('1646872223685-ca4c51fc315d', 0.6, [960, 1600, 2400]);
+
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const plan = [
+  ['Slow Hatha', 'Wayan', 'All levels'],
+  ['Vinyasa Flow', 'Maya', 'Moderate'],
+  ['Yin & Breath', 'Komang', 'Gentle'],
+  ['Sound Bath', 'Putu', 'All levels'],
+];
+const times = ['07:00', '09:30', '16:30', '19:00'];
+// A fixed, believable week: each day rotates the class order.
+const week = days.map((_, d) =>
+  times.map((t, i) => {
+    const [name, teacher, level] = plan[(i + d) % plan.length];
+    return { t, name, teacher, level, left: ((i * 3 + d * 5) % 9) + 2 };
+  }),
+);
+const teachers = [
+  { name: 'Wayan', role: 'Hatha', years: 22, bio: 'Grew up two houses down. Slow, careful, very funny.', photo: img('1516011362164-3095a82b0af9', 1, [240, 360, 480]) },
+  { name: 'Maya', role: 'Vinyasa', years: 9, bio: 'Strong flows set to her own playlists.', photo: img('1533205376856-493253fd33f1', 1, [240, 360, 480]) },
+  { name: 'Komang', role: 'Yin & breath', years: 7, bio: 'Long holds, longer exhales. Good for jet lag.', photo: img('1702257132480-b8212216a27b', 1, [240, 360, 480]) },
+  { name: 'Putu', role: 'Sound', years: 12, bio: 'Gongs, singing bowls and a very calm voice.', photo: img('1627199219038-e8263f729e3d', 1, [240, 360, 480]) },
+];
+const passes = [
+  ['Drop-in', '150k', 'One class, mat and tea included'],
+  ['5 classes', '650k', 'Use within 30 days, share with a friend'],
+  ['Unlimited week', '900k', 'Every class for 7 days'],
+];
+const firstTime = [
+  ['Bring nothing', 'Mats, blocks, towels and ginger tea are here.'],
+  ['Arrive 10 minutes early', 'Shoes off at the steps, phones in the basket.'],
+  ['Eat light', 'A small meal two hours before is perfect.'],
+  ['Any level', 'Every teacher gives an easier and a harder option.'],
+];
+const hours = [
+  ['Classes', '07:00 – 20:30, every day'],
+  ['Nyepi', 'Closed, like the rest of Bali'],
+  ['Parking', 'Scooters at the steps, cars at the ridge'],
+];
+---
+
+<Demo
+  title="Rumah Napas"
+  business="Rumah Napas"
+  description="Sample yoga studio website by Lontar Studio: Rumah Napas in Ubud (fictional)."
+  themeColor="#16301f"
+>
+  <div class="yoga">
+    <header class="nav">
+      <a class="brand" href="#top">Rumah Napas</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#passes">Passes</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="yoga-title">
+      <h1 id="yoga-title">Come back to your breath.</h1>
+      <div class="breath" aria-hidden="true">
+        <span class="ring ring-outer"></span>
+        <span class="ring ring-inner"></span>
+        <span class="cue cue-in">Breathe in</span>
+        <span class="cue cue-out">Breathe out</span>
+      </div>
+      <p class="hint">Yoga and breathwork in Ubud. Follow the circle for a moment: in for four, out for six.</p>
+      <a class="btn btn-lime" href="#schedule">Book a class</a>
+      <p class="count" data-count hidden>You've taken <strong data-count-n>0</strong> slow breaths with us.</p>
+    </section>
+
+    <section class="sec intro" aria-labelledby="intro-title">
+      <figure class="arch">
+        <img
+          src={arch.src}
+          srcset={arch.srcset}
+          sizes="(max-width: 56rem) 70vw, 28vw"
+          alt="A morning yoga session on a wooden deck above the jungle"
+          width="720"
+          height="972"
+          loading="lazy"
+        />
+      </figure>
+      <div class="intro-copy">
+        <h2 id="intro-title"><span class="pulse" aria-hidden="true"></span>An open-air shala above the jungle.</h2>
+        <p>
+          Four classes a day, small groups of twelve, and teachers who grew up in the village. Bring
+          nothing: mats, blocks and ginger tea are waiting for you.
+        </p>
+        <dl class="first">
+          {
+            firstTime.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="schedule-head">
+        <h2 id="schedule-title"><span class="pulse" aria-hidden="true"></span>This week</h2>
+        <div class="days" role="tablist" aria-label="Day">
+          {
+            days.map((d, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`day-${i}`}
+                aria-controls={`classes-${i}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-day
+              >
+                {d}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      {
+        week.map((classes, i) => (
+          <ul class="classes" role="tabpanel" id={`classes-${i}`} aria-labelledby={`day-${i}`} hidden={i !== 0} data-classes>
+            {classes.map((c) => (
+              <li>
+                <time>{c.t}</time>
+                <div class="cls">
+                  <h3>{c.name}</h3>
+                  <p>
+                    with {c.teacher} · {c.level} · 75 min
+                  </p>
+                </div>
+                <span class:list={['left', { low: c.left <= 3 }]}>{c.left} mats left</span>
+                <button type="button" class="btn btn-ghost" data-sample-action>
+                  Book
+                </button>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </section>
+
+    <section class="sec teachers" aria-labelledby="teachers-title">
+      <h2 id="teachers-title"><span class="pulse" aria-hidden="true"></span>Your teachers</h2>
+      <ul class="teacher-list">
+        {
+          teachers.map((t) => (
+            <li>
+              <img
+                src={t.photo.src}
+                srcset={t.photo.srcset}
+                sizes="9rem"
+                alt=""
+                width="360"
+                height="360"
+                loading="lazy"
+              />
+              <h3>{t.name}</h3>
+              <p class="role">
+                {t.role} · {t.years} years
+              </p>
+              <p class="bio">{t.bio}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="teacher-note">Sample teachers with stock photos, as they would appear on a real site.</p>
+    </section>
+
+    <section class="sec passes" id="passes" aria-labelledby="passes-title">
+      <h2 id="passes-title"><span class="pulse" aria-hidden="true"></span>Passes</h2>
+      <ul class="pass-list">
+        {
+          passes.map(([name, price, note], i) => (
+            <li class:list={['pass', { featured: i === 1 }]}>
+              <h3>{name}</h3>
+              <p class="pass-price">
+                <span>IDR</span> {price}
+              </p>
+              <p class="pass-note">{note}</p>
+              <a class="btn" class:list={[i === 1 ? 'btn-lime' : 'btn-ghost']} href="#" data-sample-action>
+                Buy pass
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pass-foot">Locals and KITAS holders: 30% off every pass. Show your ID at the desk.</p>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <img
+        src={forest.src}
+        srcset={forest.srcset}
+        sizes="100vw"
+        alt="A lush green forest"
+        width="1600"
+        height="960"
+        loading="lazy"
+      />
+      <div class="visit-inner">
+        <div class="breath breath-small" aria-hidden="true">
+          <span class="ring ring-outer"></span>
+          <span class="ring ring-inner"></span>
+        </div>
+        <h2 id="visit-title">Find your way here.</h2>
+        <p>Jalan Penestanan, Ubud. A short walk up the steps from the Campuhan ridge.</p>
+        <dl class="hours">
+          {
+            hours.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="btn btn-lime" href="#" data-sample-action>Message us on WhatsApp</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="brand">Rumah Napas</p>
+      <p>Yoga &amp; breathwork · Ubud, Bali</p>
+    </footer>
+  </div>
+</Demo>
+
+<style>
+  .yoga {
+    --forest: #16301f;
+    --forest-2: #1f3f2a;
+    --paper: #eef1e6;
+    --ink: #12201a;
+    --muted: #4c5d52;
+    --lime: #b9d86a;
+    --serif: 'Marcellus', Georgia, serif;
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    accent-color: #7fa33a;
+  }
+
+  .yoga :focus-visible {
+    outline: 2px solid #7fa33a;
+    outline-offset: 3px;
+  }
+
+  .sec {
+    min-height: 100svh;
+    padding: clamp(4rem, 10vh, 6.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .yoga ::selection {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  .brand {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    padding: 1.2rem clamp(1.25rem, 4vw, 3rem);
+    color: var(--paper);
+  }
+
+  .brand {
+    margin-right: auto;
+    font-size: 1.4rem;
+    text-decoration: none;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .nav ul a {
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .nav ul a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-lime {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  .btn-lime:hover {
+    background: #cce681;
+  }
+
+  .btn-ghost {
+    border-color: currentColor;
+  }
+
+  .btn-ghost:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    min-height: calc(100svh - 2.5rem);
+    padding: 6rem clamp(1.25rem, 4vw, 3rem) 3rem;
+    background: radial-gradient(circle at 50% 55%, var(--forest-2), var(--forest) 60%);
+    color: var(--paper);
+    text-align: center;
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    line-height: 1.02;
+  }
+
+  /* The breathing ring: 4s in, 6s out. Content is visible without motion. */
+  .breath {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(78vw, 46svh, 28rem);
+    aspect-ratio: 1;
+    margin: 0.5rem 0;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  .ring-outer {
+    border: 1.5px solid rgb(185 216 106 / 0.5);
+    transform: scale(0.82);
+  }
+
+  .ring-inner {
+    inset: 14%;
+    background: radial-gradient(circle, rgb(185 216 106 / 0.35), rgb(185 216 106 / 0.08) 70%);
+    transform: scale(0.8);
+  }
+
+  .cue {
+    grid-area: 1 / 1;
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+  }
+
+  .cue-out {
+    opacity: 0;
+  }
+
+  :global(html.motion) .ring-outer {
+    animation: breathe-outer 10s ease-in-out infinite;
+  }
+
+  :global(html.motion) .ring-inner {
+    animation: breathe-inner 10s ease-in-out infinite;
+  }
+
+  :global(html.motion) .cue-in {
+    animation: cue-in 10s ease-in-out infinite;
+  }
+
+  :global(html.motion) .cue-out {
+    animation: cue-out 10s ease-in-out infinite;
+  }
+
+  @keyframes breathe-outer {
+    0%,
+    100% {
+      transform: scale(0.72);
+      opacity: 0.6;
+    }
+    40% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes breathe-inner {
+    0%,
+    100% {
+      transform: scale(0.6);
+    }
+    40% {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes cue-in {
+    0%,
+    34% {
+      opacity: 1;
+    }
+    40%,
+    96% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cue-out {
+    0%,
+    36% {
+      opacity: 0;
+    }
+    42%,
+    94% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .hint {
+    max-width: 34ch;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  .count {
+    font-size: 0.875rem;
+    color: var(--lime);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    min-height: 100svh;
+    padding: clamp(4rem, 10vh, 6rem) clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .arch {
+    overflow: hidden;
+    border-radius: 999px 999px 1.25rem 1.25rem;
+  }
+
+  .arch img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 720 / 972;
+    object-fit: cover;
+  }
+
+  .intro h2,
+  .schedule h2,
+  .passes h2,
+  .visit h2 {
+    font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+
+  .intro p {
+    max-width: 44ch;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .first {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+    max-width: 38rem;
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgb(18 32 26 / 0.15);
+  }
+
+  .first dt {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+  }
+
+  .first dd {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .schedule {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: clamp(4rem, 10vh, 6rem) clamp(1.25rem, 4vw, 3rem);
+    background: #e3e9d6;
+  }
+
+  .schedule-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .days button {
+    min-width: 3.4rem;
+    padding: 0.55rem 0.9rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .days button[aria-selected='true'] {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--lime);
+  }
+
+  .classes[hidden] {
+    display: none;
+  }
+
+  .classes li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgb(18 32 26 / 0.15);
+  }
+
+  .classes li:last-child {
+    border-bottom: 1px solid rgb(18 32 26 / 0.15);
+  }
+
+  .classes time {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cls h3 {
+    font-size: 1.5rem;
+  }
+
+  .cls p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .classes .btn {
+    min-height: 2.6rem;
+  }
+
+  .left {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .left.low {
+    color: #9a4a1f;
+    font-weight: 600;
+  }
+
+  .passes,
+  .teachers {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .pass-foot {
+    margin-top: 1.75rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .pass-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+  }
+
+  .pass {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 2rem;
+    border: 1.5px solid rgb(18 32 26 / 0.2);
+    border-radius: 2rem;
+  }
+
+  .pass.featured {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--paper);
+  }
+
+  .pass h3 {
+    font-size: 1.6rem;
+  }
+
+  .pass-price {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  .pass-price span {
+    font-family: 'Manrope Variable', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .pass-note {
+    margin-bottom: 1rem;
+    opacity: 0.75;
+  }
+
+  .pass .btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .pass.featured .btn-ghost:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .visit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: clamp(4rem, 10vh, 6rem) clamp(1.25rem, 4vw, 3rem);
+    color: var(--paper);
+    isolation: isolate;
+    text-align: center;
+  }
+
+  .visit > img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4) saturate(0.9);
+  }
+
+  .visit-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .visit p {
+    max-width: 40ch;
+    opacity: 0.85;
+  }
+
+  .hours {
+    width: min(100%, 26rem);
+    border-top: 1px solid rgb(238 241 230 / 0.25);
+    text-align: left;
+  }
+
+  .hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgb(238 241 230 / 0.25);
+    font-size: 0.9375rem;
+  }
+
+  .hours dt {
+    opacity: 0.7;
+  }
+
+  .hours dd {
+    text-align: right;
+  }
+
+  .breath-small {
+    width: 7rem;
+    margin: 0;
+  }
+
+  /* Small breathing ring set before each heading: the breath paces the page. */
+  .pulse {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.4em;
+    border: 2px solid #7fa33a;
+    border-radius: 50%;
+    vertical-align: 0.12em;
+  }
+
+  :global(html.motion) .pulse {
+    animation: breathe-outer 10s ease-in-out infinite;
+  }
+
+  .teachers {
+    background: var(--forest);
+    color: var(--paper);
+  }
+
+  .teachers .pulse {
+    border-color: var(--lime);
+  }
+
+  .teachers .teacher-list .role {
+    color: var(--lime);
+  }
+
+  .teachers .teacher-list .bio,
+  .teachers .teacher-note {
+    color: rgb(238 241 230 / 0.72);
+  }
+
+  .teachers h2 {
+    font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+
+  .teacher-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.25rem;
+  }
+
+  .teacher-list img {
+    width: min(100%, 11rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .teacher-list h3 {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .teacher-list .role {
+    color: #5d7f22;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .teacher-list .bio {
+    max-width: 26ch;
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .teacher-note {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 2rem;
+    background: var(--forest);
+    color: rgb(238 241 230 / 0.75);
+    font-size: 0.875rem;
+  }
+
+  .footer .brand {
+    color: var(--paper);
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 56rem) {
+    .nav ul {
+      display: none;
+    }
+
+    .intro {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .intro .arch {
+      width: min(80%, 22rem);
+    }
+
+    .schedule {
+      min-height: 0;
+    }
+
+    .classes li {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      row-gap: 0.6rem;
+    }
+
+    .left {
+      grid-column: 2;
+    }
+
+    .first {
+      grid-template-columns: 1fr;
+    }
+
+    .sec {
+      min-height: 0;
+    }
+
+    .classes .btn {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .pass-list {
+      grid-template-columns: 1fr;
+    }
+
+    .teacher-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-day]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-classes]')];
+
+  const select = (i: number) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+    });
+    panels.forEach((p, j) => (p.hidden = i !== j));
+  };
+
+  // Count the visitor's slow breaths while the ring runs (one per 10 s cycle).
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const n = document.querySelector<HTMLElement>('[data-count-n]');
+  if (count && n && document.documentElement.classList.contains('motion')) {
+    let breaths = 0;
+    window.setInterval(() => {
+      if (document.hidden || window.scrollY > window.innerHeight * 0.6) return;
+      breaths += 1;
+      n.textContent = String(breaths);
+      count.hidden = false;
+    }, 10000);
+  }
+
+  // Open on today's day (Mon = 0).
+  select((new Date().getDay() + 6) % 7);
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+</script>
