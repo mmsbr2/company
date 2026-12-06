@@ -1,13 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import type { Content } from '../i18n/content';
-import { whatsappLink } from '../data/site';
+import { path, whatsappLink } from '../data/site';
 
 interface Props {
   t: Content;
 }
 const { t } = Astro.props;
-const otherHref = t.lang === 'en' ? '/id/' : '/';
+const otherHref = path(t.lang === 'en' ? '/id/' : '/');
 const otherLang = t.lang === 'en' ? 'id' : 'en';
 ---
 

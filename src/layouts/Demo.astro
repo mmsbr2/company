@@ -2,7 +2,7 @@
 // Shell for the fictional sample sites under /work/. Every page carries a
 // visible "sample" bar so no visitor mistakes it for a real business.
 import '@fontsource-variable/geist';
-import { site, whatsappLink } from '../data/site';
+import { path, site, whatsappLink } from '../data/site';
 
 interface Props {
   title: string;
@@ -23,7 +23,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a we
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content={themeColor} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={path('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('motion');
@@ -32,7 +32,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a we
   </head>
   <body>
     <div class="sample-bar" role="note">
-      <a class="back" href="/#work">
+      <a class="back" href={path('/#work')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
         <span>Lontar<span class="dot">.</span></span>
       </a>

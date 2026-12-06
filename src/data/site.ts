@@ -14,6 +14,11 @@ export const site = {
   serviceArea: 'Bali',
 };
 
+/** Root-relative path that respects the deploy base (e.g. /company on GitHub Pages). */
+export function path(p: string) {
+  return import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+}
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }

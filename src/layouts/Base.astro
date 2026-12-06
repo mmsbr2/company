@@ -2,6 +2,7 @@
 import '@fontsource-variable/geist';
 import '../styles/global.css';
 import type { Content } from '../i18n/content';
+import { path } from '../data/site';
 
 interface Props {
   t: Content;
@@ -9,8 +10,8 @@ interface Props {
 
 const { t } = Astro.props;
 const site = Astro.site ?? new URL('https://lontarstudio.example');
-const enUrl = new URL('/', site).href;
-const idUrl = new URL('/id/', site).href;
+const enUrl = new URL(path('/'), site).href;
+const idUrl = new URL(path('/id/'), site).href;
 const canonical = t.lang === 'en' ? enUrl : idUrl;
 ---
 
@@ -25,7 +26,7 @@ const canonical = t.lang === 'en' ? enUrl : idUrl;
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="id" href={idUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={path('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#121211" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.meta.title} />

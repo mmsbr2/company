@@ -3,6 +3,7 @@ import Folio from './Folio.astro';
 import Icon from './Icon.astro';
 import type { Content } from '../i18n/content';
 import { photos, type PhotoKey } from '../data/photos';
+import { path } from '../data/site';
 
 interface Props {
   t: Content;
@@ -23,7 +24,7 @@ const { t } = Astro.props;
           const p = photos[item.photo as PhotoKey];
           return (
             <li class="item">
-              <a class="tile" href={`/work/${item.photo}/`}>
+              <a class="tile" href={path(`/work/${item.photo}/`)}>
                 <img
                   src={p.src}
                   srcset={p.srcset}
@@ -40,7 +41,7 @@ const { t } = Astro.props;
                 <p class="sub"><span>{item.sub}</span></p>
               </a>
               <p class="small muted desc">{item.text}</p>
-              <a class="open small" href={`/work/${item.photo}/`}>
+              <a class="open small" href={path(`/work/${item.photo}/`)}>
                 {t.types.open}
                 <Icon name="arrow-up-right" />
                 <span class="sr-only">: {item.name}</span>
