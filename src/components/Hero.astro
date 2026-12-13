@@ -12,7 +12,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
+  <div class="wrap fold hero-top">
     <p class="eyebrow label">
       <span>{t.hero.eyebrow[0]}</span>
       <span aria-hidden="true" class="dash"></span>
@@ -50,7 +50,9 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
         </ul>
       </div>
     </div>
+  </div>
 
+  <div class="wrap fold hero-stage">
     <figure class="stage" data-reveal>
       <div class="browser main-shot">
         <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -74,9 +76,19 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 </section>
 
 <style>
-  .hero {
-    padding-top: clamp(2.5rem, 7vw, 6rem);
-    padding-bottom: var(--section);
+  /* Screen one: title, intro and disciplines. Screen two: the showcase, sized so
+     the whole figure fits in one screen. On phones the showcase follows the intro
+     directly, as one long first screen. */
+  .stage {
+    width: min(100%, calc((var(--screen) - 2 * var(--fold-pad) - 2rem) * 1.65));
+    margin-inline: auto;
+  }
+
+  @media (max-width: 47.99rem) {
+    .hero-stage {
+      min-height: 0;
+      padding-top: 0;
+    }
   }
 
   .eyebrow {
@@ -84,7 +96,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 0.9rem;
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: clamp(1.25rem, 3.5svh, 2.5rem);
   }
 
   .dash {
@@ -105,7 +117,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
   }
 
   h1 {
-    font-size: clamp(2.6rem, 8.2vw, 9.5rem);
+    font-size: clamp(2.6rem, min(8.2vw, 11.5svh), 9.5rem);
     font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 0.9;
@@ -156,7 +168,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
   .intro {
     display: grid;
     gap: 2.5rem;
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    margin-top: clamp(2rem, 6svh, 4.5rem);
   }
 
   .lead {
@@ -198,7 +210,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 
   .stage {
     position: relative;
-    margin-top: clamp(3.5rem, 7vw, 6rem);
     padding: 0 9% 9%;
   }
 
@@ -256,6 +267,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       bottom: 0;
     }
     .stage {
+      margin-top: 3rem;
       margin-bottom: 3rem;
     }
     figcaption {

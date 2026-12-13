@@ -12,27 +12,29 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
 ---
 
 <footer id="contact" class="contact on-night" aria-labelledby="contact-title">
-  <div class="wrap">
-    <p class="label head"><span class="num">04</span>{c.label}</p>
-    <h2 id="contact-title" data-reveal>{c.title}</h2>
-    <p class="text">{c.text}</p>
+  <div class="wrap screen">
+    <div class="main">
+      <p class="label head"><span class="num">04</span>{c.label}</p>
+      <h2 id="contact-title" data-reveal>{c.title}</h2>
+      <p class="text">{c.text}</p>
 
-    <ul class="channels">
-      <li>
-        <span class="label">{c.wa}</span>
-        <a href={whatsappLink(t.waMessage)} target="_blank" rel="noopener">
-          {site.whatsappDisplay}
-          <Icon name="arrow-up-right" />
-        </a>
-      </li>
-      <li>
-        <span class="label">{c.email}</span>
-        <a href={`mailto:${site.email}`}>
-          {site.email}
-          <Icon name="arrow-up-right" />
-        </a>
-      </li>
-    </ul>
+      <ul class="channels">
+        <li>
+          <span class="label">{c.wa}</span>
+          <a href={whatsappLink(t.waMessage)} target="_blank" rel="noopener">
+            {site.whatsappDisplay}
+            <Icon name="arrow-up-right" />
+          </a>
+        </li>
+        <li>
+          <span class="label">{c.email}</span>
+          <a href={`mailto:${site.email}`}>
+            {site.email}
+            <Icon name="arrow-up-right" />
+          </a>
+        </li>
+      </ul>
+    </div>
 
     <div class="foot">
       <p>© {new Date().getFullYear()} {c.place}</p>
@@ -46,9 +48,23 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
 
 <style>
   .contact {
-    padding-top: var(--section);
     background: var(--night);
     color: var(--night-text);
+  }
+
+  /* One screen: the invitation centred, the small print pinned to the bottom. */
+  .screen {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--screen);
+    padding-top: var(--fold-pad);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
   }
 
   .head {
@@ -63,9 +79,9 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
   }
 
   h2 {
-    margin-top: clamp(2.5rem, 6vw, 5rem);
+    margin-top: clamp(2rem, 6svh, 5rem);
     max-width: 14ch;
-    font-size: clamp(3rem, 9vw, 9rem);
+    font-size: clamp(3rem, min(9vw, 14svh), 9rem);
     font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 0.9;
@@ -80,7 +96,7 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
 
   .channels {
     display: grid;
-    margin-top: clamp(3rem, 6vw, 5rem);
+    margin-top: clamp(2rem, 6svh, 5rem);
     border-top: 1px solid var(--night-rule);
   }
 
@@ -137,7 +153,7 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 1rem 2rem;
-    padding-block: 3rem 2.5rem;
+    padding-block: clamp(1.5rem, 4svh, 3rem) clamp(1.5rem, 3svh, 2.5rem);
     font-size: 0.9375rem;
     color: var(--night-muted);
   }

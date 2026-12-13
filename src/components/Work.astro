@@ -12,56 +12,52 @@ const order: Sample[] = ['villa', 'surf', 'yoga', 'cafe'];
 const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 ---
 
-<section id="work" class="section work" aria-labelledby="work-title">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="label"><span class="num">02</span>{w.label}</p>
-      <div>
-        <h2 id="work-title">{w.title}</h2>
-        <p>{w.intro}</p>
+<section id="work" class="work" aria-labelledby="work-title">
+  {order.map((key, i) => {
+    const item = w.items[key];
+    const href = path(`/work/${key}/`);
+    return (
+      <div class="wrap fold">
+        {i === 0 && (
+          <header class="sec-head">
+            <p class="label"><span class="num">02</span>{w.label}</p>
+            <div>
+              <h2 id="work-title">{w.title}</h2>
+              <p>{w.intro}</p>
+            </div>
+          </header>
+        )}
+        <article class="project" data-reveal>
+          <div class="shots">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <img src={path(`/home/${key}-desktop.webp`)} width="1200" height="717" alt={alt(w.desktopAlt, item.name)} loading="lazy" decoding="async" />
+            </div>
+            <div class="phone">
+              <img src={path(`/home/${key}-phone.webp`)} width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="info">
+            <p class="meta">
+              <span class="idx">{String(i + 1).padStart(2, '0')} / {String(order.length).padStart(2, '0')}</span>
+              <span class="tag">{w.tag}</span>
+            </p>
+            <h3>{item.name}</h3>
+            <p class="kind">{item.kind}</p>
+            <p class="text">{item.text}</p>
+            <a class="open" href={href}>
+              {w.open}<span class="sr-only">: {item.name}</span>
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+        </article>
       </div>
-    </header>
-
-    <ol class="projects">
-      {order.map((key, i) => {
-        const item = w.items[key];
-        const href = path(`/work/${key}/`);
-        return (
-          <li class="project" data-reveal>
-            <div class="shots">
-              <div class="browser">
-                <div class="browser-bar"><i></i><i></i><i></i></div>
-                <img src={path(`/home/${key}-desktop.webp`)} width="1200" height="717" alt={alt(w.desktopAlt, item.name)} loading="lazy" decoding="async" />
-              </div>
-              <div class="phone">
-                <img src={path(`/home/${key}-phone.webp`)} width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading="lazy" decoding="async" />
-              </div>
-            </div>
-            <div class="info">
-              <p class="meta">
-                <span class="idx">{String(i + 1).padStart(2, '0')} / {String(order.length).padStart(2, '0')}</span>
-                <span class="tag">{w.tag}</span>
-              </p>
-              <h3>{item.name}</h3>
-              <p class="kind">{item.kind}</p>
-              <p class="text">{item.text}</p>
-              <a class="open" href={href}>
-                {w.open}<span class="sr-only">: {item.name}</span>
-                <Icon name="arrow-right" />
-              </a>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  </div>
+    );
+  })}
 </section>
 
 <style>
-  .projects {
-    display: grid;
-    gap: clamp(4.5rem, 9vw, 8rem);
-  }
+  /* One sample per screen; the first screen also carries the section heading. */
 
   .project {
     position: relative;
@@ -73,6 +69,9 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
   .shots {
     position: relative;
     display: block;
+    width: 100%;
+    max-width: calc((var(--screen) - 2 * var(--fold-pad) - 2rem) * 1.45);
+    margin-inline: auto;
     padding: 0 12% 14% 0;
   }
 
@@ -118,7 +117,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 
   h3 {
     margin-top: 1.25rem;
-    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    font-size: clamp(2.25rem, min(5.2vw, 9svh), 5rem);
     font-weight: 700;
     letter-spacing: -0.05em;
     line-height: 0.95;
@@ -170,13 +169,13 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 
   @media (min-width: 64rem) {
     .project {
-      grid-template-columns: 1.65fr 1fr;
+      grid-template-columns: 2fr 1fr;
       gap: clamp(3rem, 5vw, 5rem);
     }
-    .project:nth-child(even) {
-      grid-template-columns: 1fr 1.65fr;
+    .fold:nth-child(even) .project {
+      grid-template-columns: 1fr 2fr;
     }
-    .project:nth-child(even) .shots {
+    .fold:nth-child(even) .shots {
       order: 2;
     }
   }

@@ -9,8 +9,8 @@ const s = t.services;
 const c = s.concept;
 ---
 
-<section id="services" class="section" aria-labelledby="services-title">
-  <div class="wrap">
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap fold">
     <header class="sec-head">
       <p class="label"><span class="num">01</span>{s.label}</p>
       <div>
@@ -36,7 +36,9 @@ const c = s.concept;
         </li>
       ))}
     </ol>
+  </div>
 
+  <div class="wrap fold">
     <figure class="concept" data-reveal>
       <div class="mocks">
         <div class="browser dash" role="img" aria-label={`${c.browserTitle}: ${c.dash.heading}`}>
@@ -103,7 +105,7 @@ const c = s.concept;
   .row {
     display: grid;
     gap: 1rem 2.5rem;
-    padding: clamp(2rem, 3.5vw, 3rem) 0;
+    padding: clamp(1.25rem, 3.2svh, 3rem) 0;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -111,7 +113,7 @@ const c = s.concept;
     display: flex;
     align-items: baseline;
     gap: 1rem;
-    font-size: clamp(2.125rem, 4.4vw, 4rem);
+    font-size: clamp(2.125rem, min(4.4vw, 7svh), 4rem);
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 1;
@@ -163,8 +165,10 @@ const c = s.concept;
   }
 
   /* Concept mockups */
+  /* The concept screens get a screen of their own; the mock area grows with the
+     screen height so the fold reads as full, not as a small figure in a big room. */
   .concept {
-    margin-top: clamp(4rem, 8vw, 7rem);
+    width: 100%;
   }
 
   .mocks {
@@ -312,7 +316,9 @@ const c = s.concept;
   }
 
   .app {
-    width: min(16rem, 70%);
+    width: min(16rem, 70%, (var(--screen) - 2 * var(--fold-pad) - 12rem) * 0.48);
+    min-width: 12rem;
+    container-type: inline-size;
     justify-self: center;
   }
 
@@ -346,7 +352,8 @@ const c = s.concept;
   }
 
   .app-size {
-    font-size: 2.75rem;
+    font-size: min(2.75rem, 16cqi);
+    white-space: nowrap;
     font-weight: 700;
     letter-spacing: -0.05em;
     line-height: 0.95;

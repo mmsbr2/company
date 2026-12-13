@@ -8,8 +8,8 @@ const { t } = Astro.props;
 const p = t.process;
 ---
 
-<section id="process" class="section" aria-labelledby="process-title">
-  <div class="wrap">
+<section id="process" aria-labelledby="process-title">
+  <div class="wrap fold">
     <header class="sec-head">
       <p class="label"><span class="num">03</span>{p.label}</p>
       <div>
@@ -58,7 +58,7 @@ const p = t.process;
   }
 
   h3 {
-    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(1.25rem, 6svh, 5rem);
     font-size: 1.5rem;
     font-weight: 650;
     letter-spacing: -0.03em;
@@ -81,6 +81,23 @@ const p = t.process;
   @media (min-width: 40rem) {
     .steps {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Below four columns the number sits beside the text, so the screen holds all four steps. */
+  @media (max-width: 71.99rem) {
+    .step {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      align-content: start;
+      column-gap: 1rem;
+    }
+    .n {
+      grid-row: span 2;
+      font-size: 3rem;
+    }
+    h3 {
+      margin-top: 0.1rem;
     }
   }
 
