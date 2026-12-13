@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
 import type { Content } from '../i18n/content';
 import { path, site, whatsappLink } from '../data/site';
 
@@ -37,7 +38,7 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
     </div>
 
     <div class="foot">
-      <p>© {new Date().getFullYear()} {c.place}</p>
+      <p class="sign"><LogoMark class="sign-mark" />© {new Date().getFullYear()} {c.place}</p>
       <p class="foot-links">
         <a href={other} hreflang={t.lang === 'en' ? 'id' : 'en'}>{t.nav.switchLabel}</a>
         <a href="#main">{c.top}</a>
@@ -168,6 +169,19 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    color: var(--night-text);
+  }
+
+  .sign {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .sign :global(.sign-mark) {
+    flex: none;
+    width: 1.9rem;
+    height: 2.25rem;
     color: var(--night-text);
   }
 </style>

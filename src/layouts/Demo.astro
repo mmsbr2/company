@@ -3,6 +3,7 @@
 // visible "sample" bar so no visitor mistakes it for a real business.
 import '@fontsource-variable/geist';
 import { path, site, whatsappLink } from '../data/site';
+import LogoMark from '../components/LogoMark.astro';
 
 interface Props {
   title: string;
@@ -33,7 +34,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} website you built and I'
   <body>
     <div class="sample-bar" role="note">
       <a class="back" href={path('/#work')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+        <LogoMark class="mark" />
         <span>Lontar<span class="dot">.</span></span>
       </a>
       <p><strong>Designed &amp; built by {site.name}.</strong> Websites, web apps and mobile apps from Bali.</p>
@@ -149,6 +150,14 @@ const waText = `Hi Lontar Studio, I saw the ${business} website you built and I'
         font-weight: 700;
         letter-spacing: -0.03em;
         text-decoration: none;
+      }
+
+      .back :global(svg.mark) {
+        flex: none;
+        width: 0.97rem;
+        height: 1.15rem;
+        fill: currentColor;
+        stroke: none;
       }
 
       .back svg {
