@@ -494,7 +494,9 @@ const hours = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto auto;
     align-items: start;
-    min-height: calc(100svh - 2.5rem - 4.6rem);
+    /* One screen under the sample bar (2.5rem) and the nav. */
+    min-height: calc(100vh - 2.5rem - 5rem);
+    min-height: calc(100svh - 2.5rem - 5rem);
     padding: 1rem var(--pad) 3rem;
   }
 
@@ -588,7 +590,7 @@ const hours = [
 
   /* ---------- Method ---------- */
   .method {
-    padding: clamp(5rem, 12vh, 8rem) var(--pad);
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
     background: var(--paper-2);
     text-align: center;
   }
@@ -655,7 +657,7 @@ const hours = [
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     align-items: end;
-    padding: clamp(5rem, 12vh, 8rem) var(--pad) 0;
+    padding: clamp(5rem, 12vh, 9rem) var(--pad) 0;
     background: #cfccc1;
   }
 
@@ -732,7 +734,7 @@ const hours = [
 
   /* ---------- Schedule ---------- */
   .schedule {
-    padding: clamp(5rem, 12vh, 8rem) var(--pad);
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
   }
 
   .schedule-head {
@@ -813,7 +815,7 @@ const hours = [
 
   /* ---------- Teachers ---------- */
   .teachers {
-    padding: clamp(5rem, 12vh, 8rem) var(--pad);
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
     background: var(--paper-2);
   }
 
@@ -848,7 +850,7 @@ const hours = [
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
     gap: 0 clamp(1.25rem, 3vw, 2.5rem);
-    padding: clamp(5rem, 12vh, 8rem) var(--pad);
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
   }
 
   .prices-head {
@@ -936,7 +938,7 @@ const hours = [
 
   /* ---------- Journal ---------- */
   .journal {
-    padding: clamp(5rem, 12vh, 8rem) var(--pad);
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
     background: var(--paper-2);
     text-align: center;
   }
@@ -978,9 +980,13 @@ const hours = [
   .visit {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: 1rem;
-    padding: clamp(5rem, 12vh, 8rem) var(--pad);
+    /* A short closing invitation: most of a screen, content centred. */
+    min-height: 85vh;
+    min-height: 85svh;
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
     text-align: center;
   }
 
@@ -1043,6 +1049,10 @@ const hours = [
       grid-template-columns: 1fr;
       grid-template-rows: none;
       row-gap: 1.25rem;
+      min-height: 0;
+    }
+
+    .visit {
       min-height: 0;
     }
 
