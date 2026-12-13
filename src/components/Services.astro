@@ -8,6 +8,76 @@ interface Props {
 const { t } = Astro.props;
 const s = t.services;
 const c = s.concept;
+const d = c.dash;
+const a = c.app;
+
+/* 24px line icons, stroked with currentColor. */
+const I = {
+  overview: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  arrivals: 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3',
+  calendar: 'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18M8 2v4M16 2v4',
+  villas: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  guests: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+  bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
+  plus: 'M12 5v14M5 12h14',
+  left: 'M15 18l-6-6 6-6',
+  right: 'M9 18l6-6-6-6',
+  sidebar: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 4v16',
+  share: 'M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
+  tabs: 'M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3M5 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z',
+  reload: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  wave: 'M2 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0',
+  pin: 'M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  user: 'M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
+  heart: 'M12 20s-8-5.1-8-10.6A4.4 4.4 0 0 1 12 6.8a4.4 4.4 0 0 1 8 2.6C20 14.9 12 20 12 20z',
+  arrow: 'M12 20V4M6 10l6-6 6 6',
+};
+const navIcons = [I.overview, I.arrivals, I.calendar, I.villas, I.guests, I.chat];
+const reqIcons = [I.clock, I.chat, I.villas];
+const tabIcons = [I.wave, I.pin, I.calendar, I.user];
+const initials = (n: string) =>
+  n
+    .split(' ')
+    .map((w) => w[0])
+    .join('');
+
+/* Occupancy for the next 14 days across seven villas, so it moves in sevenths. */
+const occ = [86, 71, 86, 71, 86, 100, 100, 86, 71, 57, 71, 86, 100, 100];
+const bars = occ.map((v, i) => ({ x: 31 + i * 13.6, y: 88 - v * 0.8, h: v * 0.8 }));
+
+/* Today's tide at Uluwatu: cosine between the turning points (hour, metres). */
+const turns = [
+  [-0.9, 0.6],
+  [5.2, 1.9],
+  [11.63, 0.4],
+  [17.7, 1.6],
+  [23.9, 0.6],
+  [30, 1.9],
+];
+const tideAt = (t: number) => {
+  const k = turns.findIndex(([h]) => h > t);
+  const [t0, h0] = turns[k - 1];
+  const [t1, h1] = turns[k];
+  return h0 + ((h1 - h0) * (1 - Math.cos((Math.PI * (t - t0)) / (t1 - t0)))) / 2;
+};
+const tx = (t: number) => 8 + (t / 24) * 284;
+const ty = (h: number) => 66 - (h / 2) * 56;
+const tidePts = Array.from({ length: 49 }, (_, i) => `${tx(i / 2).toFixed(1)} ${ty(tideAt(i / 2)).toFixed(1)}`);
+const tideLine = `M${tidePts.join(' L')}`;
+const tideArea = `${tideLine} L${tx(24)} 66 L${tx(0)} 66 Z`;
+const now = { x: tx(5.5), y: ty(tideAt(5.5)) };
+
+/* Hourly wave height (ft, middle of the range) and where the wind blows to, in degrees. */
+const hourFt = [4.5, 4.5, 3.5, 3.5, 3];
+const hourWind = [300, 300, 315, 340, 10];
+
+const dashLabel = `Laras Villas, ${d.heading}, ${d.date}. ${d.kpis.map((k) => `${k.label}: ${k.value}`).join(', ')}. ${d.rows
+  .map((r) => `${r.guest}, ${r.villa}, ${r.date}, ${r.status}`)
+  .join('; ')}.`;
+const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period} ${a.periodValue}, ${a.wind} ${a.windValue} ${a.windDir}. ${a.tide}: ${a.high} ${a.highValue}, ${a.low} ${a.lowValue}. ${a.lesson}, ${a.lessonText}.`;
 ---
 
 <section id="services" aria-labelledby="services-title">
@@ -43,51 +113,213 @@ const c = s.concept;
   <div class="wrap fold">
     <figure class="concept" data-reveal>
       <div class="mocks">
-        <div class="browser dash" role="img" aria-label={`${c.browserTitle}: ${c.dash.heading}`}>
-          <div class="browser-bar"><i></i><i></i><i></i><span>{c.browserTitle}</span></div>
-          <div class="dash-body">
-            <aside class="dash-nav">
-              <b>Laras</b>
-              {c.dash.nav.map((n, i) => <span class={i === 0 ? 'on' : ''}>{n}</span>)}
-            </aside>
-            <div class="dash-main">
-              <p class="dash-h">{c.dash.heading}</p>
-              <div class="table">
-                <div class="tr th">{c.dash.cols.map((col, i) => <span class={`c${i}`}>{col}</span>)}</div>
-                {c.dash.rows.map((r) => (
-                  <div class="tr">
-                    {r.map((cell, i) => (
-                      <span class={`c${i}`}>{i === 3 ? <em class={cell === c.dash.rows[2][3] ? 'warn' : ''}>{cell}</em> : cell}</span>
-                    ))}
+        <div class="mac" role="img" aria-label={dashLabel}>
+          <div class="ui">
+            <div class="mac-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <svg class="ico tb-side" viewBox="0 0 24 24"><path d={I.sidebar} /></svg>
+              <span class="tb-nav">
+                <svg class="ico" viewBox="0 0 24 24"><path d={I.left} /></svg>
+                <svg class="ico off" viewBox="0 0 24 24"><path d={I.right} /></svg>
+              </span>
+              <span class="url">
+                <svg class="lock" viewBox="0 0 12 14"><path d="M3 6V4.2a3 3 0 0 1 6 0V6h.4c.9 0 1.6.7 1.6 1.6v4.8c0 .9-.7 1.6-1.6 1.6H2.6c-.9 0-1.6-.7-1.6-1.6V7.6C1 6.7 1.7 6 2.6 6H3zm1.4 0h3.2V4.2a1.6 1.6 0 0 0-3.2 0V6z" /></svg>
+                admin.larasvillas.com
+                <svg class="ico reload" viewBox="0 0 24 24"><path d={I.reload} /></svg>
+              </span>
+              <span class="tb-end">
+                <svg class="ico" viewBox="0 0 24 24"><path d={I.share} /></svg>
+                <svg class="ico" viewBox="0 0 24 24"><path d={I.plus} /></svg>
+                <svg class="ico" viewBox="0 0 24 24"><path d={I.tabs} /></svg>
+              </span>
+            </div>
+
+            <div class="shell">
+              <aside class="side">
+                <p class="brand"><span class="mark">L</span><span class="name">Laras<small>Villas</small></span></p>
+                <nav>
+                  {d.nav.map((n, i) => (
+                    <span class={i === 1 ? 'on' : ''}>
+                      <svg class="ico" viewBox="0 0 24 24"><path d={navIcons[i]} /></svg>
+                      <b>{n}</b>
+                      {i === 5 && <em>5</em>}
+                    </span>
+                  ))}
+                </nav>
+                <p class="me">
+                  <img src={path('/work/villa/p-3.webp')} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                  <span><b>{d.user}</b><small>{d.role}</small></span>
+                </p>
+              </aside>
+
+              <div class="main">
+                <div class="top">
+                  <div class="title">
+                    <p class="h">{d.heading}</p>
+                    <p class="date">{d.date}</p>
                   </div>
-                ))}
+                  <span class="search">
+                    <svg class="ico" viewBox="0 0 24 24"><path d={I.search} /></svg>
+                    {d.search}
+                    <kbd>⌘K</kbd>
+                  </span>
+                  <span class="bell"><svg class="ico" viewBox="0 0 24 24"><path d={I.bell} /></svg><i></i></span>
+                  <span class="new"><svg class="ico" viewBox="0 0 24 24"><path d={I.plus} /></svg><span>{d.button}</span></span>
+                </div>
+
+                <div class="kpis">
+                  {d.kpis.map((k, i) => (
+                    <div class="kpi">
+                      <span>{k.label}</span>
+                      <b>{k.value}</b>
+                      <small class={i === 0 ? 'up' : ''}>{k.note}</small>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="card tbl">
+                  <div class="tr th">{d.cols.map((col, i) => <span class={`c${i}`}>{col}</span>)}</div>
+                  {d.rows.map((r, i) => (
+                    <div class="tr">
+                      <span class="c0 guest">
+                        {r.photo ? (
+                          <img src={path(`/work/villa/${r.photo}.webp`)} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                        ) : (
+                          <i class={`ini t${i % 2}`}>{initials(r.guest)}</i>
+                        )}
+                        <span><b>{r.guest}</b><small>{r.party}</small></span>
+                      </span>
+                      <span class="c1 villa">
+                        <img src={path(`/work/villa/${r.img}-xs.webp`)} alt="" width="120" height="90" loading="lazy" decoding="async" />
+                        <b>{r.villa}</b>
+                      </span>
+                      <span class="c2 when"><b>{r.date}</b><small>{r.time}</small></span>
+                      <span class="c3"><em class={`pill ${r.tone}`}>{r.status}</em></span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div class="rail">
+                <div class="card chart">
+                  <p class="card-h"><b>{d.chart}</b><small>{d.chartSub}</small></p>
+                  <svg viewBox="0 0 220 104">
+                    {[0, 50, 100].map((v) => (
+                      <g>
+                        <line x1="28" x2="220" y1={88 - v * 0.8} y2={88 - v * 0.8} class={v === 0 ? 'base' : 'grid'} />
+                        <text x="0" y={91 - v * 0.8}>{v}%</text>
+                      </g>
+                    ))}
+                    {bars.map((b, i) => (
+                      <rect x={b.x} y={b.y} width="8" height={b.h} rx="2" class={i === 0 ? 'today' : i < 7 ? 'wk' : ''} />
+                    ))}
+                    {d.days.map((day, i) => (i % 2 === 0 ? <text x={35 + i * 13.6} y="102" text-anchor="middle">{day}</text> : null))}
+                  </svg>
+                </div>
+                <div class="card reqs">
+                  <p class="card-h"><b>{d.side}</b><em class="count">5</em></p>
+                  {d.requests.map((r, i) => (
+                    <div class="req">
+                      <span class="req-ico"><svg class="ico" viewBox="0 0 24 24"><path d={reqIcons[i]} /></svg></span>
+                      <span><b>{r.text}</b><small>{r.villa} · {r.when}</small></span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-            <aside class="dash-side">
-              <p class="dash-h">{c.dash.side}</p>
-              {c.dash.requests.map((r) => <span class="req">{r}</span>)}
-            </aside>
           </div>
         </div>
 
-        <div class="phone app" role="img" aria-label={`Ombak: ${c.app.place}, ${c.app.size}, ${c.app.wind}`}>
-          <div class="screen">
-            <p class="app-top"><b>OMBAK</b><span>{c.app.time}</span></p>
-            <p class="app-place">{c.app.place}</p>
-            <p class="app-size">{c.app.size}</p>
-            <p class="chips"><span>{c.app.wind}</span><span>{c.app.water}</span></p>
-            <div class="tide">
-              <span>{c.app.tide}</span>
-              <svg viewBox="0 0 200 60" preserveAspectRatio="none">
-                <path d="M0 40 C 30 10, 60 10, 90 32 S 150 58, 200 20" fill="none" stroke="#d23b33" stroke-width="2.5" />
-                <circle cx="62" cy="17" r="4" fill="#d23b33" />
-              </svg>
+        <div class="iphone" role="img" aria-label={appLabel}>
+          <div class="frame">
+            <div class="screen">
+              <div class="hero">
+                <img src={path('/work/surf/day-3-water.webp')} alt="" width="600" height="750" loading="lazy" decoding="async" />
+                <div class="status">
+                  <b>9:41</b>
+                  <span class="sys">
+                    <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+                    <svg viewBox="0 0 17 12"><path d="M8.5 2.3c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8.5.6 10.4 10.4 0 0 0 1.1 3.6l1.2 1.2a8.8 8.8 0 0 1 6.2-2.5zm0 3.4c1.5 0 2.8.6 3.8 1.5L13.5 6a7 7 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5zm0 3.4c.6 0 1.1.2 1.5.6L8.5 11.2 6.9 9.7c.4-.4 1-.6 1.6-.6z" /></svg>
+                    <svg viewBox="0 0 28 13"><rect x="0.5" y="0.5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity="0.4" /><rect x="2" y="2" width="17" height="9" rx="2.5" /><path d="M26 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill-opacity="0.4" /></svg>
+                  </span>
+                </div>
+                <div class="hero-top">
+                  <span class="wordmark">OMBAK</span>
+                  <span class="glass"><svg class="ico" viewBox="0 0 24 24"><path d={I.heart} /></svg></span>
+                </div>
+                <div class="hero-txt">
+                  <small>{a.region}</small>
+                  <b>{a.place}</b>
+                  <span class="rate"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span>{a.rating} · {a.updated}</span>
+                </div>
+              </div>
+              <span class="island"></span>
+
+              <div class="stats">
+                <div><small>{a.waves}</small><b>{a.size}<u>{a.unit}</u></b></div>
+                <div><small>{a.period}</small><b>{a.periodValue}</b></div>
+                <div>
+                  <small>{a.wind}</small>
+                  <b><svg class="ico dir" viewBox="0 0 24 24" style="--r: 300deg"><path d={I.arrow} /></svg>{a.windValue}</b>
+                  <span class="tag">{a.windDir}</span>
+                </div>
+              </div>
+
+              <div class="hours">
+                {a.hours.map((h, i) => (
+                  <div class={i === 0 ? 'now' : ''}>
+                    <small>{h}</small>
+                    <span class="bar"><i style={`--h: ${hourFt[i] / 5}`}></i></span>
+                    <b>{a.heights[i]}</b>
+                    <svg class="ico dir" viewBox="0 0 24 24" style={`--r: ${hourWind[i]}deg`}><path d={I.arrow} /></svg>
+                  </div>
+                ))}
+              </div>
+
+              <div class="tide">
+                <p class="tide-h"><b>{a.tide}</b><small>{a.updated}</small></p>
+                <svg viewBox="0 0 300 80">
+                  <defs>
+                    <linearGradient id="tide-fill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#7fb6c4" stop-opacity="0.45" />
+                      <stop offset="1" stop-color="#7fb6c4" stop-opacity="0.04" />
+                    </linearGradient>
+                  </defs>
+                  {[0, 6, 12, 18, 24].map((h) => (
+                    <g>
+                      <line x1={tx(h)} x2={tx(h)} y1="8" y2="66" class="grid" />
+                      <text x={tx(h)} y="78" text-anchor={h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}>{String(h).padStart(2, '0')}</text>
+                    </g>
+                  ))}
+                  <path d={tideArea} fill="url(#tide-fill)" />
+                  <path d={tideLine} class="line" />
+                  <circle cx={tx(5.2)} cy={ty(1.9)} r="2.6" class="ext" />
+                  <circle cx={tx(11.63)} cy={ty(0.4)} r="2.6" class="ext" />
+                  <line x1={now.x} x2={now.x} y1="4" y2="66" class="now" />
+                  <circle cx={now.x} cy={now.y} r="4.2" class="dot" />
+                </svg>
+                <p class="hilo">
+                  <span><i class="up"></i><b>{a.high}</b> {a.highValue}</span>
+                  <span><i></i><b>{a.low}</b> {a.lowValue}</span>
+                </p>
+              </div>
+
+              <div class="lesson">
+                <i class="coach">W</i>
+                <span><small>{a.lesson}</small><b>{a.lessonText}</b></span>
+                <span class="msg"><svg class="ico" viewBox="0 0 24 24"><path d={I.chat} /></svg></span>
+              </div>
+
+              <nav class="tabs">
+                {a.tabs.map((tab, i) => (
+                  <span class={i === 0 ? 'on' : ''}>
+                    <svg class="ico" viewBox="0 0 24 24"><path d={tabIcons[i]} /></svg>
+                    {tab}
+                  </span>
+                ))}
+              </nav>
+              <span class="home-bar"></span>
             </div>
-            <div class="lesson">
-              <span>{c.app.lesson}</span>
-              <b>{c.app.lessonText}</b>
-            </div>
-            <span class="app-btn">{c.app.button}</span>
           </div>
         </div>
       </div>
@@ -190,16 +422,16 @@ const c = s.concept;
     }
   }
 
-  /* Concept mockups */
-  /* The concept screens get a screen of their own; the mock area grows with the
-     screen height so the fold reads as full, not as a small figure in a big room. */
+  /* App screens: a Laras back office in a Safari window and the Ombak app on an
+     iPhone. Both are drawn as product screenshots, so every size inside them
+     scales from the device width (em off a cqi font size), like a scaled image. */
   .concept {
     width: 100%;
   }
 
   .mocks {
     display: grid;
-    gap: 1.5rem;
+    gap: 2rem;
     align-items: center;
     padding: clamp(1.25rem, 4vw, 4rem);
     border-radius: var(--radius);
@@ -209,7 +441,7 @@ const c = s.concept;
 
   @media (min-width: 52rem) {
     .mocks {
-      grid-template-columns: 1fr 16rem;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: clamp(2rem, 4vw, 4rem);
     }
   }
@@ -222,217 +454,1230 @@ const c = s.concept;
     font-size: 0.9375rem;
   }
 
-  .dash {
+  .ico {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mocks p {
+    margin: 0;
+  }
+
+  .mocks small {
+    display: block;
+    font-size: 0.9em;
+  }
+
+  .mocks b {
+    font-weight: 600;
+  }
+
+  .mocks em,
+  .mocks i {
+    font-style: normal;
+  }
+
+  /* ---------- Safari window ---------- */
+  .mac {
     container-type: inline-size;
-    font-size: 0.8125rem;
-  }
-
-  .browser-bar span {
-    margin-left: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  .dash-body {
-    display: grid;
-    grid-template-columns: 1fr;
-    min-height: 17rem;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0.7rem;
     background: #fbfaf7;
-    color: #1b1b19;
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.24),
+      0 2px 4px rgb(0 0 0 / 0.04),
+      0 14px 28px -10px rgb(0 0 0 / 0.14),
+      0 44px 80px -30px rgb(0 0 0 / 0.28);
   }
 
-  .dash-nav,
-  .dash-side {
+  .ui {
+    font-size: clamp(0.5625rem, 1.2cqi, 0.8125rem);
+    line-height: 1.35;
+    color: #1b1b19;
+    letter-spacing: -0.003em;
+  }
+
+  .mac-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    height: 3.7em;
+    padding-inline: 1.15em;
+    background: #f6f5f3;
+    border-bottom: 1px solid #dddbd7;
+    color: #77756f;
+  }
+
+  .lights {
+    display: flex;
+    gap: 0.62em;
+  }
+
+  .lights i {
+    width: 1.05em;
+    height: 1.05em;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+  }
+
+  .lights i:nth-child(2) {
+    background: #febc2e;
+  }
+
+  .lights i:nth-child(3) {
+    background: #28c840;
+  }
+
+  .mac-bar .ico {
+    width: 1.3em;
+    height: 1.3em;
+    stroke-width: 1.6;
+  }
+
+  .tb-side,
+  .tb-end {
     display: none;
   }
 
-  .dash-main {
-    padding: 1.25rem;
+  .tb-nav {
+    display: flex;
+    gap: 0.5em;
   }
 
-  .dash-h {
-    margin-bottom: 0.9rem;
+  .tb-nav .off {
+    opacity: 0.35;
+  }
+
+  .url {
+    display: flex;
+    flex: 0 1 32em;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-width: 0;
+    height: 2.4em;
+    margin-inline: auto;
+    padding-inline: 0.8em;
+    border-radius: 0.6em;
+    background: #e9e8e5;
+    color: #2f2e2b;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .lock {
+    width: 0.75em;
+    height: 0.85em;
+    fill: #77756f;
+  }
+
+  .url .reload {
+    position: absolute;
+    right: 0.7em;
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side,
+  .rail {
+    display: none;
+  }
+
+  .main {
+    display: grid;
+    align-content: start;
+    gap: 1.25em;
+    min-width: 0;
+    padding: 1.6em 1.7em 1.8em;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+
+  .title {
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .h {
+    font-size: 1.65em;
     font-weight: 650;
-    font-size: 1rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .date {
+    margin-top: 0.2em !important;
+    color: #7a776f;
+  }
+
+  .search,
+  .bell {
+    display: none;
+  }
+
+  .search {
+    align-items: center;
+    gap: 0.5em;
+    width: 15em;
+    height: 2.65em;
+    padding-inline: 0.75em;
+    border: 1px solid #e4dfd4;
+    border-radius: 0.55em;
+    background: #fff;
+    color: #8c887e;
+  }
+
+  kbd {
+    margin-left: auto;
+    padding: 0 0.4em;
+    border: 1px solid #e4dfd4;
+    border-radius: 0.3em;
+    font: inherit;
+    font-size: 0.85em;
+    color: #8c887e;
+  }
+
+  .bell {
+    position: relative;
+    place-items: center;
+    width: 2.65em;
+    height: 2.65em;
+    border: 1px solid #e4dfd4;
+    border-radius: 0.55em;
+    background: #fff;
+    color: #4d4a44;
+  }
+
+  .bell i {
+    position: absolute;
+    top: 0.55em;
+    right: 0.6em;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: #c4512d;
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  .new {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: 2.65em;
+    padding-inline: 0.75em;
+    border-radius: 0.55em;
+    background: #1b1b19;
+    color: #fbfaf7;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .new span {
+    display: none;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8em;
+  }
+
+  .kpi,
+  .card {
+    background: #fff;
+    border: 1px solid #ebe6dc;
+    border-radius: 0.75em;
+    box-shadow: 0 1px 2px rgb(27 27 25 / 0.04);
+  }
+
+  .kpi {
+    display: grid;
+    gap: 0.15em;
+    min-width: 0;
+    padding: 0.95em 1.1em;
+  }
+
+  .kpi:nth-child(n + 3) {
+    display: none;
+  }
+
+  .kpi span,
+  .kpi small {
+    overflow: hidden;
+    color: #77736b;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .kpi b {
+    font-size: 1.9em;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi small.up {
+    color: #2f6b35;
+  }
+
+  .tbl {
+    overflow: hidden;
   }
 
   .tr {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.1fr;
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1em;
     align-items: center;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid #e4dfd4;
+    padding: 0.72em 1.1em;
+    border-top: 1px solid #f0ece4;
   }
 
-  .tr .c2 {
+  .tr:nth-child(n + 6) {
     display: none;
   }
 
   .th {
-    color: #6d6a62;
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    padding-block: 0.65em;
+    border-top: 0;
+    background: #faf8f4;
+    color: #7d7a72;
+    font-size: 0.9em;
+    font-weight: 500;
   }
 
-  .tr em {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
+  .tr .c1,
+  .tr .c2 {
+    display: none;
+  }
+
+  .c3 {
+    justify-self: end;
+  }
+
+  .guest,
+  .villa {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-width: 0;
+  }
+
+  .guest > span,
+  .when {
+    min-width: 0;
+  }
+
+  .guest b,
+  .villa b,
+  .when b,
+  .tr small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .guest b,
+  .villa b,
+  .when b {
+    font-weight: 550;
+  }
+
+  .tr small {
+    color: #86827a;
+  }
+
+  .guest img,
+  .ini {
+    flex: none;
+    width: 2.45em;
+    height: 2.45em;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .ini {
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    background: #ece3d2;
+    color: #6b5531;
+  }
+
+  .ini.t0 {
+    background: #dde8ea;
+    color: #2d4d58;
+  }
+
+  .villa img {
+    flex: none;
+    width: 2.9em;
+    height: 2.2em;
+    border-radius: 0.35em;
+    object-fit: cover;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.22em 0.65em 0.22em 0.55em;
     border-radius: 999px;
-    background: #e9efe6;
-    color: #2e4d28;
-    font-style: normal;
-    font-size: 0.75rem;
+    font-size: 0.92em;
+    font-weight: 500;
     white-space: nowrap;
   }
 
-  .tr em.warn {
-    background: #fbe7c4;
-    color: #6b4500;
+  .pill::before {
+    content: '';
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
   }
 
-  @container (min-width: 36rem) {
-    .dash-body {
-      grid-template-columns: 9rem 1fr 11rem;
+  .pill.ok {
+    background: #e8f1e4;
+    color: #2f5d2a;
+  }
+
+  .pill.info {
+    background: #e6eef7;
+    color: #29507c;
+  }
+
+  .pill.warn {
+    background: #fcf0d6;
+    color: #80520a;
+  }
+
+  /* Sidebar */
+  .side {
+    flex-direction: column;
+    gap: 0.25em;
+    padding: 1.3em 0.75em;
+    background: #f3f0e9;
+    border-right: 1px solid #e6e1d6;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    padding: 0 0.35em 1.2em;
+  }
+
+  .mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.3em;
+    height: 2.3em;
+    border-radius: 0.55em;
+    background: #1b1b19;
+    color: #fbfaf7;
+    font-family: 'Bodoni Moda Variable', Didot, Georgia, serif;
+    font-size: 1.05em;
+  }
+
+  .name {
+    display: none;
+    font-family: 'Bodoni Moda Variable', Didot, Georgia, serif;
+    font-size: 1.1em;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .name small {
+    font-family: var(--font);
+    font-size: 0.66em;
+    letter-spacing: 0.08em;
+    color: #8a867c;
+  }
+
+  .side nav {
+    display: grid;
+    gap: 0.2em;
+  }
+
+  .side nav span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    padding: 0.6em;
+    border-radius: 0.5em;
+    color: #5f5c55;
+  }
+
+  .side nav b,
+  .side nav em,
+  .me span {
+    display: none;
+  }
+
+  .side nav b {
+    font-weight: 500;
+  }
+
+  .side nav .on {
+    background: #fff;
+    color: #1b1b19;
+    box-shadow:
+      0 0 0 1px #e6e1d6,
+      0 1px 2px rgb(27 27 25 / 0.06);
+  }
+
+  .side nav .on b {
+    font-weight: 600;
+  }
+
+  .side nav em {
+    margin-left: auto;
+    padding: 0 0.5em;
+    border-radius: 999px;
+    background: #1b1b19;
+    color: #fbfaf7;
+    font-size: 0.82em;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .me {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    margin-top: auto !important;
+    padding: 0.9em 0.2em 0;
+    border-top: 1px solid #e3ded3;
+  }
+
+  .me img {
+    flex: none;
+    width: 2.3em;
+    height: 2.3em;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .me small {
+    color: #8a867c;
+  }
+
+  /* Right rail */
+  .rail {
+    align-content: start;
+    gap: 1.1em;
+    padding: 1.6em 1.6em 1.8em 0;
+  }
+
+  .card-h {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5em;
+    padding: 0.95em 1.1em 0.4em;
+  }
+
+  .card-h b {
+    font-size: 1.05em;
+  }
+
+  .card-h small {
+    color: #86827a;
+  }
+
+  .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.3em 1em 0.9em 0.9em;
+  }
+
+  .chart text {
+    fill: #8c887e;
+    font-size: 9px;
+    font-family: var(--font);
+  }
+
+  .chart line {
+    stroke: #efebe3;
+    stroke-width: 1;
+  }
+
+  .chart line.base {
+    stroke: #ddd7cb;
+  }
+
+  .chart rect {
+    fill: #e3dccd;
+  }
+
+  .chart rect.wk {
+    fill: #b9a37c;
+  }
+
+  .chart rect.today {
+    fill: #1b1b19;
+  }
+
+  .count {
+    padding: 0 0.5em;
+    border-radius: 999px;
+    background: #f3efe6;
+    color: #5f5c55;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  .req {
+    display: flex;
+    gap: 0.7em;
+    align-items: center;
+    padding: 0.7em 1.1em;
+    border-top: 1px solid #f0ece4;
+  }
+
+  .reqs .card-h {
+    padding-bottom: 0.7em;
+  }
+
+  .req > span:last-child {
+    min-width: 0;
+  }
+
+  .req b {
+    display: block;
+    font-weight: 550;
+  }
+
+  .req small {
+    color: #86827a;
+  }
+
+  .req-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 0.5em;
+    background: #f3f0e9;
+    color: #6b5531;
+  }
+
+  @container (min-width: 32rem) {
+    .shell {
+      grid-template-columns: 4em minmax(0, 1fr);
     }
-    .dash-nav,
-    .dash-side {
+    .side {
       display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      padding: 1.25rem 1rem;
     }
-    .dash-nav {
-      background: #1b1b19;
-      color: #d9d6cd;
+    .kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .dash-nav b {
-      margin-bottom: 0.75rem;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-weight: 400;
-      font-size: 1.125rem;
-      letter-spacing: 0.25em;
-      color: #fbfaf7;
-    }
-    .dash-nav span {
-      padding: 0.35rem 0.6rem;
-      border-radius: 0.4rem;
-    }
-    .dash-nav .on {
-      background: #34332f;
-      color: #fbfaf7;
-    }
-    .dash-side {
-      border-left: 1px solid #e4dfd4;
-    }
-    .req {
-      padding: 0.6rem 0.7rem;
-      border: 1px solid #e4dfd4;
-      border-radius: 0.5rem;
-      background: #fff;
-      font-size: 0.75rem;
+    .kpi:nth-child(n + 3) {
+      display: grid;
     }
     .tr {
-      grid-template-columns: 1fr 1fr 0.9fr 1.1fr;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 1fr) 10.5em;
+    }
+    .tr:nth-child(n + 6) {
+      display: grid;
+    }
+    .tr .c1 {
+      display: flex;
     }
     .tr .c2 {
       display: block;
     }
+    .search {
+      display: flex;
+    }
+    .bell {
+      display: grid;
+    }
+    .new span {
+      display: inline;
+    }
+    .tb-end {
+      display: flex;
+      gap: 1.2em;
+    }
   }
 
-  .app {
-    width: min(16rem, 70%, (var(--screen) - 2 * var(--fold-pad) - 12rem) * 0.48);
-    min-width: 12rem;
+  @container (min-width: 50rem) {
+    .shell {
+      grid-template-columns: 12.5em minmax(0, 1fr) 17em;
+    }
+    .rail {
+      display: grid;
+    }
+    .name {
+      display: block;
+    }
+    .side nav span,
+    .me {
+      justify-content: flex-start;
+    }
+    .side nav b,
+    .side nav em {
+      display: block;
+    }
+    .me span {
+      display: block;
+      min-width: 0;
+    }
+    .tb-side {
+      display: block;
+    }
+  }
+
+  /* ---------- iPhone ---------- */
+  /* The screen is laid out in iPhone points: 1em = 16pt on a 393pt-wide screen. */
+  .iphone {
     container-type: inline-size;
+    position: relative;
     justify-self: center;
+    width: min(17.5rem, 72%);
+    min-width: 12.5rem;
+  }
+
+  /* Beside the window the phone's column is sized by the phone, so it takes its
+     width from the screen height: the whole panel fits in one screen. */
+  @media (min-width: 52rem) {
+    .iphone {
+      width: clamp(12.5rem, (var(--screen) - 2 * var(--fold-pad) - 11rem) * 0.48, 18rem);
+    }
+  }
+
+  .frame {
+    position: relative;
+    padding: 3.1cqi;
+    border-radius: 16cqi;
+    background: #0c0c0d;
+    box-shadow:
+      0 0 0 0.7cqi #2b2b2e,
+      0 0 0 1.15cqi #5d5d62,
+      0 0 0 1.45cqi #1d1d1f,
+      0 50px 80px -30px rgb(0 0 0 / 0.42),
+      0 20px 36px -18px rgb(0 0 0 / 0.3);
+  }
+
+  .frame::before,
+  .frame::after {
+    content: '';
+    position: absolute;
+    width: 1.1cqi;
+    border-radius: 1cqi;
+    background: linear-gradient(90deg, #3c3c40, #6a6a70);
+  }
+
+  .frame::before {
+    left: -2.3cqi;
+    top: 20%;
+    height: 12%;
+    box-shadow: 0 -9cqi 0 #4a4a4f;
+  }
+
+  .frame::after {
+    right: -2.3cqi;
+    top: 26%;
+    height: 15%;
+    background: linear-gradient(90deg, #6a6a70, #3c3c40);
   }
 
   .screen {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    aspect-ratio: 9 / 18.5;
-    padding: 1.1rem 1rem 1rem;
-    border-radius: 1.35rem;
-    background: #fbfaf7;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 393 / 852;
+    border-radius: 13cqi;
+    background: #f2f4f4;
     color: #121212;
-    font-size: 0.75rem;
+    font-size: 3.81cqi;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
-  .app-top {
+  .island {
+    position: absolute;
+    top: 0.69em;
+    left: 50%;
+    z-index: 4;
+    width: 7.8em;
+    height: 2.3em;
+    border-radius: 999px;
+    background: #000;
+    transform: translateX(-50%);
+  }
+
+  .hero {
+    position: relative;
+    height: 19.5em;
+    color: #fff;
+  }
+
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 64%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(10 25 35 / 0.45),
+      rgb(10 25 35 / 0) 32%,
+      rgb(10 25 35 / 0) 42%,
+      rgb(10 25 35 / 0.78)
+    );
+  }
+
+  .status,
+  .hero-top,
+  .hero-txt {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .status {
+    top: 0;
+    left: 0;
+    right: 0;
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    height: 3.35em;
+    padding: 0.2em 1.9em 0 2.5em;
+  }
+
+  .status b {
+    font-size: 1.0625em;
+    letter-spacing: -0.01em;
+  }
+
+  .sys {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .sys svg {
+    height: 0.75em;
+    width: auto;
+    fill: currentColor;
+  }
+
+  .sys svg:last-child {
+    height: 0.82em;
+  }
+
+  .hero-top {
+    top: 3.6em;
+    left: 1.15em;
+    right: 1.15em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wordmark {
+    font-weight: 800;
+    font-size: 0.9em;
+    letter-spacing: 0.16em;
+  }
+
+  .glass {
+    display: grid;
+    place-items: center;
+    width: 2.25em;
+    height: 2.25em;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .glass .ico {
+    width: 1.15em;
+    height: 1.15em;
+    fill: #fff;
+    stroke: none;
+  }
+
+  .hero-txt {
+    left: 1.25em;
+    right: 1.25em;
+    bottom: 2.35em;
+  }
+
+  .hero-txt small {
+    font-size: 0.8125em;
+    font-weight: 500;
+    opacity: 0.88;
+  }
+
+  .hero-txt b {
+    display: block;
+    font-size: 2.2em;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .rate {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 0.3em;
+    font-size: 0.8125em;
+    font-weight: 500;
+  }
+
+  .dots {
+    display: flex;
+    gap: 0.2em;
+  }
+
+  .dots i {
+    width: 1.1em;
+    height: 0.35em;
+    border-radius: 1em;
+    background: #ff6a5c;
+  }
+
+  .dots i:last-child {
+    background: rgb(255 255 255 / 0.35);
+  }
+
+  .stats {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: -1.6em 0.9em 0;
+    padding: 0.8em 0.3em 0.75em;
+    border-radius: 1.2em;
+    background: #fff;
+    text-align: center;
+    box-shadow:
+      0 0.4em 1.4em rgb(18 18 18 / 0.1),
+      0 0 0 1px rgb(18 18 18 / 0.04);
+  }
+
+  .stats > div + div {
+    border-left: 1px solid #edf0f0;
+  }
+
+  .stats small,
+  .hours small,
+  .tide small,
+  .lesson small {
     color: #5b6366;
+    font-size: 0.72em;
+    font-weight: 500;
   }
 
-  .app-top b {
+  .stats b {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.1em;
+    margin-top: 0.15em;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats u {
+    margin-left: 0.15em;
+    font-size: 0.58em;
+    font-weight: 600;
+    text-decoration: none;
+    color: #5b6366;
+    letter-spacing: 0;
+  }
+
+  .dir {
+    width: 0.8em;
+    height: 0.8em;
+    stroke-width: 2.6;
     color: #d23b33;
-    letter-spacing: 0.08em;
+    transform: rotate(var(--r));
+    align-self: center;
   }
 
-  .app-place {
-    margin-top: 0.75rem;
-    font-size: 0.875rem;
+  .tag {
+    display: inline-block;
+    margin-top: 0.3em;
+    padding: 0.05em 0.5em;
+    border-radius: 1em;
+    background: #e3eef0;
+    color: #23434b;
+    font-size: 0.66em;
     font-weight: 600;
   }
 
-  .app-size {
-    font-size: min(2.75rem, 16cqi);
-    white-space: nowrap;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 0.95;
-  }
-
-  .chips {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  .chips span {
-    white-space: nowrap;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: #e3eef0;
-  }
-
+  .hours,
   .tide {
-    margin-top: 0.5rem;
-    padding: 0.7rem;
-    border-radius: 0.75rem;
+    margin: 0.85em 0.9em 0;
+    border-radius: 1.1em;
     background: #fff;
-    border: 1px solid #d9dcdb;
+    box-shadow: 0 0 0 1px rgb(18 18 18 / 0.05);
+  }
+
+  .hours {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0.7em 0.3em 0.6em;
+    text-align: center;
+  }
+
+  .hours > div {
+    display: grid;
+    justify-items: center;
+    gap: 0.25em;
+  }
+
+  .hours .now small {
+    color: #d23b33;
+    font-weight: 700;
+  }
+
+  .bar {
+    display: flex;
+    align-items: flex-end;
+    width: 0.55em;
+    height: 2.8em;
+    border-radius: 1em;
+    background: #eef3f4;
+    overflow: hidden;
+  }
+
+  .bar i {
+    width: 100%;
+    height: calc(var(--h) * 100%);
+    border-radius: 1em;
+    background: #8fc0cc;
+  }
+
+  .now .bar i {
+    background: #d23b33;
+  }
+
+  .hours b {
+    font-size: 0.8em;
+    font-weight: 650;
+  }
+
+  .hours .dir {
+    width: 0.75em;
+    height: 0.75em;
     color: #5b6366;
   }
 
+  .tide {
+    padding: 0.75em 0.9em 0.7em;
+  }
+
+  .tide-h {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .tide-h b {
+    font-size: 0.95em;
+    font-weight: 700;
+  }
+
   .tide svg {
+    display: block;
     width: 100%;
-    height: 3rem;
-    margin-top: 0.35rem;
+    height: auto;
+    margin-top: 0.3em;
+    overflow: visible;
+  }
+
+  .tide text {
+    fill: #8a9295;
+    font-size: 9px;
+    font-family: var(--font);
+  }
+
+  .tide line.grid {
+    stroke: #eef1f1;
+  }
+
+  .tide .line {
+    fill: none;
+    stroke: #3f8da0;
+    stroke-width: 2;
+  }
+
+  .tide .ext {
+    fill: #fff;
+    stroke: #3f8da0;
+    stroke-width: 1.5;
+  }
+
+  .tide line.now {
+    stroke: #d23b33;
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+  }
+
+  .tide .dot {
+    fill: #d23b33;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+
+  .hilo {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.35em !important;
+    font-size: 0.72em;
+    color: #5b6366;
+    white-space: nowrap;
+  }
+
+  .hilo b {
+    color: #121212;
+  }
+
+  .hilo i {
+    display: inline-block;
+    margin-right: 0.35em;
+    border-inline: 0.32em solid transparent;
+    border-top: 0.45em solid #3f8da0;
+  }
+
+  .hilo i.up {
+    border-top: 0;
+    border-bottom: 0.45em solid #3f8da0;
   }
 
   .lesson {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.7rem;
-    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    margin: 0.85em 0.9em 0;
+    padding: 0.65em 0.7em;
+    border-radius: 1.1em;
     background: #121212;
     color: #fbfaf7;
   }
 
-  .lesson span {
-    color: #b9bfc1;
+  .lesson > span:nth-child(2) {
+    min-width: 0;
+    flex: 1;
   }
 
-  .app-btn {
-    margin-top: auto;
-    padding: 0.7rem;
-    border-radius: 999px;
+  .lesson small {
+    color: #a9b1b4;
+  }
+
+  .lesson b {
+    display: block;
+    overflow: hidden;
+    font-size: 0.86em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .coach {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 50%;
     background: #d23b33;
-    color: #fff;
-    text-align: center;
+    font-weight: 700;
+  }
+
+  .msg {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.1em;
+    height: 2.1em;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .tabs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 5.2em;
+    padding-top: 0.5em;
+    background: rgb(250 251 251 / 0.94);
+    border-top: 1px solid #e3e6e6;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .tabs span {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.2em;
+    color: #8a9295;
+    font-size: 0.64em;
     font-weight: 600;
+  }
+
+  .tabs .ico {
+    width: 2.1em;
+    height: 2.1em;
+  }
+
+  .tabs .on {
+    color: #d23b33;
+  }
+
+  .home-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 0.5em;
+    width: 8.4em;
+    height: 0.32em;
+    border-radius: 1em;
+    background: #121212;
+    transform: translateX(-50%);
   }
 </style>
