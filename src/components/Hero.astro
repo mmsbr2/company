@@ -19,6 +19,18 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       <span>{t.hero.eyebrow[1]}</span>
     </p>
 
+    <figure class="art">
+      <img
+        src={path('/home/hero-origami.webp')}
+        srcset={`${path('/home/hero-origami-sm.webp')} 560w, ${path('/home/hero-origami.webp')} 900w`}
+        sizes="(min-width: 64rem) 26rem, 100vw"
+        width="900"
+        height="1201"
+        alt={t.hero.artAlt}
+        fetchpriority="high"
+      />
+    </figure>
+
     <h1 id="hero-title">
       {t.hero.title.map((line, i) => (
         <>
@@ -89,6 +101,70 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       min-height: 0;
       padding-top: 0;
     }
+  }
+
+  /* Screen one is a grid: text on the left, the origami picture filling the space
+     beside the headline. On narrow screens the picture follows the intro. */
+  .hero-top {
+    display: grid;
+    grid-template-areas: 'eyebrow' 'title' 'intro' 'art';
+    align-content: center;
+  }
+
+  .eyebrow {
+    grid-area: eyebrow;
+  }
+
+  h1 {
+    grid-area: title;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .art {
+    grid-area: art;
+    margin: 2.5rem 0 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+  }
+
+  .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  @media (min-width: 80rem) {
+    .hero-top {
+      grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 26rem);
+      grid-template-areas:
+        'eyebrow art'
+        'title art'
+        'intro intro';
+      column-gap: clamp(2rem, 4vw, 4.5rem);
+    }
+    /* The picture takes a column, so the headline scales to the space left. */
+    h1 {
+      font-size: clamp(2.6rem, min(5.9vw, 11svh), 8.5rem);
+    }
+    /* Indonesian words run longer; keep each of its four lines whole. */
+    :global(html[lang='id']) h1 {
+      font-size: clamp(2.6rem, min(5.2vw, 10svh), 7.5rem);
+    }
+    .art {
+      margin: 0;
+      aspect-ratio: auto;
+      min-height: 100%;
+      width: 100%;
+    }
+  }
+
+  :global(.motion) .art {
+    animation: fade 1.2s var(--ease-out) 0.35s both;
   }
 
   .eyebrow {

@@ -30,6 +30,7 @@ const en = {
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
     caption: 'Screens from Ombak, Sekar and Rumah Napas, sites designed and built by Lontar.',
+    artAlt: 'Paper origami of a phone, a browser window, chat bubbles and palm leaves floating in a sunny white room.',
   },
   services: {
     label: 'Services',
@@ -180,13 +181,14 @@ const id: Content = {
   },
   hero: {
     eyebrow: ['Studio desain & pengembangan', 'Bali, Indonesia'],
-    title: ['Kami mendesain dan membangun', 'website, aplikasi web', 'dan aplikasi mobile.'],
+    title: ['Kami mendesain dan', 'membangun website,', 'aplikasi web dan', 'aplikasi mobile.'],
     lead: 'Lontar Studio mengerjakan produk dari sketsa pertama sampai rilis: desain brand dan antarmuka, kode di baliknya, dan peluncuran di web, App Store dan Google Play.',
     primary: 'Mulai proyek lewat WhatsApp',
     secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
     caption: 'Tampilan Ombak, Sekar dan Rumah Napas, situs yang didesain dan dibangun Lontar.',
+    artAlt: 'Origami kertas berbentuk ponsel, jendela browser, balon chat dan daun palem melayang di ruangan putih yang terang.',
   },
   services: {
     label: 'Layanan',
