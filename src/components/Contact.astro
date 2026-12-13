@@ -38,8 +38,8 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
     </div>
 
     <div class="rest" aria-hidden="true">
-      <img class="mascot m-breathe sleeper" src={path('/mascot/sleep.webp')} width="900" height="539" alt="" loading="lazy" decoding="async" />
-      <p class="giant">Cicak</p>
+      <img class="mascot m-breathe sleeper" src={path('/mascot/sleep.webp')} width="900" height="664" alt="" loading="lazy" decoding="async" />
+      <svg class="giant" viewBox="0 0 1000 101" preserveAspectRatio="none" role="presentation"><text x="0" y="100" textLength="1000" lengthAdjust="spacingAndGlyphs">CICAK STUDIO</text></svg>
     </div>
 
     <div class="foot">
@@ -158,25 +158,32 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
   /* The sleeper is about 0.6 of its width tall; the top margin keeps it and its
      "zzz" clear of the contact links above. */
   .rest {
-    --sleeper: clamp(7rem, 17vw, 15rem);
+    --sleeper: clamp(6rem, 15vw, 13.5rem);
     position: relative;
-    margin-top: calc(var(--sleeper) * 0.6 + clamp(1.5rem, 4svh, 3rem));
+    margin-top: calc(var(--sleeper) * 0.74 + clamp(1rem, 3svh, 2.5rem));
     user-select: none;
   }
 
+  /* One line, stretched to the exact column width at every size. */
   .giant {
-    font-size: clamp(5.5rem, 25vw, 23rem);
-    font-weight: 700;
-    letter-spacing: -0.06em;
-    line-height: 0.72;
-    text-transform: uppercase;
-    color: #2b2b2b;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
 
+  .giant text {
+    font-family: inherit;
+    font-size: 141px;
+    font-weight: 700;
+    fill: #2b2b2b;
+  }
+
+  /* Curled up on top of the letters, paws resting on the cap line. */
   .sleeper {
     position: absolute;
-    left: 48%;
-    bottom: calc(100% - 0.035 * clamp(5.5rem, 25vw, 23rem));
+    left: 31%;
+    bottom: calc(100% - var(--sleeper) * 0.03);
     width: var(--sleeper);
   }
 
