@@ -2,6 +2,7 @@
 import '@fontsource/permanent-marker';
 import Demo from '../../layouts/Demo.astro';
 import { img } from '../../data/photos';
+import { bukit } from '../../data/bukit-map';
 
 const hero = img('1554757716-46f23cad3134', 0.667, [1200, 1800, 2400]);
 const feature = img('1669574273770-4bf874c5896d', 1.3, [480, 720, 1080]);
@@ -47,10 +48,10 @@ const lessons = [
 ];
 
 const spots = [
-  { n: 1, name: 'Balangan', level: 'Green waves', note: 'Long, soft left over reef at mid tide.', x: 118, y: 120 },
-  { n: 2, name: 'Dreamland', level: 'First wave', note: 'Sand bottom and white water. Where everyone starts.', x: 104, y: 168 },
-  { n: 3, name: 'Baby Padang', level: 'Green waves', note: 'The friendly little sister of Padang Padang.', x: 100, y: 224 },
-  { n: 4, name: 'Uluwatu', level: 'Surf trip', note: 'The famous one. We take you when you are ready.', x: 128, y: 290 },
+  { n: 1, name: 'Balangan', level: 'Green waves', note: 'Long, soft left over reef at mid tide.', x: 156.3, y: 206.7 },
+  { n: 2, name: 'Dreamland', level: 'First wave', note: 'Sand bottom and white water. Where everyone starts.', x: 139.1, y: 230.5 },
+  { n: 3, name: 'Baby Padang', level: 'Green waves', note: 'The friendly little sister of Padang Padang.', x: 105.8, y: 257.4 },
+  { n: 4, name: 'Uluwatu', level: 'Surf trip', note: 'The famous one. We take you when you are ready.', x: 62.2, y: 270.3 },
 ];
 
 const day = [
@@ -294,25 +295,51 @@ const menu = [
 
     <section class="sec spots" id="spots" aria-labelledby="spots-title">
       <figure class="map">
-        <svg viewBox="0 0 420 360" role="img" aria-labelledby="map-cap">
-          <path class="land" d="M170 0 L250 0 C 248 40, 262 64, 300 76 C 352 92, 404 118, 410 176 C 416 238, 372 300, 300 324 C 236 344, 170 344, 128 318 C 96 298, 84 262, 90 226 C 94 196, 80 172, 84 140 C 88 104, 120 92, 142 70 C 160 52, 168 28, 170 0Z" />
-          <path class="road" d="M210 0 C 214 60, 236 110, 240 170 C 244 230, 200 280, 150 300" />
-          <text class="place" x="268" y="170">Bukit</text>
-          <text class="place small" x="226" y="36">to Kuta</text>
+        <svg viewBox={`0 0 ${bukit.width} ${bukit.height}`} role="img" aria-labelledby="map-title map-cap">
+          <title id="map-title">
+            Map of the Bukit peninsula. Balangan, Dreamland, Baby Padang and Uluwatu sit along the west coast, the Ombak
+            camp is inland at Pecatu, and the airport and Kuta are to the north.
+          </title>
+          <path class="land" d={bukit.land} />
+          <path class="coast" d={bukit.coast} />
+          <path class="road" d={bukit.roads} />
+          <text class="sea" x="40" y="150">Indian Ocean</text>
+          <text class="sea small" x="196" y="162" text-anchor="middle">Jimbaran Bay</text>
+          <text class="place" x="335" y="305">Bukit</text>
+          <text class="poi" x="227" y="90" text-anchor="end">Airport</text>
+          <g class="north">
+            <path d="M268 30 V8 M262 15 L268 8 L274 15" />
+            <text x="262" y="26" text-anchor="end">Kuta</text>
+          </g>
+          <g class="compass" transform="translate(24 24)">
+            <path d="M0 14 L6 -2 L12 14 L6 10Z" />
+            <text x="6" y="28">N</text>
+          </g>
+          <g class="scale" transform="translate(24 376)">
+            <path d="M0 -4 V0 H122 V-4 M61 0 V-3" />
+            <text x="0" y="14">0</text>
+            <text x="122" y="14" text-anchor="end">5 km</text>
+          </g>
+          <g class="school">
+            <rect x="137" y="258" width="8" height="8" />
+            <rect class="tag" x="104" y="273" width="74" height="19" />
+            <text x="141" y="286.5">Ombak</text>
+          </g>
           {
             spots.map((s) => (
               <g class="pin">
-                <circle cx={s.x} cy={s.y} r="14" />
-                <text x={s.x} y={s.y + 5}>{s.n}</text>
+                <path d={`M${s.x} ${s.y} L${s.x - 9} ${s.y - 14}`} />
+                <circle class="dot" cx={s.x} cy={s.y} r="2.5" />
+                <circle cx={s.x - 15} cy={s.y - 23} r="11" />
+                <text x={s.x - 15} y={s.y - 19}>{s.n}</text>
               </g>
             ))
           }
-          <g class="school">
-            <rect x="190" y="252" width="66" height="24" />
-            <text x="223" y="269">Ombak</text>
-          </g>
         </svg>
-        <figcaption id="map-cap">The Bukit peninsula, south Bali. Not to scale.</figcaption>
+        <figcaption id="map-cap">
+          The Bukit peninsula, south Bali. Map data ©
+          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+        </figcaption>
       </figure>
       <div class="spots-copy">
         <p class="kicker">Field guide <span>/ the Bukit</span></p>
@@ -1149,31 +1176,92 @@ const menu = [
 
   .map .land {
     fill: var(--sky);
+  }
+
+  .map .coast {
+    fill: none;
     stroke: var(--ink);
-    stroke-width: 1.5;
+    stroke-width: 1.1;
+    stroke-linejoin: round;
   }
 
   .map .road {
     fill: none;
-    stroke: var(--ink);
-    stroke-width: 1;
-    stroke-dasharray: 4 5;
+    stroke: var(--muted);
+    stroke-width: 0.9;
+    stroke-dasharray: 3 3;
+    opacity: 0.7;
+  }
+
+  .map text {
+    font-size: 12px;
+  }
+
+  .map .sea {
+    fill: var(--muted);
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .map .sea.small {
+    font-size: 11px;
   }
 
   .map .place {
-    fill: var(--muted);
-    font-size: 22px;
+    fill: var(--ink);
+    font-size: 26px;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.3em;
+    text-anchor: middle;
     text-transform: uppercase;
   }
 
-  .map .place.small {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+  .map .poi,
+  .map .north text {
+    fill: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .map .pin circle {
+  .map .north path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+
+  .map .compass path {
+    fill: var(--ink);
+  }
+
+  .map .compass text {
+    font-size: 10px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  .map .scale path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+
+  .map .scale text {
+    fill: var(--muted);
+    font-size: 10px;
+  }
+
+  .map .pin path {
+    stroke: var(--ink);
+    stroke-width: 0.8;
+  }
+
+  .map .pin .dot {
+    fill: var(--ink);
+  }
+
+  .map .pin circle:not(.dot) {
     fill: var(--red);
   }
 
@@ -1192,7 +1280,7 @@ const menu = [
     fill: #fff;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-anchor: middle;
     text-transform: uppercase;
   }
@@ -1201,6 +1289,10 @@ const menu = [
     margin-top: 0.75rem;
     color: var(--muted);
     font-size: 0.8125rem;
+  }
+
+  .map figcaption a {
+    color: inherit;
   }
 
   .spots-copy h2 {
