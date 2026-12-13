@@ -2,19 +2,21 @@
 import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 import type { Content } from '../i18n/content';
-import { path, whatsappLink } from '../data/site';
+import { pageHref, whatsappLink, type Page } from '../data/site';
 
 interface Props {
   t: Content;
+  page?: Page;
 }
-const { t } = Astro.props;
-const home = path(t.lang === 'en' ? '/' : '/id/');
-const other = path(t.lang === 'en' ? '/id/' : '/');
+const { t, page = 'home' } = Astro.props;
+const home = pageHref(t.lang, 'home');
+const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
+// Work has its own page; the other links are sections of the home page.
 const links = [
-  ['#work', t.nav.work],
-  ['#services', t.nav.services],
-  ['#process', t.nav.process],
-  ['#contact', t.nav.contact],
+  [pageHref(t.lang, 'work'), t.nav.work, page === 'work'],
+  [`${home}#services`, t.nav.services, false],
+  [`${home}#process`, t.nav.process, false],
+  ['#contact', t.nav.contact, false],
 ] as const;
 ---
 
@@ -23,7 +25,7 @@ const links = [
     <a class="brand" href={home}><LogoMark class="brand-mark" /><span class="word">Cicak<span class="dot" aria-hidden="true">.</span><span class="sr-only"> Studio</span></span></a>
     <nav aria-label={t.nav.label}>
       <ul>
-        {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+        {links.map(([href, label, current]) => <li><a href={href} aria-current={current ? 'page' : undefined}>{label}</a></li>)}
       </ul>
     </nav>
     <div class="nav-end">
@@ -105,7 +107,12 @@ const links = [
     transition: transform 0.35s var(--ease-out);
   }
 
-  nav a:hover::after {
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  nav a:hover::after,
+  nav a[aria-current='page']::after {
     transform: scaleX(1);
   }
 

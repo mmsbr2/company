@@ -2,14 +2,15 @@
 import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 import type { Content } from '../i18n/content';
-import { path, site, whatsappLink } from '../data/site';
+import { path, pageHref, site, whatsappLink, type Page } from '../data/site';
 
 interface Props {
   t: Content;
+  page?: Page;
 }
-const { t } = Astro.props;
+const { t, page = 'home' } = Astro.props;
 const c = t.contact;
-const other = path(t.lang === 'en' ? '/id/' : '/');
+const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
 ---
 
 <footer id="contact" class="contact on-night" aria-labelledby="contact-title">

@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+import { content, type Lang, type Sample } from '../i18n/content';
+import { path } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang];
+const w = t.work;
+const p = t.workPage;
+const order: Sample[] = ['villa', 'surf', 'yoga', 'cafe'];
+const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
+---
+
+<Base t={t} page="work">
+  <a class="skip-link" href="#main">{t.skip}</a>
+  <Nav t={t} page="work" />
+  <main id="main">
+    <div class="wrap">
+      <header class="head">
+        <p class="label">{p.label}</p>
+        <div class="title-row">
+          <h1>{p.title}</h1>
+          <img class="mascot m-bob pointer" src={path('/mascot/point.webp')} width="900" height="898" alt="" aria-hidden="true" decoding="async" />
+        </div>
+        <p class="intro">{p.intro}</p>
+      </header>
+
+      <ul class="grid">
+        {order.map((key, i) => {
+          const item = w.items[key];
+          return (
+            <li>
+              <article class="card">
+                <div class="shots">
+                  <div class="browser">
+                    <div class="browser-bar"><i></i><i></i><i></i></div>
+                    <img src={path(`/home/${key}-desktop.webp`)} width="1200" height="717" alt={alt(w.desktopAlt, item.name)} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  </div>
+                  <div class="phone">
+                    <img src={path(`/home/${key}-phone.webp`)} width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  </div>
+                </div>
+                <p class="meta">
+                  <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="tag">{w.tag}</span>
+                </p>
+                <h2>{item.name}</h2>
+                <p class="kind">{item.kind}</p>
+                <p class="text">{item.text}</p>
+                <a class="open" href={path(`/work/${key}/`)}>
+                  {w.open}<span class="sr-only">: {item.name}</span>
+                  <Icon name="arrow-right" />
+                </a>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </main>
+  <Contact t={t} page="work" />
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(3rem, 10svh, 7rem);
+    padding-bottom: clamp(2.5rem, 7svh, 5rem);
+  }
+
+  .label {
+    color: var(--muted);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 11vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+  }
+
+  /* Cicak points back at the title. */
+  .pointer {
+    width: clamp(4.5rem, 10vw, 9rem);
+    height: auto;
+  }
+
+  .intro {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 6rem) clamp(2rem, 4vw, 4rem);
+    padding-bottom: clamp(4rem, 12svh, 8rem);
+  }
+
+  @media (min-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .card {
+    position: relative;
+  }
+
+  .shots {
+    position: relative;
+    padding: 0 12% 14% 0;
+  }
+
+  .shots .browser,
+  .shots .phone {
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .shots .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24%;
+  }
+
+  .card:hover .shots .browser {
+    transform: translateY(-6px);
+  }
+
+  .card:hover .shots .phone {
+    transform: translateY(-14px);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    margin-top: 1.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .idx {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 550;
+  }
+
+  h2 {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .kind {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .text {
+    margin-top: 1rem;
+    max-width: 34rem;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--kunyit);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  /* The one link covers the whole card, so the screenshots are clickable too. */
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .open :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .open:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover .shots .browser,
+    .card:hover .shots .phone {
+      transform: none;
+    }
+  }
+</style>

@@ -1,3 +1,5 @@
+import type { Lang } from '../i18n/content';
+
 // Business facts used by the home page and the sample-site banner.
 export const site = {
   name: 'Cicak Studio',
@@ -14,4 +16,11 @@ export function path(p: string) {
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+export type Page = 'home' | 'work';
+
+/** URL of one of the studio's own pages in the given language. */
+export function pageHref(lang: Lang, page: Page) {
+  return path((lang === 'en' ? '' : '/id') + (page === 'work' ? '/work/' : '/'));
 }

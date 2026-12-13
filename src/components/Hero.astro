@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { Content } from '../i18n/content';
-import { path, whatsappLink } from '../data/site';
+import { path, pageHref, whatsappLink } from '../data/site';
 
 interface Props {
   t: Content;
@@ -46,7 +46,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
             {t.hero.primary}
             <Icon name="arrow-up-right" />
           </a>
-          <a class="btn btn-ghost" href="#work">
+          <a class="btn btn-ghost" href={pageHref(t.lang, 'work')}>
             {t.hero.secondary}
             <Icon name="arrow-right" />
           </a>

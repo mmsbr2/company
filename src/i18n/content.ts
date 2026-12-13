@@ -92,12 +92,22 @@ const en = {
       },
     },
   },
+  workPage: {
+    meta: {
+      title: 'Work — Cicak Studio',
+      description: 'Websites designed and built by Cicak Studio in Bali: a villa rental, a surf school, a yoga studio and a café.',
+    },
+    label: 'Work',
+    title: 'Our work',
+    intro: 'Websites we designed and built, from first sketch to launch. Every one of them runs on any phone: open it and click around.',
+  },
   work: {
     label: 'Work',
     title: 'Selected work',
     intro: 'Four websites we designed and built: a villa rental, a surf school, a yoga studio and a café. Open any of them; they run on any phone.',
     tag: 'Website · design & build',
     open: 'Open the site',
+    all: 'See all work',
     desktopAlt: 'Desktop view of the {name} website',
     phoneAlt: 'Phone view of the {name} website',
     items: {
@@ -251,12 +261,22 @@ const id: Content = {
       },
     },
   },
+  workPage: {
+    meta: {
+      title: 'Karya — Cicak Studio',
+      description: 'Website yang didesain dan dibangun Cicak Studio di Bali: sewa vila, sekolah surf, studio yoga dan kafe.',
+    },
+    label: 'Karya',
+    title: 'Karya kami',
+    intro: 'Website yang kami desain dan bangun, dari sketsa pertama sampai rilis. Semuanya berjalan di ponsel apa pun: buka dan coba sendiri.',
+  },
   work: {
     label: 'Karya',
     title: 'Karya pilihan',
     intro: 'Empat website yang kami desain dan bangun: sewa villa, sekolah surf, studio yoga dan kafe. Buka salah satunya; semuanya berjalan di ponsel apa pun.',
     tag: 'Website · desain & development',
     open: 'Buka situsnya',
+    all: 'Lihat semua karya',
     desktopAlt: 'Tampilan desktop website {name}',
     phoneAlt: 'Tampilan ponsel website {name}',
     items: {
