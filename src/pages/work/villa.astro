@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-import '@fontsource/mr-dafoe';
 import '@fontsource-variable/albert-sans';
 import Demo from '../../layouts/Demo.astro';
 import { path } from '../../data/site';
@@ -168,7 +167,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <button type="button" class="round" data-prev aria-label="Previous">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
           </button>
-          <span class="count" aria-hidden="true"><b data-index>01</b><i><i data-bar></i></i>{pad(approach.length)}</span>
+          <span class="count" aria-hidden="true"><b data-index>01</b><i><i data-bar></i></i><span data-total>{pad(approach.length)}</span></span>
           <button type="button" class="round dark" data-next aria-label="Next">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
           </button>
@@ -379,23 +378,53 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Demo>
 
 <script>
-  // Approach carousel: arrows scroll one card; counter follows the scroll position.
+  // Approach carousel. Each card has a stop (its start, clamped to the end of
+  // the track); the arrows move to the next or previous stop and the counter
+  // shows the card at the current stop. Swipe and arrow keys scroll natively.
   const track = document.querySelector<HTMLElement>('[data-track]');
   const index = document.querySelector<HTMLElement>('[data-index]');
+  const total = document.querySelector<HTMLElement>('[data-total]');
   const bar = document.querySelector<HTMLElement>('[data-bar]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-next]');
   if (track) {
     const cards = Array.from(track.children) as HTMLElement[];
-    const step = () => (cards[1]?.offsetLeft ?? 0) - (cards[0]?.offsetLeft ?? 0);
-    const update = () => {
+    // Distinct scroll positions the track can reach, one per card at most.
+    const stops = () => {
       const max = track.scrollWidth - track.clientWidth;
-      const ratio = max > 0 ? track.scrollLeft / max : 0;
-      const i = Math.round(ratio * (cards.length - 1));
-      if (index) index.textContent = String(i + 1).padStart(2, '0');
-      if (bar) bar.style.transform = `scaleX(${(i + 1) / cards.length})`;
+      const first = cards[0]?.offsetLeft ?? 0;
+      const out: number[] = [];
+      for (const c of cards) {
+        const x = Math.min(c.offsetLeft - first, max);
+        if (!out.length || x - out[out.length - 1] > 2) out.push(x);
+      }
+      return out;
     };
-    document.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step() }));
-    document.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step() }));
+    const current = (s: number[]) => {
+      let best = 0;
+      s.forEach((x, i) => {
+        if (Math.abs(x - track.scrollLeft) < Math.abs(s[best] - track.scrollLeft)) best = i;
+      });
+      return best;
+    };
+    const go = (dir: number) => {
+      const s = stops();
+      const i = Math.min(Math.max(current(s) + dir, 0), s.length - 1);
+      track.scrollTo({ left: s[i] });
+    };
+    const update = () => {
+      const s = stops();
+      const i = current(s);
+      if (index) index.textContent = String(i + 1).padStart(2, '0');
+      if (total) total.textContent = String(s.length).padStart(2, '0');
+      if (bar) bar.style.transform = `scaleX(${(i + 1) / s.length})`;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === s.length - 1;
+    };
+    prev?.addEventListener('click', () => go(-1));
+    next?.addEventListener('click', () => go(1));
     track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     update();
   }
 
@@ -443,7 +472,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     --rule: #dcd6ca;
     --gutter: clamp(1.25rem, 4vw, 3.5rem);
     --serif: 'Bodoni Moda Variable', 'Didot', Georgia, serif;
-    --script: 'Mr Dafoe', 'Snell Roundhand', cursive;
 
     background: var(--ground);
     color: var(--ink);
@@ -476,14 +504,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-weight: 600;
   }
 
-  /* A word set in script, the way a signature sits in a heading. */
+  /* An accent word set in the display face's own italic. */
   .sw {
-    font-family: var(--script);
-    font-size: 1.3em;
+    font-style: italic;
     font-weight: 400;
-    letter-spacing: 0;
-    line-height: 0.8;
-    padding-right: 0.12em;
+    letter-spacing: -0.02em;
   }
 
   .center {
@@ -538,6 +563,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pill.light {
     background: #fff;
     color: var(--ink);
+  }
+
+  .round:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
   .round {
@@ -711,8 +741,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .badge span {
-    font-family: var(--script);
+    font-family: var(--serif);
     font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-style: italic;
     line-height: 1;
   }
 
@@ -787,6 +818,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .track {
+    --show: 3.4;
     display: flex;
     gap: 1rem;
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -805,7 +837,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .acard {
     position: relative;
     display: flex;
-    flex: 0 0 clamp(15rem, 24vw, 19rem);
+    flex: 0 0 calc((100% - (var(--show) - 1) * 1rem) / var(--show));
     flex-direction: column;
     padding: 0.6rem;
     border-radius: 1.25rem;
@@ -839,7 +871,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .acard.feature {
-    flex-basis: clamp(17rem, 28vw, 22rem);
     padding: 0;
     overflow: hidden;
     color: #fff;
@@ -1523,6 +1554,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Responsive ---------- */
   @media (max-width: 62rem) {
+    .track {
+      --show: 2.3;
+    }
+
     .vgrid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1546,6 +1581,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (max-width: 48rem) {
+    .track {
+      --show: 1.6;
+    }
+
     .nav {
       gap: 1rem;
     }
@@ -1616,6 +1655,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (max-width: 30rem) {
+    .track {
+      --show: 1.15;
+    }
+
     .fields {
       grid-template-columns: 1fr;
     }
