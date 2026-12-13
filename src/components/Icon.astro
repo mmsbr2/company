@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'arrow-right' | 'arrow-up-right' | 'plus' | 'menu' | 'check' | 'lock' | 'pin';
+  name: 'arrow-right' | 'arrow-up-right' | 'plus' | 'menu' | 'check' | 'lock' | 'pin' | 'chat' | 'pen' | 'code' | 'rocket';
   class?: string;
 }
 const { name, class: className } = Astro.props;
@@ -23,5 +23,9 @@ const { name, class: className } = Astro.props;
   {name === 'menu' && <path d="M4 9h16M4 15h16" />}
   {name === 'check' && <path d="m5 12.5 4.5 4.5L19 7.5" />}
   {name === 'lock' && <path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z" />}
+  {name === 'chat' && <path d="M6 5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4V7a2 2 0 0 1 2-2Z" />}
+  {name === 'pen' && <path d="m4 20 1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3" />}
+  {name === 'code' && <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />}
+  {name === 'rocket' && <path d="M12 15 9 12c1.5-4.5 4.5-7.5 10-8-.5 5.5-3.5 8.5-7 11ZM9 12H5.5L8 9h3M12 15v3.5l3-2.5v-3M6.5 15.5c-1.5.5-2 2.5-2 4 1.5 0 3.5-.5 4-2" />}
   {name === 'pin' && <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />}
 </svg>
