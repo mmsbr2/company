@@ -182,7 +182,7 @@ const id: Content = {
   },
   hero: {
     eyebrow: ['Studio desain & pengembangan', 'Bali, Indonesia'],
-    title: ['Kami mendesain dan', 'membangun website,', 'aplikasi web dan', 'aplikasi mobile.'],
+    title: ['Desain & bangun', 'website, web app', 'dan aplikasi mobile.'],
     lead: 'Cicak Studio mengerjakan produk dari sketsa pertama sampai rilis: desain brand dan antarmuka, kode di baliknya, dan peluncuran di web, App Store dan Google Play.',
     primary: 'Mulai proyek lewat WhatsApp',
     secondary: 'Lihat karya kami',
