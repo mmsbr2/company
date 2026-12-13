@@ -1,1009 +1,1631 @@
 ---
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource/mr-dafoe';
 import '@fontsource-variable/albert-sans';
 import Demo from '../../layouts/Demo.astro';
-import { img } from '../../data/photos';
+import { path } from '../../data/site';
 
-const hero = img('1675657144361-98ae33e6b6f9', 0.62, [960, 1600, 2400]);
-const intro = img('1699413935739-6af742f0c7b2', 1.25, [480, 720, 1080]);
-const wide = img('1634671651144-adbeca8623cb', 0.5, [960, 1600, 2400]);
+// Photos are Unsplash stock, cropped and stored in public/work/villa/.
+const pic = (name: string) => path(`/work/villa/${name}.webp`);
+const pair = (name: string, w: number) => ({
+  src: pic(name),
+  srcset: `${pic(`${name}-sm`)} ${w / 2}w, ${pic(name)} ${w}w`,
+});
 
 const villas = [
-  {
-    id: 'padi',
-    name: 'Villa Padi',
-    photo: img('1613553474179-e1eda3ea5734', 0.7, [640, 960, 1440]),
-    alt: 'A bright bedroom with white walls, a low bed and a glass door to the garden',
-    price: '3.2m',
-    guests: '2 guests',
-    facts: [
-      ['Bedrooms', '1, king bed'],
-      ['Size', '85 m²'],
-      ['Pool', '4 m plunge pool'],
-      ['View', 'Rice field'],
-    ],
-    text: 'A glass-fronted bedroom that opens straight onto the rice field and your own plunge pool. Made for two.',
-  },
-  {
-    id: 'subak',
-    name: 'Villa Subak',
-    photo: img('1675657144518-025804f1812c', 0.7, [640, 960, 1440]),
-    alt: 'A villa courtyard with a garden path, palm trees and a wooden pavilion',
-    price: '4.8m',
-    guests: '4 guests',
-    facts: [
-      ['Bedrooms', '2, king and twin'],
-      ['Size', '160 m²'],
-      ['Pool', '10 m courtyard pool'],
-      ['View', 'Garden and coconut palms'],
-    ],
-    text: 'Two bedrooms around a courtyard pool, with an open living pavilion for long dinners.',
-  },
-  {
-    id: 'bukit',
-    name: 'Villa Bukit',
-    photo: img('1718894071528-1108a094cc78', 0.7, [640, 960, 1440]),
-    alt: 'A bedroom with a wooden bed, woven wall hangings and soft light',
-    price: '6.5m',
-    guests: '6 guests',
-    facts: [
-      ['Bedrooms', '3, all en suite'],
-      ['Size', '240 m²'],
-      ['Pool', '14 m infinity pool'],
-      ['View', 'Jungle valley'],
-    ],
-    text: 'Our largest villa, on the ridge above the valley. Made for families and friends travelling together.',
-  },
+  { id: 'sawah', name: 'Villa Sawah', area: 'Ubud, Gianyar', beds: '2 bedrooms', guests: 4, rating: '4.9', reviews: 128, price: '4.2m', alt: 'Aerial view of a garden pool between palms and a thatched pavilion' },
+  { id: 'karang', name: 'Villa Karang', area: 'Uluwatu, Badung', beds: '3 bedrooms', guests: 6, rating: '4.9', reviews: 96, price: '7.8m', alt: 'An infinity pool overlooking the sea and distant islands' },
+  { id: 'tirta', name: 'Villa Tirta', area: 'Canggu, Badung', beds: '2 bedrooms', guests: 4, rating: '4.8', reviews: 141, price: '3.9m', alt: 'Sun loungers under parasols beside a long pool and a modern villa' },
+  { id: 'bukit', name: 'Villa Bukit Sari', area: 'Sidemen, Karangasem', beds: '1 bedroom', guests: 2, rating: '5.0', reviews: 64, price: '3.4m', alt: 'A thatched villa with a plunge pool, seen from above among green gardens' },
+  { id: 'pasir', name: 'Villa Pasir', area: 'Seminyak, Badung', beds: '4 bedrooms', guests: 8, rating: '4.8', reviews: 87, price: '9.5m', alt: 'A long pool in a tropical garden in front of a two-storey villa' },
+  { id: 'kabut', name: 'Villa Kabut', area: 'Munduk, Buleleng', beds: '1 bedroom', guests: 2, rating: '4.9', reviews: 52, price: '2.6m', alt: 'A small pool hidden in dense jungle' },
 ];
 
-const day = [
-  ['07:30', 'Floating breakfast in your pool, or at the table if you prefer.'],
-  ['09:00', 'A walk along the subak with Pak Made, who farms the field.'],
-  ['15:00', 'Balinese massage in your villa, booked through reception.'],
-  ['19:00', 'Dinner cooked in your kitchen, or a driver into Ubud.'],
+const approach = [
+  { img: 'a-flex', alt: 'A calm white bedroom with a glass door', title: 'Flexible dates', text: 'Move your stay for free up to 14 days before you arrive. Plans change; your booking should too.' },
+  { img: 'a-confidence', alt: 'A woman reading in a chair in the afternoon sun', title: 'Stay with confidence', text: 'We inspect every villa each month, so what you see in the photos is what you walk into.', feature: true },
+  { img: 'a-care', alt: 'A floating breakfast tray in an infinity pool facing Mount Agung', title: 'Curated with care', text: 'Breakfast, airport pickup and a local host are part of every stay, not extras at checkout.' },
+  { img: 'a-hosts', alt: 'A Balinese host in a kebaya holding a basket of offerings', title: 'Hosts who live here', text: 'Your host grew up a few villages away and is on WhatsApp from the moment you land.', feature: true },
+  { img: 'a-price', alt: 'A wooden bedroom opening onto a tropical garden', title: 'One honest price', text: 'Tax and service are in the nightly rate. Booking direct means no platform fees on top.' },
 ];
 
-const included = ['Daily breakfast', 'Airport pickup', 'Private pool', 'Fast fibre Wi-Fi', 'Scooter at the gate', 'Daily housekeeping'];
-
-const around = [
-  ['10', 'min', 'Ubud Palace and market'],
-  ['12', 'min', 'Campuhan Ridge Walk'],
-  ['20', 'min', 'Tegallalang rice terraces'],
-  ['30', 'min', 'Tirta Empul water temple'],
-  ['75', 'min', 'Ngurah Rai airport, with pickup'],
+const travel = [
+  { kind: 'stat', value: '8,400+', label: 'nights hosted since 2016' },
+  { kind: 'card', icon: 'gate', title: 'Private by design', text: 'Every villa has its own pool, garden and gate. Nothing is shared with other guests.' },
+  { kind: 'gap' },
+  { kind: 'card', icon: 'calendar', title: 'Plan on your terms', text: 'Early arrival, late checkout, a cot for the baby: tell us before you fly and it is ready.' },
+  { kind: 'card', icon: 'leaf', title: 'Your kind of quiet', text: 'Rice fields, jungle or the sound of the sea. Pick the Bali you want to wake up in.' },
+  { kind: 'gap' },
+  { kind: 'card', icon: 'receipt', title: 'Travel with clarity', text: 'The price you see includes tax, breakfast and pickup. Nothing is added at checkout.' },
+  { kind: 'stat', value: '4.9', label: 'average rating across 560 guest reviews' },
 ];
 
-const notes = [
-  ['Check-in', 'From 14:00'],
-  ['Check-out', 'Until 11:00'],
-  ['Minimum stay', '2 nights'],
-  ['Cancellation', 'Free up to 14 days before'],
+const services = [
+  { img: 's-pool', alt: 'A private pool with a sun lounger in a tropical garden', title: 'Private pool villas', text: 'Six villas from one to four bedrooms, each with its own pool, kitchen and garden. Housekeeping comes twice a day.' },
+  { img: 's-trips', alt: 'Rice terraces and palm trees at Tegallalang', title: 'Drivers and day trips', text: 'Our drivers know the island: Tegallalang at sunrise, a temple ceremony, the slow road to Sidemen. IDR 750k for a full day.' },
+  { img: 's-dining', alt: 'Breakfast of pancakes, fruit and fresh juice by a pool', title: 'In-villa dining', text: 'Breakfast is cooked in your villa every morning. For lunch and dinner our cooks make Balinese and Western dishes from the morning market.' },
+  { img: 's-dinner', alt: 'A glass of champagne on the edge of an infinity pool at sunset', title: 'Private dinners and celebrations', text: 'Birthdays, proposals, a long table for twelve by the pool. Tell us the occasion and we handle the flowers, the menu and the cake.' },
 ];
+
+const stories = [
+  { img: 'st-1', alt: 'A woman relaxing in a garden chair in the morning sun', avatar: 'p-1', name: 'Amira K.', stay: 'Villa Sawah, 6 nights', quote: 'We booked Villa Sawah for my mother’s 60th. Wayan met us at the airport with cold coconuts, and by the second morning the staff knew how everyone took their coffee.' },
+  { img: 'st-4', alt: 'Cliffs and villas above the sea at Uluwatu', avatar: 'p-2', name: 'Daniel R.', stay: 'Villa Karang, 5 nights', quote: 'The photos don’t tell you how close the waves sound from the pool. We ate every dinner outside and never once wanted to go into town.' },
+  { img: 'st-3', alt: 'A net hammock above a jungle valley with a volcano behind', avatar: 'p-3', name: 'Sophie L.', stay: 'Villa Kabut, 4 nights', quote: 'Munduk was cooler than we expected, so the team brought blankets and lit the fire pit without us asking. Best sleep of the whole trip.' },
+  { img: 'st-2', alt: 'A woman looking out of a window at palm trees', avatar: 'p-4', name: 'Rahul M.', stay: 'Villa Tirta, 9 nights', quote: 'I worked mornings from the shaded desk and surfed Batu Bolong in the afternoons. The Wi-Fi didn’t drop once in nine days.' },
+];
+
+const icons: Record<string, string> = {
+  gate: 'M4 21V9l8-5 8 5v12M9 21v-6h6v6',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  leaf: 'M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+};
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Demo
-  title="Rumah Sawah"
-  business="Rumah Sawah"
-  description="Sample villa website by Lontar Studio: Rumah Sawah, three private villas in the rice fields of Ubud (fictional)."
-  themeColor="#1f2a22"
+  title="Laras Villas"
+  business="Laras Villas"
+  description="Sample villa website by Lontar Studio: Laras Villas, six private pool villas across Bali (fictional)."
+  themeColor="#efebe3"
 >
-  <div class="villa">
+  <div class="lv">
     <header class="nav">
-      <a class="brand" href="#top">Rumah Sawah</a>
+      <a class="logo" href="#top" aria-label="Laras Villas, back to top">LARAS</a>
       <nav aria-label="Main">
         <ul>
           <li><a href="#villas">Villas</a></li>
-          <li><a href="#stay">Your stay</a></li>
-          <li><a href="#around">Around</a></li>
-          <li><a href="#find">Find us</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#stories">Stories</a></li>
         </ul>
       </nav>
-      <a class="nav-cta" href="#book">Book</a>
+      <div class="nav-end">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true">EN</button>
+          <button type="button" aria-pressed="false" data-sample-action>ID</button>
+        </div>
+        <a class="pill dark" href="#contact">Contact</a>
+      </div>
     </header>
 
-    <section class="hero" id="top" aria-labelledby="villa-title">
-      <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="A private pool with a sun lounger, surrounded by tropical garden" width="1600" height="992" fetchpriority="high" />
-      <div class="hero-copy">
-        <h1 id="villa-title">Wake up in <em>the rice fields.</em></h1>
-        <p class="hero-lede">
-          Three private pool villas outside Ubud, Bali. <span class="clock" data-clock hidden>It's <time data-clock-time></time> in Ubud right now.</span>
-        </p>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        <span class="sw">Find</span> a <span class="sw">Villa</span>
+        <span class="line">That Feels Like Your Own Bali</span>
+      </h1>
+      <p class="lede">
+        Six private pool villas, from the rice fields of Ubud to the cliffs of Uluwatu. Each one is run by a local team who looks after you from the airport to checkout.
+      </p>
+
+      <div class="hero-stage">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+            <text><textPath href="#ring">PRIVATE VILLAS · BALI · SINCE 2016 · </textPath></text>
+          </svg>
+          <span>L</span>
+        </div>
+        <figure class="hero-img">
+          <img src={pic('hero')} srcset={`${pic('hero-sm')} 1200w, ${pic('hero')} 2400w`} sizes="100vw" alt="A single-storey villa with glass walls, a pool and a terrace under palm trees" width="2400" height="1300" fetchpriority="high" />
+        </figure>
+
+        <form class="booking" id="book" data-sample-action aria-label="Check availability">
+          <div class="fields">
+            <label>
+              <span>Villa</span>
+              <select name="villa" data-villa-select>
+                <option value="">Any villa</option>
+                {villas.map((v) => <option value={v.id}>{v.name}, {v.area.split(',')[0]}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>Guests</span>
+              <select name="guests">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option selected={n === 2}>{n} {n === 1 ? 'guest' : 'guests'}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>Check in</span>
+              <input type="date" name="in" required />
+            </label>
+            <label>
+              <span>Check out</span>
+              <input type="date" name="out" required />
+            </label>
+          </div>
+          <button class="pill dark wide" type="submit">Check availability</button>
+        </form>
       </div>
-      <form class="booking" id="book" data-sample-action aria-label="Check availability">
-        <label>
-          <span>Check in</span>
-          <input type="date" name="in" required />
-        </label>
-        <label>
-          <span>Check out</span>
-          <input type="date" name="out" required />
-        </label>
-        <label>
-          <span>Villa</span>
-          <select name="villa">
-            <option>Any villa</option>
-            {villas.map((v) => <option>{v.name}</option>)}
-          </select>
-        </label>
-        <label>
-          <span>Guests</span>
-          <select name="guests">
-            <option>1 guest</option>
-            <option selected>2 guests</option>
-            <option>3 guests</option>
-            <option>4 guests</option>
-            <option>5 guests</option>
-            <option>6 guests</option>
-          </select>
-        </label>
-        <button type="submit">Check availability</button>
-      </form>
     </section>
 
-    <section class="sec intro" aria-labelledby="intro-title">
-      <div class="intro-text">
-        <h2 id="intro-title">A family rice field, <em>three villas,</em> and nothing else to do.</h2>
-        <p>
-          Rumah Sawah sits on 1.2 hectares of working rice field, ten minutes from Ubud. Each villa has its own pool, garden and
-          kitchen staff. The only sound in the morning is water running through the subak, the old channels that feed the field.
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="center">
+        <h2 id="approach-title">The <span class="sw">Laras</span> Approach</h2>
+        <p class="statement">
+          Laras looks after six private villas across Bali, booked direct with the people who run them.
+          <span>No platform fees and no call centre: a local team, a fair price, and a villa that feels like yours for the week.</span>
         </p>
-        <dl class="facts">
-          <div><dt>Villas</dt><dd>3</dd></div>
-          <div><dt>Rice field</dt><dd>1.2 ha</dd></div>
-          <div><dt>To Ubud</dt><dd>10 min</dd></div>
-          <div><dt>Staff per villa</dt><dd>2</dd></div>
-        </dl>
       </div>
-      <figure class="intro-photo">
-        <img src={intro.src} srcset={intro.srcset} sizes="(max-width: 56rem) 100vw, 36vw" alt="A pool surrounded by banana plants and palm trees" width="720" height="900" loading="lazy" />
-        <figcaption>Villa Subak's courtyard pool, mid-morning.</figcaption>
-      </figure>
-    </section>
 
-    <section class="sec villas" id="villas" aria-labelledby="villas-title">
-      <div class="villas-head">
-        <h2 id="villas-title">The villas</h2>
-        <p>Per night, with breakfast and airport pickup.</p>
-      </div>
-      <div class="viewer">
-        <div class="picker" role="tablist" aria-label="Choose a villa">
+      <div class="carousel">
+        <ul class="track" data-track tabindex="0" aria-label="What a Laras stay includes">
           {
-            villas.map((v, i) => (
-              <button type="button" role="tab" id={`tab-${v.id}`} aria-controls={`panel-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-                <span class="pick-name">{v.name}</span>
-                <span class="pick-meta">
-                  {v.guests} · from IDR {v.price}
+            approach.map((a, i) => (
+              <li class:list={['acard', { feature: a.feature }]}>
+                <img src={pic(a.img)} alt={a.alt} width="640" height="800" loading="lazy" />
+                <div class="acard-body">
+                  <h3>{a.title}</h3>
+                  <p>{a.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="controls">
+          <button type="button" class="round" data-prev aria-label="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <span class="count" aria-hidden="true"><b data-index>01</b><i><i data-bar></i></i>{pad(approach.length)}</span>
+          <button type="button" class="round dark" data-next aria-label="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="villas" id="villas" aria-labelledby="villas-title">
+      <div class="split-head">
+        <h2 id="villas-title"><span class="sw">Discover</span> a Villa<br />You’ll Love Coming Back To</h2>
+        <p>Six villas in five corners of Bali, each with its own pool, cook and host. Prices are per night and include breakfast and airport pickup.</p>
+      </div>
+      <ul class="vgrid">
+        {
+          villas.map((v) => (
+            <li class="vcard">
+              <div class="vphoto">
+                <img src={pic(`v-${v.id}`)} alt={v.alt} width="800" height="600" loading="lazy" />
+                <span class="tag">{v.beds}</span>
+                <span class="tag">Up to {v.guests} guests</span>
+              </div>
+              <div class="vbody">
+                <p class="area">{v.area}</p>
+                <h3>
+                  <a href="#book" data-pick={v.id}>
+                    {v.name}
+                  </a>
+                </h3>
+                <span class="round small" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </span>
+                <p class="rating">
+                  <span aria-hidden="true">★</span> {v.rating} <small>({v.reviews} reviews)</small>
+                </p>
+                <p class="price">
+                  IDR {v.price} <small>/ night</small>
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="travel" aria-labelledby="travel-title">
+      <img class="travel-bg" src={pic('travel')} srcset={`${pic('travel-sm')} 1200w, ${pic('travel')} 2400w`} sizes="100vw" alt="" width="2400" height="1500" loading="lazy" />
+      <div class="center">
+        <h2 id="travel-title"><span class="sw">Designed</span> Around the<br />Way You Travel</h2>
+        <p>Whether you come for a honeymoon, a family reunion or a month of remote work, the villa adapts to you, not the other way round.</p>
+      </div>
+      <ul class="tgrid">
+        {
+          travel.map((t) =>
+            t.kind === 'gap' ? (
+              <li class="gap" aria-hidden="true" />
+            ) : t.kind === 'stat' ? (
+              <li class="stat">
+                <strong>{t.value}</strong>
+                <span>{t.label}</span>
+              </li>
+            ) : (
+              <li class="tcard">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={icons[t.icon!]} />
+                </svg>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </li>
+            ),
+          )
+        }
+      </ul>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title"><span class="sw">Everything</span> You Need<br />for an Unhurried Week in Bali</h2>
+      <div class="acc">
+        {
+          services.map((s, i) => (
+            <details name="services" open={i === 0}>
+              <summary>
+                <span class="num">{pad(i + 1)}</span>
+                <span class="stitle">{s.title}</span>
+                <img class="thumb" src={pic(`${s.img}-sm`)} alt="" width="600" height="380" loading="lazy" />
+              </summary>
+              <div class="sbody">
+                <div>
+                  <p>{s.text}</p>
+                  <a class="pill dark" href="#contact">
+                    Ask about it
+                  </a>
+                </div>
+                <img src={pic(s.img)} srcset={`${pic(`${s.img}-sm`)} 600w, ${pic(s.img)} 1200w`} sizes="(max-width: 48rem) 100vw, 40vw" alt={s.alt} width="1200" height="760" loading="lazy" />
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="stories" id="stories" aria-labelledby="stories-title">
+      <div class="center">
+        <h2 id="stories-title"><span class="sw">Every</span> Stay Has<br />a Story to Tell</h2>
+        <p>A few words from guests who booked direct. Shown here as sample reviews.</p>
+      </div>
+      <div class="stage">
+        {
+          stories.map((s, i) => (
+            <figure class="story" id={`story-${i}`} role="tabpanel" aria-labelledby={`guest-${i}`} hidden={i !== 0}>
+              <img src={pic(s.img)} srcset={`${pic(`${s.img}-sm`)} 900w, ${pic(s.img)} 1800w`} sizes="100vw" alt={s.alt} width="1800" height="1000" loading="lazy" />
+              <div class="qcard">
+                <blockquote>“{s.quote}”</blockquote>
+                <figcaption>
+                  <img src={pic(s.avatar)} alt="" width="160" height="160" loading="lazy" />
+                  <span>
+                    <b>{s.name}</b>
+                    {s.stay}
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          ))
+        }
+        <button type="button" class="round next-story" data-story-next aria-label="Next story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <div class="guests" role="tablist" aria-label="Choose a guest story">
+          {
+            stories.map((s, i) => (
+              <button type="button" role="tab" id={`guest-${i}`} aria-controls={`story-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                <img src={pic(s.avatar)} alt="" width="160" height="160" loading="lazy" />
+                <span>
+                  <b>{s.name}</b>
+                  <small>{s.stay.split(',')[0]}</small>
                 </span>
               </button>
             ))
           }
         </div>
-        {
-          villas.map((v, i) => (
-            <article class="panel" role="tabpanel" id={`panel-${v.id}`} aria-labelledby={`tab-${v.id}`} hidden={i !== 0}>
-              <img src={v.photo.src} srcset={v.photo.srcset} sizes="(max-width: 56rem) 100vw, 50vw" alt={v.alt} width="960" height="672" loading="lazy" />
-              <div class="panel-body">
-                <p class="panel-text">{v.text}</p>
-                <dl class="spec">
-                  {v.facts.map(([k, val]) => (
-                    <div>
-                      <dt>{k}</dt>
-                      <dd>{val}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <a class="panel-link" href="#book">
-                  Check dates for {v.name}
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 12h16M14 6l6 6-6 6" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-          ))
-        }
       </div>
     </section>
 
-    <section class="sec stay" id="stay" aria-labelledby="stay-title">
-      <div class="stay-head">
-        <h2 id="stay-title">A day <em>at Rumah Sawah</em></h2>
-        <ul class="included" aria-label="Included in every stay">
-          {included.map((x) => <li>{x}</li>)}
-        </ul>
+    <footer class="footer" id="contact">
+      <div class="fcols">
+        <nav aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#villas">Villas</a></li>
+            <li><a href="#approach">Our approach</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#stories">Guest stories</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Villas">
+          <h3>Villas</h3>
+          <ul>
+            {villas.slice(0, 4).map((v) => <li><a href="#book" data-pick={v.id}>{v.name}</a></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="Guest support">
+          <h3>Guest support</h3>
+          <ul>
+            <li><a href="#" data-sample-action>House rules</a></li>
+            <li><a href="#" data-sample-action>Cancellation policy</a></li>
+            <li><a href="#" data-sample-action>Airport pickup</a></li>
+            <li><a href="#" data-sample-action>Questions</a></li>
+          </ul>
+        </nav>
+        <div class="fbrand">
+          <p class="logo">LARAS</p>
+          <p>Six private pool villas across Bali, booked direct with the people who run them.</p>
+          <a class="pill light" href="#" data-sample-action>Chat on WhatsApp</a>
+        </div>
       </div>
-      <ol class="day">
-        {
-          day.map(([t, what]) => (
-            <li>
-              <time>{t}</time>
-              <p>{what}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
 
-    <section class="sec quote" aria-label="Guest review">
-      <img src={wide.src} srcset={wide.srcset} sizes="100vw" alt="Aerial view of a villa pool surrounded by palm trees" width="1600" height="800" loading="lazy" />
-      <figure>
-        <blockquote>
-          “We came for four nights and stayed for ten. Breakfast by the pool, the sound of the rice field, and a team who remembered everything.”
-        </blockquote>
-        <figcaption>Sample review, as it would appear on a real site</figcaption>
-      </figure>
-    </section>
-
-    <section class="sec around" id="around" aria-labelledby="around-title">
-      <div class="around-head">
-        <h2 id="around-title">Close to Ubud, <em>far from the traffic.</em></h2>
-        <p>Our driver takes you anywhere on this list. Times are by car, outside rush hour.</p>
+      <div class="frow">
+        <form class="news" data-sample-action aria-labelledby="news-title">
+          <h3 id="news-title">Quiet-season offers</h3>
+          <p>Two emails a year, when the island is calm and the villas are cheaper.</p>
+          <div class="news-field">
+            <label class="sr" for="news-email">Email address</label>
+            <input id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+            <button type="submit" class="round light" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </form>
+        <div class="reach">
+          <h3>Get in touch</h3>
+          <a href="#" data-sample-action>hello@larasvillas.com</a>
+          <p>Our team answers 7:00 to 22:00, Bali time.</p>
+        </div>
       </div>
-      <ol class="around-list">
-        {
-          around.map(([n, u, place]) => (
-            <li>
-              <span class="dist">
-                {n}
-                <small>{u}</small>
-              </span>
-              <span class="place">{place}</span>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
 
-    <section class="sec find" id="find" aria-labelledby="find-title">
-      <div class="find-copy">
-        <h2 id="find-title">Find us</h2>
-        <p>Jalan Sawah, Ubud, Gianyar, Bali. Ten minutes from Ubud market, 75 minutes from the airport.</p>
-        <a class="find-cta" href="#" data-sample-action>Chat with us on WhatsApp</a>
-        <p class="small">We usually answer within the hour, 7:00 to 22:00.</p>
+      <div class="wordmark">
+        <img src={pic('footer')} srcset={`${pic('footer-sm')} 1000w, ${pic('footer')} 2000w`} sizes="100vw" alt="" width="2000" height="900" loading="lazy" />
+        <p aria-hidden="true">LARAS</p>
       </div>
-      <dl class="notes">
-        {
-          notes.map(([k, v]) => (
-            <div>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
 
-    <footer class="footer">
-      <p class="brand">Rumah Sawah</p>
-      <p>Private villas in Ubud, Bali</p>
+      <div class="fbottom">
+        <p>© 2026 Laras Villas, Bali. All rights reserved.</p>
+        <p><a href="#" data-sample-action>Privacy</a> <a href="#" data-sample-action>Terms</a></p>
+      </div>
     </footer>
   </div>
 </Demo>
 
 <script>
-  const clock = document.querySelector<HTMLElement>('[data-clock]');
-  const time = document.querySelector<HTMLElement>('[data-clock-time]');
-  if (clock && time) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Makassar', hour: 'numeric', minute: '2-digit' });
-    const tick = () => {
-      time.textContent = fmt.format(new Date());
+  // Approach carousel: arrows scroll one card; counter follows the scroll position.
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  const index = document.querySelector<HTMLElement>('[data-index]');
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  if (track) {
+    const cards = Array.from(track.children) as HTMLElement[];
+    const step = () => (cards[1]?.offsetLeft ?? 0) - (cards[0]?.offsetLeft ?? 0);
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const ratio = max > 0 ? track.scrollLeft / max : 0;
+      const i = Math.round(ratio * (cards.length - 1));
+      if (index) index.textContent = String(i + 1).padStart(2, '0');
+      if (bar) bar.style.transform = `scaleX(${(i + 1) / cards.length})`;
     };
-    tick();
-    clock.hidden = false;
-    window.setInterval(tick, 30000);
+    document.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    document.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('scroll', update, { passive: true });
+    update();
   }
 
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.picker [role="tab"]'));
-  const select = (tab: HTMLButtonElement) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
+  // Villa links preselect the villa in the booking form.
+  const select = document.querySelector<HTMLSelectElement>('[data-villa-select]');
+  document.querySelectorAll<HTMLAnchorElement>('[data-pick]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (select) select.value = a.dataset.pick ?? '';
+    });
+  });
+
+  // Guest stories: tabs with arrow-key support and a "next" button.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.guests [role="tab"]'));
+  let current = 0;
+  const show = (n: number, focus = false) => {
+    current = (n + tabs.length) % tabs.length;
+    tabs.forEach((t, i) => {
+      const on = i === current;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
       if (panel) panel.hidden = !on;
     });
+    if (focus) tabs[current].focus();
   };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (e) => {
-      const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
       e.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      select(next);
+      show(i + d, true);
     });
   });
+  document.querySelector('[data-story-next]')?.addEventListener('click', () => show(current + 1));
 </script>
 
 <style>
-  .villa {
-    --ground: #f7f5f0;
-    --ink: #1f2a22;
-    --muted: #59615a;
-    --rule: #ddd6c8;
-    --action: #8a4b2a;
-    --green: #1f2a22;
+  .lv {
+    --ground: #efebe3;
+    --paper: #fbfaf7;
+    --ink: #1b1b19;
+    --muted: #6d6a62;
+    --soft: #a7a296;
+    --rule: #dcd6ca;
     --gutter: clamp(1.25rem, 4vw, 3.5rem);
     --serif: 'Bodoni Moda Variable', 'Didot', Georgia, serif;
+    --script: 'Mr Dafoe', 'Snell Roundhand', cursive;
 
     background: var(--ground);
     color: var(--ink);
     font-family: 'Albert Sans Variable', ui-sans-serif, system-ui, sans-serif;
-    font-size: 1.0625rem;
-    accent-color: var(--action);
+    font-size: 1rem;
+    accent-color: var(--ink);
+    overflow-x: clip;
   }
 
-  .villa ::selection {
-    background: #e7d3bf;
-  }
-
-  .villa :focus-visible {
-    outline: 2px solid var(--action);
+  .lv :focus-visible {
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
 
   h1,
   h2 {
     font-family: var(--serif);
-    font-weight: 420;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    letter-spacing: -0.035em;
     line-height: 1.02;
     text-wrap: balance;
   }
 
   h2 {
-    font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
   }
 
-  em {
-    font-style: italic;
+  h3 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* A word set in script, the way a signature sits in a heading. */
+  .sw {
+    font-family: var(--script);
+    font-size: 1.3em;
     font-weight: 400;
+    letter-spacing: 0;
+    line-height: 0.8;
+    padding-right: 0.12em;
   }
 
-  .sec {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    padding: clamp(4rem, 10vh, 7rem) var(--gutter);
+  .center {
+    max-width: 46rem;
+    margin: 0 auto;
+    text-align: center;
   }
 
-  .nav {
+  .center > p {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .sr {
     position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    display: flex;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------- Buttons ---------- */
+  .pill {
+    display: inline-flex;
     align-items: center;
-    gap: 2rem;
-    padding: 1.25rem var(--gutter);
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0 1.3rem;
+    border: 0;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+
+  .pill:hover {
+    transform: translateY(-1px);
+  }
+
+  .pill.dark {
+    background: var(--ink);
     color: #fff;
   }
 
-  .brand {
+  .pill.dark:hover {
+    background: #3a3a36;
+  }
+
+  .pill.light {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .round {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .round.dark {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .round.light {
+    border: 0;
+  }
+
+  .round svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.1rem var(--gutter);
+  }
+
+  .logo {
     margin-right: auto;
     font-family: var(--serif);
-    font-size: 1.6rem;
+    font-size: 1.35rem;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.22em;
     text-decoration: none;
   }
 
   .nav ul {
     display: flex;
     gap: 1.75rem;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .nav ul a {
+    color: var(--muted);
     text-decoration: none;
+    transition: color 0.2s ease;
   }
 
   .nav ul a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
-  .nav-cta {
-    padding: 0.55rem 1.3rem;
-    border: 1px solid rgb(255 255 255 / 0.7);
-    font-size: 0.9375rem;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  .nav-cta:hover {
-    background: #fff;
     color: var(--ink);
+  }
+
+  .nav-end {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  .lang {
+    display: flex;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .lang button {
+    min-width: 2.25rem;
+    min-height: 2rem;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang [aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
   }
 
   /* ---------- Hero ---------- */
   .hero {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: calc(100svh - 2.5rem);
-    padding: 7rem var(--gutter) 0;
-    color: #fff;
-    isolation: isolate;
-  }
-
-  .hero > img {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(to top, rgb(16 22 18 / 0.72), rgb(16 22 18 / 0) 58%),
-      linear-gradient(to bottom, rgb(16 22 18 / 0.45), rgb(16 22 18 / 0) 25%);
-  }
-
-  .hero-copy {
-    max-width: 56rem;
-    padding-bottom: clamp(1.75rem, 4.5vh, 3rem);
+    padding: clamp(2.5rem, 6vh, 4.5rem) var(--gutter) 0;
+    text-align: center;
   }
 
   h1 {
-    font-size: clamp(3.25rem, 7.6vw, 6rem);
+    font-size: clamp(2.6rem, 6.4vw, 5.25rem);
   }
 
-  .hero-lede {
-    margin-top: 1rem;
-    font-size: 1.125rem;
+  h1 .line {
+    display: block;
   }
 
-  .clock {
-    opacity: 0.85;
-  }
-
-  .booking {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-    margin-bottom: clamp(1.25rem, 4vh, 2.5rem);
-    background: var(--ground);
-    color: var(--ink);
-    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.5);
-  }
-
-  .booking label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    min-width: 0;
-    padding: 0.9rem 1.25rem;
-    border-right: 1px solid var(--rule);
-  }
-
-  .booking label span {
+  .lede {
+    max-width: 38rem;
+    margin: 1.25rem auto 0;
     color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
-  .booking input,
-  .booking select {
+  .hero-stage {
+    position: relative;
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+  }
+
+  .hero-img {
+    overflow: hidden;
+    border-radius: 50% 50% 1.5rem 1.5rem / clamp(3rem, 12vw, 11rem) clamp(3rem, 12vw, 11rem) 1.5rem 1.5rem;
+  }
+
+  .hero-img img {
     width: 100%;
-    min-width: 0;
-    min-height: 2rem;
-    border: 0;
-    background: transparent;
-    font-size: 1rem;
-  }
-
-  .booking button {
-    padding: 0 2rem;
-    border: 0;
-    background: var(--action);
-    color: #fff;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-
-  .booking button:hover {
-    background: #723c20;
-  }
-
-  /* ---------- Intro ---------- */
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
-    align-content: center;
-  }
-
-  .intro h2 {
-    max-width: 16ch;
-  }
-
-  .intro p {
-    max-width: 54ch;
-    margin-top: 1.75rem;
-    color: var(--muted);
-  }
-
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(4, auto);
-    justify-content: start;
-    gap: 2.75rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .facts dt {
-    color: var(--muted);
-    font-size: 0.8125rem;
-  }
-
-  .facts dd {
-    font-family: var(--serif);
-    font-size: 2.1rem;
-    font-variant-numeric: lining-nums;
-  }
-
-  .intro-photo img {
-    width: 100%;
-    height: auto;
-    max-height: 72svh;
-    aspect-ratio: 4 / 5;
+    height: clamp(22rem, 52vw, 44rem);
     object-fit: cover;
   }
 
-  .intro-photo figcaption {
-    margin-top: 0.75rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-style: italic;
+  .badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: clamp(6rem, 10vw, 8rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.5);
+    transform: translate(-50%, -50%);
   }
 
-  /* ---------- Villa viewer ---------- */
-  .villas-head {
+  .badge svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    fill: var(--ink);
+  }
+
+  :global(html.motion) .badge svg {
+    animation: spin 30s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .badge span {
+    font-family: var(--script);
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    line-height: 1;
+  }
+
+  .booking {
+    position: relative;
+    z-index: 2;
+    width: min(34rem, calc(100% - 2rem));
+    margin: -9rem auto 0;
+    padding: 1rem;
+    border-radius: 1.25rem;
+    background: var(--paper);
+    box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.55);
+    text-align: left;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .fields label {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+  }
+
+  .fields label span {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .fields input,
+  .fields select {
+    width: 100%;
+    min-width: 0;
+    min-height: 1.75rem;
+    border: 0;
+    background: transparent;
+    font-size: 0.9375rem;
+  }
+
+  .wide {
+    width: 100%;
+    min-height: 2.9rem;
+  }
+
+  /* ---------- Approach ---------- */
+  .approach {
+    padding: clamp(5rem, 11vw, 8rem) 0 clamp(4rem, 8vw, 6rem);
+  }
+
+  .approach .center {
+    padding: 0 var(--gutter);
+  }
+
+  .statement {
+    max-width: 40rem;
+    margin: 1.5rem auto 0;
+    color: var(--ink) !important;
+    font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+    line-height: 1.45;
+  }
+
+  .statement span {
+    color: var(--soft);
+  }
+
+  .track {
+    display: flex;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: 0.25rem var(--gutter) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .acard {
+    position: relative;
+    display: flex;
+    flex: 0 0 clamp(15rem, 24vw, 19rem);
+    flex-direction: column;
+    padding: 0.6rem;
+    border-radius: 1.25rem;
+    background: var(--paper);
+    scroll-snap-align: start;
+  }
+
+  .acard img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    border-radius: 0.85rem;
+  }
+
+  .acard-body {
+    padding: 1rem 0.5rem 0.6rem;
+  }
+
+  .acard h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .acard p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .acard.feature {
+    flex-basis: clamp(17rem, 28vw, 22rem);
+    padding: 0;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .acard.feature img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .acard.feature {
+    min-height: 24rem;
+  }
+
+  .acard.feature .acard-body {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 4rem 1.25rem 1.25rem;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+  }
+
+  .acard.feature p {
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .count {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .count > i {
+    position: relative;
+    width: 7rem;
+    height: 2px;
+    background: var(--rule);
+  }
+
+  .count > i > i {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  /* ---------- Villas ---------- */
+  .villas {
+    padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(5rem, 10vw, 8rem);
+  }
+
+  .split-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
-    margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+    gap: 1.5rem 3rem;
   }
 
-  .villas-head p {
+  .split-head p {
+    max-width: 24rem;
     color: var(--muted);
-  }
-
-  .viewer {
-    display: grid;
-    grid-template-columns: minmax(14rem, 0.32fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
-  }
-
-  .picker {
-    display: grid;
-    border-top: 1px solid var(--rule);
-  }
-
-  .picker button {
-    display: grid;
-    gap: 0.25rem;
-    padding: 1.2rem 0;
-    border: 0;
-    border-bottom: 1px solid var(--rule);
-    background: none;
-    text-align: left;
-    cursor: pointer;
-    opacity: 0.55;
-    transition: opacity 0.3s ease, padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .picker button:hover {
-    opacity: 0.85;
-  }
-
-  .picker button[aria-selected='true'] {
-    padding-left: 1rem;
-    opacity: 1;
-    box-shadow: inset 2px 0 0 var(--action);
-  }
-
-  .pick-name {
-    font-family: var(--serif);
-    font-size: 1.85rem;
-    line-height: 1.1;
-  }
-
-  .pick-meta {
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-
-  .panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: clamp(1.25rem, 2.5vw, 2.5rem);
-    align-items: end;
-  }
-
-  .panel[hidden] {
-    display: none;
-  }
-
-  :global(html.motion) .panel:not([hidden]) img {
-    animation: reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes reveal {
-    from {
-      clip-path: inset(0 0 0 12%);
-      opacity: 0.4;
-    }
-  }
-
-  .panel img {
-    width: 100%;
-    height: auto;
-    max-height: 60svh;
-    aspect-ratio: 10 / 7;
-    object-fit: cover;
-  }
-
-  .panel-text {
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    line-height: 1.3;
-  }
-
-  .spec {
-    display: grid;
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .spec div {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--rule);
     font-size: 0.9375rem;
   }
 
-  .spec dt {
-    color: var(--muted);
+  .vgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
-  .spec dd {
-    text-align: right;
+  .vcard {
+    position: relative;
+    padding: 0.6rem;
+    border-radius: 1.25rem;
+    background: var(--paper);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
   }
 
-  .panel-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-    color: var(--action);
+  .vcard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 40px -30px rgb(0 0 0 / 0.5);
+  }
+
+  .vphoto {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.85rem;
+  }
+
+  .vphoto img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vcard:hover .vphoto img {
+    transform: scale(1.04);
+  }
+
+  .tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.9);
+    font-size: 0.75rem;
     font-weight: 600;
+  }
+
+  .tag + .tag {
+    left: auto;
+    right: 0.75rem;
+    background: rgb(27 27 25 / 0.7);
+    color: #fff;
+  }
+
+  .vbody {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.15rem 1rem;
+    padding: 0.9rem 0.5rem 0.4rem;
+  }
+
+  .area {
+    grid-column: 1;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .vbody h3 {
+    grid-column: 1;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  /* The whole card is the link; the name carries its accessible label. */
+  .vbody h3 a {
     text-decoration: none;
   }
 
-  .panel-link svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.3s ease;
+  .vbody h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
 
-  .panel-link:hover svg {
-    transform: translateX(3px);
+  .round.small {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    width: 2.4rem;
+    height: 2.4rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* ---------- A day ---------- */
-  .stay {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
-    align-content: center;
-    background: var(--green);
-    color: var(--ground);
+  .vcard:hover .round.small {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
   }
 
-  .stay h2 {
-    max-width: 10ch;
-  }
-
-  .included {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2.25rem;
-    max-width: 30rem;
-  }
-
-  .included li {
-    padding: 0.35rem 0.85rem;
-    border: 1px solid rgb(247 245 240 / 0.3);
-    border-radius: 999px;
+  .rating,
+  .price {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
     font-size: 0.875rem;
+    font-weight: 600;
   }
 
-  .day {
-    border-top: 1px solid rgb(247 245 240 / 0.22);
+  .rating span {
+    color: #c68a2c;
   }
 
-  .day li {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: baseline;
-    padding: clamp(1.1rem, 2.6vh, 1.6rem) 0;
-    border-bottom: 1px solid rgb(247 245 240 / 0.22);
+  .rating small,
+  .price small {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
 
-  .day time {
+  .price {
     font-family: var(--serif);
-    font-size: 2.25rem;
-    font-variant-numeric: lining-nums tabular-nums;
-    line-height: 1;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: right;
   }
 
-  .day p {
-    color: rgb(247 245 240 / 0.8);
-    font-size: 1.125rem;
-  }
-
-  /* ---------- Quote ---------- */
-  .quote {
+  /* ---------- Travel ---------- */
+  .travel {
     position: relative;
     display: grid;
-    place-items: center;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(5rem, 10vw, 8rem) var(--gutter) clamp(14rem, 30vw, 24rem);
     color: #fff;
-    text-align: center;
     isolation: isolate;
   }
 
-  .quote img {
+  .travel-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .travel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgb(14 36 66 / 0.86), rgb(14 36 66 / 0.6) 45%, rgb(14 36 66 / 0.15) 80%);
+  }
+
+  .travel .center > p {
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .tgrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(64rem, 100%);
+    margin: 0 auto;
+  }
+
+  .tgrid > li {
+    min-height: 12rem;
+    padding: 1.4rem;
+    border-radius: 1.1rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background: rgb(14 36 66 / 0.4);
+    backdrop-filter: blur(10px);
+  }
+
+  .stat strong {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .stat span {
+    font-size: 0.875rem;
+    opacity: 0.88;
+  }
+
+  .tcard {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .tcard svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-bottom: 1.5rem;
+    fill: none;
+    stroke: #3d6b4f;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tcard h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .tcard p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  /* ---------- Services ---------- */
+  .services {
+    padding: clamp(5rem, 10vw, 8rem) var(--gutter);
+  }
+
+  .acc {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .acc details {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .acc summary {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(8rem, 18rem);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .acc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .num {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+  }
+
+  .stitle {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    letter-spacing: -0.02em;
+    transition: transform 0.3s ease;
+  }
+
+  .acc summary:hover .stitle {
+    transform: translateX(4px);
+  }
+
+  .thumb {
+    justify-self: end;
+    width: 100%;
+    height: 3.5rem;
+    object-fit: cover;
+    border-radius: 999px;
+  }
+
+  .acc details[open] .thumb {
+    visibility: hidden;
+  }
+
+  .sbody {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    padding: 0 0 1.75rem;
+  }
+
+  .sbody > div {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .sbody p {
+    max-width: 30rem;
+    color: var(--muted);
+  }
+
+  .sbody img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: -4.5rem;
+    object-fit: cover;
+    border-radius: 1.25rem;
+  }
+
+  :global(html.motion) .acc details[open] .sbody {
+    animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  /* ---------- Stories ---------- */
+  .stories {
+    padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem);
+  }
+
+  .stage {
+    position: relative;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: #2b2f2a;
+  }
+
+  .story {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(30rem, 52vw, 40rem);
+    padding: 2rem 1rem 8rem;
+  }
+
+  .story[hidden] {
+    display: none;
+  }
+
+  .story > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :global(html.motion) .story:not([hidden]) > img {
+    animation: fade 0.7s ease;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0.3;
+    }
+  }
+
+  .qcard {
+    position: relative;
+    width: min(26rem, 100%);
+    padding: 1.5rem;
+    border-radius: 1.1rem;
+    background: rgb(251 250 247 / 0.94);
+    backdrop-filter: blur(8px);
+  }
+
+  .qcard blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  .qcard figcaption,
+  .guests button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.8125rem;
+  }
+
+  .qcard figcaption {
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+
+  .qcard figcaption b,
+  .guests b {
+    display: block;
+    color: var(--ink);
+    font-size: 0.875rem;
+  }
+
+  .qcard figcaption img,
+  .guests img {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .next-story {
+    position: absolute;
+    top: 50%;
+    right: 1.25rem;
+    border: 0;
+    transform: translateY(-50%);
+  }
+
+  .guests {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .guests button {
+    flex: 1 0 auto;
+    padding: 0.45rem 1rem 0.45rem 0.45rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(251 250 247 / 0.55);
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.25s ease;
+  }
+
+  .guests button[aria-selected='true'] {
+    background: var(--paper);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    padding: clamp(3.5rem, 7vw, 5rem) var(--gutter) 1.5rem;
+    background: #121211;
+    color: #f2efe8;
+  }
+
+  .footer a {
+    text-decoration: none;
+  }
+
+  .footer h3 {
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .fcols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 0.7fr)) minmax(0, 1.2fr);
+    gap: 2rem;
+  }
+
+  .fcols li + li {
+    margin-top: 0.55rem;
+  }
+
+  .fcols nav a,
+  .fbottom a {
+    color: #a8a59d;
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
+  }
+
+  .fcols nav a:hover,
+  .fbottom a:hover {
+    color: #fff;
+  }
+
+  .fbrand .logo {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .fbrand p:not(.logo) {
+    max-width: 22rem;
+    margin: 0.75rem 0 1.25rem;
+    color: #a8a59d;
+    font-size: 0.875rem;
+  }
+
+  .frow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: end;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .news p,
+  .reach p {
+    color: #a8a59d;
+    font-size: 0.875rem;
+  }
+
+  .news-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 24rem;
+    margin-top: 1rem;
+    padding: 0.3rem 0.3rem 0.3rem 1.1rem;
+    border: 1px solid #3a3a36;
+    border-radius: 999px;
+  }
+
+  .news-field input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.4rem;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+
+  .news-field input::placeholder {
+    color: #8a877f;
+  }
+
+  .news-field input:focus-visible {
+    outline: none;
+  }
+
+  .news-field:focus-within {
+    border-color: #f2efe8;
+  }
+
+  .reach {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .reach a {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+  }
+
+  .wordmark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    overflow: hidden;
+    border-radius: 1.25rem;
+    aspect-ratio: 20 / 7;
+    isolation: isolate;
+  }
+
+  .wordmark img {
     position: absolute;
     inset: 0;
     z-index: -1;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.55);
+    filter: brightness(0.6);
   }
 
-  .quote blockquote {
-    max-width: 24ch;
-    margin: 0 auto;
+  .wordmark p {
+    color: rgb(255 255 255 / 0.92);
     font-family: var(--serif);
-    font-size: clamp(1.9rem, 4vw, 3.25rem);
-    font-style: italic;
-    line-height: 1.15;
-  }
-
-  .quote figcaption {
-    margin-top: 1.5rem;
-    font-size: 0.875rem;
-    opacity: 0.85;
-  }
-
-  /* ---------- Around ---------- */
-  .around {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
-    align-content: center;
-  }
-
-  .around-head p {
-    max-width: 40ch;
-    margin-top: 1.5rem;
-    color: var(--muted);
-  }
-
-  .around-list {
-    border-top: 1px solid var(--rule);
-  }
-
-  .around-list li {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: baseline;
-    padding: clamp(0.9rem, 2.2vh, 1.3rem) 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .dist {
-    font-family: var(--serif);
-    font-size: 2.75rem;
+    font-size: clamp(4rem, 17vw, 15rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
     line-height: 1;
-    font-variant-numeric: lining-nums tabular-nums;
   }
 
-  .dist small {
-    margin-left: 0.3rem;
-    color: var(--muted);
-    font-family: 'Albert Sans Variable', sans-serif;
-    font-size: 0.875rem;
-  }
-
-  .place {
-    font-size: 1.1875rem;
-  }
-
-  /* ---------- Find ---------- */
-  .find {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
-    align-content: center;
-    background: #efebe2;
-  }
-
-  .find-copy > p {
-    max-width: 42ch;
+  .fbottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
     margin-top: 1.25rem;
-    color: var(--muted);
+    color: #8a877f;
+    font-size: 0.8125rem;
   }
 
-  .find-cta {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 1rem 1.9rem;
-    background: var(--action);
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-  }
-
-  .find-cta:hover {
-    background: #723c20;
-  }
-
-  .find-copy .small {
-    margin-top: 0.85rem;
-    font-size: 0.875rem;
-  }
-
-  .notes {
-    border-top: 1px solid var(--rule);
-  }
-
-  .notes div {
+  .fbottom p:last-child {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.2rem 0;
-    border-bottom: 1px solid var(--rule);
+    gap: 1.5rem;
   }
 
-  .notes dt {
-    color: var(--muted);
+  /* ---------- Responsive ---------- */
+  @media (max-width: 62rem) {
+    .vgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tgrid .gap {
+      display: none;
+    }
+
+    .fcols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fbrand {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
   }
 
-  .notes dd {
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    text-align: right;
-  }
+  @media (max-width: 48rem) {
+    .nav {
+      gap: 1rem;
+    }
 
-  .footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.5rem var(--gutter) 2rem;
-    background: #efebe2;
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-
-  .footer .brand {
-    color: var(--ink);
-    font-size: 1.25rem;
-  }
-
-  @media (max-width: 56rem) {
-    .nav ul {
+    .nav nav {
       display: none;
     }
 
     .booking {
-      grid-template-columns: 1fr 1fr;
+      margin-top: -4rem;
     }
 
-    .booking label:nth-child(2n) {
-      border-right: 0;
-    }
-
-    .booking label:nth-child(n + 3) {
-      border-top: 1px solid var(--rule);
-    }
-
-    .booking button {
-      grid-column: 1 / -1;
-      min-height: 3.25rem;
-    }
-
-    .intro,
-    .stay,
-    .around,
-    .find,
-    .viewer,
-    .panel {
+    .vgrid {
       grid-template-columns: 1fr;
     }
 
-    .facts {
-      grid-template-columns: repeat(2, auto);
-      gap: 1.25rem 2.5rem;
+    .acc summary {
+      grid-template-columns: 2.5rem minmax(0, 1fr) 5.5rem;
+      gap: 0.75rem;
     }
 
-    .picker {
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      border-top: 0;
-      border-bottom: 1px solid var(--rule);
+    .thumb {
+      height: 2.75rem;
     }
 
-    .picker button {
-      padding: 0.8rem 0.25rem;
-      border-bottom: 0;
+    .sbody {
+      grid-template-columns: 1fr;
     }
 
-    .picker button[aria-selected='true'] {
-      padding-left: 0.25rem;
-      box-shadow: inset 0 -2px 0 var(--action);
+    .sbody > div {
+      grid-column: 1;
     }
 
-    .pick-name {
-      font-size: 1.2rem;
+    .sbody img {
+      margin-top: 0;
     }
 
-    .pick-meta {
-      font-size: 0.75rem;
+    .next-story {
+      top: 1rem;
+      transform: none;
     }
 
-    .day li,
-    .around-list li {
-      grid-template-columns: 5rem minmax(0, 1fr);
-      gap: 1rem;
+    .story {
+      align-items: end;
+      padding: 4.5rem 1rem 5.5rem;
     }
 
-    .day time,
-    .dist {
-      font-size: 1.9rem;
+    .guests small {
+      display: none;
     }
 
-    .sec {
-      min-height: 0;
+    .guests button {
+      padding-right: 0.85rem;
     }
 
-    .quote {
-      min-height: 80svh;
+    .frow {
+      grid-template-columns: 1fr;
+    }
+
+    .reach {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .fbottom {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .fields {
+      grid-template-columns: 1fr;
+    }
+
+    .tgrid {
+      grid-template-columns: 1fr;
+    }
+
+    .fcols {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>
