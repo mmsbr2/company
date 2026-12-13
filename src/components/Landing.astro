@@ -24,26 +24,4 @@ const t = content[Astro.props.lang];
     <Process t={t} />
   </main>
   <Contact t={t} />
-
-  <script>
-    // Reveal blocks once as they enter the viewport. html.motion is only set
-    // when the visitor has not asked for reduced motion.
-    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-in');
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { rootMargin: '0px 0px -10% 0px' },
-      );
-      items.forEach((el) => io.observe(el));
-    } else {
-      items.forEach((el) => el.classList.add('is-in'));
-    }
-  </script>
 </Base>
