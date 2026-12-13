@@ -737,6 +737,14 @@ const hours = [
     padding: clamp(5rem, 12vh, 9rem) var(--pad);
   }
 
+  /* A readable measure: on wide screens the time, class and Book button stay
+     within one glance instead of spanning the whole window. */
+  .schedule-head,
+  .classes {
+    max-width: 54rem;
+    margin-inline: auto;
+  }
+
   .schedule-head {
     display: flex;
     justify-content: space-between;
@@ -779,8 +787,13 @@ const hours = [
     grid-template-columns: 6rem minmax(0, 1fr) auto auto;
     gap: 1.5rem;
     align-items: center;
-    padding: 1.35rem 0;
+    padding: 1.35rem 0.75rem;
     border-top: 1px solid var(--rule);
+    transition: background-color 0.2s ease;
+  }
+
+  .classes li:hover {
+    background: rgb(94 94 86 / 0.06);
   }
 
   .classes li:last-child {
