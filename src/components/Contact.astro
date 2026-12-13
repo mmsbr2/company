@@ -37,6 +37,11 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
       </ul>
     </div>
 
+    <div class="rest" aria-hidden="true">
+      <img class="mascot m-breathe sleeper" src={path('/mascot/sleep.webp')} width="900" height="539" alt="" loading="lazy" decoding="async" />
+      <p class="giant">Cicak</p>
+    </div>
+
     <div class="foot">
       <p class="sign"><LogoMark class="sign-mark" />© {new Date().getFullYear()} {c.place}</p>
       <p class="foot-links">
@@ -149,6 +154,32 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
     }
   }
 
+  /* Cicak asleep on top of a giant wordmark, closing the page. */
+  /* The sleeper is about 0.6 of its width tall; the top margin keeps it and its
+     "zzz" clear of the contact links above. */
+  .rest {
+    --sleeper: clamp(7rem, 17vw, 15rem);
+    position: relative;
+    margin-top: calc(var(--sleeper) * 0.6 + clamp(1.5rem, 4svh, 3rem));
+    user-select: none;
+  }
+
+  .giant {
+    font-size: clamp(5.5rem, 25vw, 23rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.72;
+    text-transform: uppercase;
+    color: #2b2b2b;
+  }
+
+  .sleeper {
+    position: absolute;
+    left: 48%;
+    bottom: calc(100% - 0.035 * clamp(5.5rem, 25vw, 23rem));
+    width: var(--sleeper);
+  }
+
   .foot {
     display: flex;
     flex-wrap: wrap;
@@ -180,8 +211,7 @@ const other = path(t.lang === 'en' ? '/id/' : '/');
 
   .sign :global(.sign-mark) {
     flex: none;
-    width: 1.9rem;
-    height: 2.25rem;
-    color: var(--night-text);
+    width: 1.75rem;
+    height: 1.75rem;
   }
 </style>

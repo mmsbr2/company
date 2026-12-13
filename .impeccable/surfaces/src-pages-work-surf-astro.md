@@ -7,7 +7,7 @@ related_targets: []
 
 # Sample: Ombak Surf School (`/work/surf/`)
 
-Scope: one fictional demo site for Lontar prospects. Mode: Persuade. Sample bar on every page. Prices, times and the surf report are demonstration data, labelled as samples.
+Scope: one fictional demo site for Cicak prospects. Mode: Persuade. Sample bar on every page. Prices, times and the surf report are demonstration data, labelled as samples.
 
 ## Direction contract
 

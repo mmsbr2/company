@@ -5,11 +5,11 @@ export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe';
 const en = {
   lang: 'en' as Lang,
   meta: {
-    title: 'Lontar Studio — Design, websites, web apps and mobile apps, from Bali',
+    title: 'Cicak Studio — Design, websites, web apps and mobile apps, from Bali',
     description:
-      'Lontar Studio is a design and development studio in Bali. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
+      'Cicak Studio is a design and development studio in Bali. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
   },
-  waMessage: "Hi Lontar Studio, I'd like to talk about a project.",
+  waMessage: "Hi Cicak Studio, I'd like to talk about a project.",
   skip: 'Skip to content',
   nav: {
     label: 'Main',
@@ -24,13 +24,13 @@ const en = {
   hero: {
     eyebrow: ['Design & development studio', 'Bali, Indonesia'],
     title: ['We design and build', 'websites, web apps', 'and mobile apps.'],
-    lead: 'Lontar Studio takes a product from first sketch to launch: brand and interface design, the code behind it, and the release on the web, the App Store and Google Play.',
+    lead: 'Cicak Studio takes a product from first sketch to launch: brand and interface design, the code behind it, and the release on the web, the App Store and Google Play.',
     primary: 'Start a project on WhatsApp',
     secondary: 'See our work',
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
-    caption: 'Screens from Ombak, Sekar and Rumah Napas, sites designed and built by Lontar.',
-    artAlt: 'Paper origami of a phone, a browser window, chat bubbles and palm leaves floating in a sunny white room.',
+    caption: 'Screens from Ombak, Sekar and Rumah Napas, sites designed and built by Cicak.',
+    artAlt: 'Cicak, our yellow gecko mascot, waving hello.',
   },
   services: {
     label: 'Services',
@@ -146,6 +146,7 @@ const en = {
       },
     ],
     own: 'You own the result: the domain, code, design files and store accounts are in your name.',
+    bugs: 'We eat bugs for breakfast.',
   },
   contact: {
     label: 'Contact',
@@ -153,7 +154,7 @@ const en = {
     text: 'Send a short message: what your business does, what you need (design, website, web app or mobile app) and when. Write in English or Bahasa Indonesia.',
     wa: 'WhatsApp',
     email: 'Email',
-    place: 'Lontar Studio · Bali, Indonesia',
+    place: 'Cicak Studio · Bali, Indonesia',
     top: 'Back to top',
   },
 };
@@ -163,11 +164,11 @@ export type Content = typeof en;
 const id: Content = {
   lang: 'id',
   meta: {
-    title: 'Lontar Studio — Desain, website, aplikasi web dan aplikasi mobile, dari Bali',
+    title: 'Cicak Studio — Desain, website, aplikasi web dan aplikasi mobile, dari Bali',
     description:
-      'Lontar Studio adalah studio desain dan pengembangan di Bali. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
+      'Cicak Studio adalah studio desain dan pengembangan di Bali. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
   },
-  waMessage: 'Halo Lontar Studio, saya ingin membicarakan sebuah proyek.',
+  waMessage: 'Halo Cicak Studio, saya ingin membicarakan sebuah proyek.',
   skip: 'Lewati ke konten',
   nav: {
     label: 'Utama',
@@ -182,13 +183,13 @@ const id: Content = {
   hero: {
     eyebrow: ['Studio desain & pengembangan', 'Bali, Indonesia'],
     title: ['Kami mendesain dan', 'membangun website,', 'aplikasi web dan', 'aplikasi mobile.'],
-    lead: 'Lontar Studio mengerjakan produk dari sketsa pertama sampai rilis: desain brand dan antarmuka, kode di baliknya, dan peluncuran di web, App Store dan Google Play.',
+    lead: 'Cicak Studio mengerjakan produk dari sketsa pertama sampai rilis: desain brand dan antarmuka, kode di baliknya, dan peluncuran di web, App Store dan Google Play.',
     primary: 'Mulai proyek lewat WhatsApp',
     secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
-    caption: 'Tampilan Ombak, Sekar dan Rumah Napas, situs yang didesain dan dibangun Lontar.',
-    artAlt: 'Origami kertas berbentuk ponsel, jendela browser, balon chat dan daun palem melayang di ruangan putih yang terang.',
+    caption: 'Tampilan Ombak, Sekar dan Rumah Napas, situs yang didesain dan dibangun Cicak.',
+    artAlt: 'Cicak, maskot cicak kuning kami, melambaikan tangan.',
   },
   services: {
     label: 'Layanan',
@@ -304,6 +305,7 @@ const id: Content = {
       },
     ],
     own: 'Hasilnya milik Anda: domain, kode, file desain dan akun store atas nama Anda.',
+    bugs: 'Bug? Kami santap buat sarapan.',
   },
   contact: {
     label: 'Kontak',
@@ -311,7 +313,7 @@ const id: Content = {
     text: 'Kirim pesan singkat: bisnis Anda bergerak di bidang apa, apa yang dibutuhkan (desain, website, aplikasi web atau aplikasi mobile) dan kapan. Boleh dalam Bahasa Indonesia atau Inggris.',
     wa: 'WhatsApp',
     email: 'Email',
-    place: 'Lontar Studio · Bali, Indonesia',
+    place: 'Cicak Studio · Bali, Indonesia',
     top: 'Kembali ke atas',
   },
 };

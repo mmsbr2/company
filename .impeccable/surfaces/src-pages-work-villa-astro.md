@@ -9,7 +9,7 @@ related_targets: []
 
 Rebuilt 2026-12-13 after a reference layout from the owner: arched hero with booking card, approach carousel, six-villa grid, travel features over photo, services accordion, guest stories, dark footer with wordmark. Mr Dafoe script word + Bodoni Moda headings, Albert Sans body. Photos are Unsplash, cropped into public/work/villa/. The contract below describes the earlier Rumah Sawah build.
 
-Scope: one fictional demo site shown to Lontar prospects. Mode: Persuade. Every page carries a "sample, fictional business" bar. Prices, reviews and contact are demonstration data, labelled.
+Scope: one fictional demo site shown to Cicak prospects. Mode: Persuade. Every page carries a "sample, fictional business" bar. Prices, reviews and contact are demonstration data, labelled.
 
 ## Direction contract
 

@@ -10,7 +10,7 @@ related_targets: ["src/pages/id/index.astro", "src/components/Landing.astro"]
 Scope: the single marketing page, both locales. Mode: Persuade. Rebuilt December 2026.
 The poster/"Mission forge" build described in DESIGN.md has been replaced by the version below.
 
-Message: Lontar is a design and development studio. It does design (UI/UX, brand identity),
+Message: Cicak is a design and development studio. It does design (UI/UX, brand identity),
 websites, web apps and business systems, and iOS/Android apps. Primary action: WhatsApp
 (+62 896 8899 6068), with email (krismahadhika@gmail.com) as the second channel.
 

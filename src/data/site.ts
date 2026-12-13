@@ -1,6 +1,6 @@
 // Business facts used by the home page and the sample-site banner.
 export const site = {
-  name: 'Lontar Studio',
+  name: 'Cicak Studio',
   // International format without "+" or spaces, for wa.me links.
   whatsapp: '6289688996068',
   whatsappDisplay: '+62 896 8899 6068',

@@ -17,7 +17,7 @@ Astro (static output), chosen by the user. No client framework.
 
 ## Product Purpose
 
-Lontar Studio is a Bali-based design and development studio: UI/UX and brand identity, websites, web apps and business systems, and iOS/Android apps. The site exists to start a conversation: success is a visitor opening a prefilled WhatsApp chat.
+Cicak Studio is a Bali-based design and development studio: UI/UX and brand identity, websites, web apps and business systems, and iOS/Android apps. The site exists to start a conversation: success is a visitor opening a prefilled WhatsApp chat.
 
 ## Positioning
 
@@ -32,7 +32,8 @@ A local Bali studio building bilingual (EN + ID) sites for the businesses that l
 
 ## Brand Commitments
 
-- Name: Lontar Studio (after the Balinese palm-leaf manuscript).
+- Name: Cicak Studio (the cicak is the Indonesian house gecko).
+- Mascot: Cicak, a chibi marigold-yellow gecko, plush-toy cute, never creepy. Its story: it catches bugs (software bugs, drawn as a cute red error blob). Poses live in `public/mascot/`; source art in `assets-src/mascot/`.
 - Visual reference pinned by the owner: the "Mission / forge" landing page on Dribbble (light grey ground, heavy grotesk, one loud accent, dark closing section). Adapt, do not copy.
 
 ## Evidence on Hand

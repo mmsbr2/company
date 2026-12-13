@@ -1,5 +1,5 @@
 ---
-name: Lontar Studio
+name: Cicak Studio
 description: Poster-scaled, honest web studio for Bali businesses; one grey sheet, near-black ink, one turmeric accent.
 colors:
   ground: "#eeeeeb"
@@ -98,7 +98,7 @@ components:
     textColor: "{colors.ground-raised}"
 ---
 
-# Design System: Lontar Studio
+# Design System: Cicak Studio
 
 ## Overview
 
@@ -106,7 +106,7 @@ components:
 
 One light grey sheet, rounded and inset from a near-black page, carries the whole story; a dark night ground closes it. Type does the shouting: Geist at heavy weight, tight tracking and sub-1 line height, set at poster scale and allowed to fill half a viewport. Everything else stays quiet so that a single turmeric accent (kunyit) can own whole fields rather than decorate edges.
 
-Density is low and rhythmic: generous section spacing, hairline rules dividing lists, and short notes set on the same row as a heading instead of labels above it. Depth is almost absent; the sheet edge, the dark close and the floating nav pill are the only layers. A giant, barely visible "lontar" watermark sits behind the opening and the close, tying the studio name to the palm-leaf manuscript.
+Density is low and rhythmic: generous section spacing, hairline rules dividing lists, and short notes set on the same row as a heading instead of labels above it. Depth is almost absent; the sheet edge, the dark close and the floating nav pill are the only layers. A giant, barely visible "cicak" watermark sits behind the opening and the close.
 
 Form follows three registers: the sheet is softly rounded, interactive controls are full pills or circles, and content fields (the kunyit cards, photo tiles) are hard-cornered rectangles.
 
@@ -116,7 +116,7 @@ Form follows three registers: the sheet is softly rounded, interactive controls 
 - Heavy, tight Geist display at poster scale; regular Geist body.
 - Hairline rules and 2px ink top-rules structure content instead of boxes.
 - Pill and circle controls; square-cornered fields.
-- Giant faint "lontar" watermark behind the opening and the close.
+- Giant faint "cicak" watermark behind the opening and the close.
 
 ## Colors
 
@@ -126,7 +126,7 @@ A near-monochrome warm-grey system with one saturated turmeric accent.
 - **Kunyit Turmeric** (`kunyit`): the only accent. Fills the tall hero leaf card, the process card, the primary pill button, the nav WhatsApp pill, site-type tags, the wordmark dot and text selection. Hover lightens to **Kunyit Light** (`kunyit-hover`). Text on kunyit is always ink.
 
 ### Neutral
-- **Lontar Grey** (`ground`): the sheet background; also the nav's active-section indicator on light.
+- **Cicak Grey** (`ground`): the sheet background; also the nav's active-section indicator on light.
 - **Leaf White** (`ground-raised`): the nav pill surface on light and text on ink fields (round button, photo tiles).
 - **Ink** (`ink`): all primary text, 2px stat top-rules, the round arrow button, photo-tile backing and label knockouts.
 - **Ink Soft** (`ink-soft`): scrollbar thumb only.
@@ -185,7 +185,7 @@ Flat. Depth comes from the inset sheet against the night page and from the switc
 
 Three registers. The sheet has soft, fluid corners (`sheet`). Controls are full pills or circles (`pill`): buttons, nav, chips, tags, the active indicator. Content fields are hard rectangles with zero radius: the kunyit cards and the photo tiles. The mobile nav panel (`panel`) is the one intermediate radius.
 
-The hero leaf card carries a punched binding hole: a circular mask cut through to the ground on the card's axis (62% down on desktop, right-centred on phones), echoing a lontar palm leaf. Labels on photos sit on ink knockout bars that clone across line breaks.
+The hero leaf card carries a punched binding hole: a circular mask cut through to the ground on the card's axis (62% down on desktop, right-centred on phones). Labels on photos sit on ink knockout bars that clone across line breaks.
 
 ## Components
 
@@ -213,7 +213,7 @@ The hero leaf card carries a punched binding hole: a circular mask cut through t
 Hairline-divided rows. Process rows: tabular step number, title, small text. FAQ rows use native details/summary with a plus icon that rotates 45deg when open.
 
 ### Watermark
-Giant 700-weight "lontar", -0.06em tracking, 0.75 line height, behind content: near-invisible ink on the sheet, night-raised on the close.
+Giant 700-weight "cicak", -0.06em tracking, 0.75 line height, behind content: near-invisible ink on the sheet, night-raised on the close.
 
 ## Do's and Don'ts
 

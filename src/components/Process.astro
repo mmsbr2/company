@@ -1,5 +1,6 @@
 ---
 import type { Content } from '../i18n/content';
+import { path } from '../data/site';
 
 interface Props {
   t: Content;
@@ -24,11 +25,20 @@ const p = t.process;
           <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
+          {i === p.steps.length - 1 && (
+            <img class="mascot m-wiggle bug" src={path('/mascot/bug.webp')} width="846" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          )}
         </li>
       ))}
     </ol>
 
-    <p class="own" data-reveal>{p.own}</p>
+    <div class="tail" data-reveal>
+      <p class="own">{p.own}</p>
+      <p class="catch">
+        <img class="mascot m-bob net" src={path('/mascot/net.webp')} width="900" height="643" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <span>{p.bugs}</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -39,6 +49,7 @@ const p = t.process;
   }
 
   .step {
+    position: relative;
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
@@ -69,13 +80,43 @@ const p = t.process;
     color: var(--ink-soft);
   }
 
-  .own {
+  /* A small bug has landed on the launch card; Cicak waits below with the net. */
+  .bug {
+    position: absolute;
+    top: -0.9rem;
+    right: 0.9rem;
+    width: 2.4rem;
+  }
+
+  .tail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
     margin-top: 2rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
+  }
+
+  .own {
+    flex: 1 1 22rem;
     font-size: clamp(1.125rem, 1.6vw, 1.375rem);
     font-weight: 550;
     letter-spacing: -0.02em;
+  }
+
+  .catch {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .net {
+    flex: none;
+    width: clamp(5.5rem, 9vw, 8.5rem);
   }
 
   @media (min-width: 40rem) {

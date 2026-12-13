@@ -20,7 +20,7 @@ const links = [
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href={home}><LogoMark class="brand-mark" /><span class="word">Lontar<span class="dot" aria-hidden="true">.</span><span class="sr-only"> Studio</span></span></a>
+    <a class="brand" href={home}><LogoMark class="brand-mark" /><span class="word">Cicak<span class="dot" aria-hidden="true">.</span><span class="sr-only"> Studio</span></span></a>
     <nav aria-label={t.nav.label}>
       <ul>
         {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
@@ -66,14 +66,13 @@ const links = [
   }
 
   .brand .dot {
-    color: #b37d00;
+    color: var(--kunyit);
   }
 
   .brand :global(.brand-mark) {
     flex: none;
-    width: 1.6rem;
-    height: 1.9rem;
-    margin-top: -0.2rem;
+    width: 1.75rem;
+    height: 1.75rem;
   }
 
   nav {

@@ -7,7 +7,7 @@ related_targets: []
 
 # Sample: Kopi Pagi café (`/work/cafe/`)
 
-Scope: one fictional demo site for Lontar prospects. Mode: Persuade. Sample bar on every page; menu prices are demonstration data.
+Scope: one fictional demo site for Cicak prospects. Mode: Persuade. Sample bar on every page; menu prices are demonstration data.
 
 ## Direction contract
 

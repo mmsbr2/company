@@ -323,3 +323,58 @@ svg {
   opacity: 1;
   transform: none;
 }
+
+/* Cicak, the gecko mascot. Every pose is a transparent cut-out; all but the hero
+   are decorative. Motion is gentle and only runs when html.motion is set
+   (the visitor has not asked for reduced motion). */
+.mascot {
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.motion .m-sway {
+  transform-origin: 50% 100%;
+  animation: m-sway 4.5s ease-in-out infinite;
+}
+
+.motion .m-bob {
+  animation: m-bob 3.6s ease-in-out infinite;
+}
+
+.motion .m-breathe {
+  transform-origin: 50% 100%;
+  animation: m-breathe 3.8s ease-in-out infinite;
+}
+
+.motion .m-wiggle {
+  animation: m-wiggle 2.8s ease-in-out infinite;
+}
+
+@keyframes m-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes m-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes m-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.035); }
+}
+
+@keyframes m-wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  76% { transform: rotate(-9deg); }
+  84% { transform: rotate(8deg); }
+  92% { transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot {
+    animation: none !important;
+  }
+}

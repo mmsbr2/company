@@ -1,5 +1,6 @@
 ---
 import type { Content } from '../i18n/content';
+import { path } from '../data/site';
 
 interface Props {
   t: Content;
@@ -17,6 +18,7 @@ const c = s.concept;
         <h2 id="services-title">{s.title}</h2>
         <p>{s.intro}</p>
       </div>
+      <img class="mascot m-bob point" src={path('/mascot/point.webp')} width="900" height="898" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </header>
 
     <ol class="rows">
@@ -98,6 +100,30 @@ const c = s.concept;
 </section>
 
 <style>
+  /* Cicak sits at the right end of the heading, pointing back at it. */
+  .sec-head {
+    --point: clamp(7.5rem, 13vw, 12rem);
+    position: relative;
+  }
+
+  .point {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: -1rem;
+    width: var(--point);
+  }
+
+  @media (min-width: 48rem) {
+    .point {
+      display: block;
+    }
+    /* Longer titles (Indonesian) wrap before they reach Cicak. */
+    .sec-head > div {
+      padding-right: calc(var(--point) + 1rem);
+    }
+  }
+
   .rows {
     border-top: 1px solid var(--rule);
   }
