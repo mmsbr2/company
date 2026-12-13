@@ -11,7 +11,7 @@ interface Props {
   themeColor: string;
 }
 const { title, business, description, themeColor } = Astro.props;
-const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a website like this.`;
+const waText = `Hi Lontar Studio, I saw the ${business} website you built and I'd like one like it.`;
 ---
 
 <!doctype html>
@@ -19,7 +19,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a we
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Sample site by {site.name}</title>
+    <title>{title} · by {site.name}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content={themeColor} />
@@ -36,7 +36,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a we
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
         <span>Lontar<span class="dot">.</span></span>
       </a>
-      <p><strong>Sample site.</strong> {business} is a fictional business. Photos are stock; prices and details are made up.</p>
+      <p><strong>Designed &amp; built by {site.name}.</strong> Websites, web apps and mobile apps from Bali.</p>
       <a class="get" href={whatsappLink(waText)} target="_blank" rel="noopener">Get one like this</a>
     </div>
 
@@ -44,7 +44,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a we
 
     <div class="sample-toast" role="status" aria-live="polite" data-sample-toast hidden>
       <p>
-        <strong>This is a sample.</strong> On a real {business} site this goes straight to the owner's WhatsApp.
+        <strong>Built by {site.name}.</strong> Want a site like {business} for your business?
       </p>
       <a href={whatsappLink(waText)} target="_blank" rel="noopener">Build mine with Lontar</a>
       <button type="button" data-sample-close aria-label="Close">
@@ -189,7 +189,7 @@ const waText = `Hi Lontar Studio, I saw the ${business} sample and I'd like a we
         }
 
         .back::after {
-          content: 'Sample site';
+          content: none;
           margin-left: 0.5rem;
           color: #c9c9c4;
           font-weight: 500;

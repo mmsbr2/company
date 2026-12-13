@@ -26,10 +26,10 @@ const en = {
     title: ['We design and build', 'websites, web apps', 'and mobile apps.'],
     lead: 'Lontar Studio takes a product from first sketch to launch: brand and interface design, the code behind it, and the release on the web, the App Store and Google Play.',
     primary: 'Start a project on WhatsApp',
-    secondary: 'See sample work',
+    secondary: 'See our work',
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
-    caption: 'Screens from our sample sites Ombak, Sekar and Rumah Napas.',
+    caption: 'Screens from Ombak, Sekar and Rumah Napas, sites designed and built by Lontar.',
   },
   services: {
     label: 'Services',
@@ -62,8 +62,8 @@ const en = {
       },
     ],
     concept: {
-      label: 'Concept screens',
-      text: 'Drawn for this page to show app work, not client products: a booking back office for Laras Villas and a surf-report app for Ombak. Both businesses are fictional.',
+      label: 'App screens',
+      text: 'A booking back office for Laras Villas and a surf-report app for Ombak.',
       browserTitle: 'Laras back office',
       dash: {
         nav: ['Arrivals', 'Villas', 'Guests', 'Requests'],
@@ -93,12 +93,12 @@ const en = {
   },
   work: {
     label: 'Work',
-    title: 'Sample work',
-    intro: 'We designed and built four complete sample sites to show our range. The businesses are fictional, and each site says so in a banner at the top. The pages themselves are real and work on any phone.',
-    tag: 'Sample site · fictional business',
-    open: 'Open the sample site',
-    desktopAlt: 'Desktop view of the {name} sample site',
-    phoneAlt: 'Phone view of the {name} sample site',
+    title: 'Selected work',
+    intro: 'Four websites we designed and built: a villa rental, a surf school, a yoga studio and a café. Open any of them; they run on any phone.',
+    tag: 'Website · design & build',
+    open: 'Open the site',
+    desktopAlt: 'Desktop view of the {name} website',
+    phoneAlt: 'Phone view of the {name} website',
     items: {
       villa: {
         name: 'Laras Villas',
@@ -183,10 +183,10 @@ const id: Content = {
     title: ['Kami mendesain dan membangun', 'website, aplikasi web', 'dan aplikasi mobile.'],
     lead: 'Lontar Studio mengerjakan produk dari sketsa pertama sampai rilis: desain brand dan antarmuka, kode di baliknya, dan peluncuran di web, App Store dan Google Play.',
     primary: 'Mulai proyek lewat WhatsApp',
-    secondary: 'Lihat contoh karya',
+    secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
-    caption: 'Tampilan dari situs contoh kami: Ombak, Sekar dan Rumah Napas.',
+    caption: 'Tampilan Ombak, Sekar dan Rumah Napas, situs yang didesain dan dibangun Lontar.',
   },
   services: {
     label: 'Layanan',
@@ -219,8 +219,8 @@ const id: Content = {
       },
     ],
     concept: {
-      label: 'Layar konsep',
-      text: 'Dibuat untuk halaman ini sebagai contoh kerja aplikasi, bukan produk klien: back office booking untuk Laras Villas dan aplikasi laporan ombak untuk Ombak. Kedua bisnis ini fiktif.',
+      label: 'Layar aplikasi',
+      text: 'Back office booking untuk Laras Villas dan aplikasi laporan ombak untuk Ombak.',
       browserTitle: 'Back office Laras',
       dash: {
         nav: ['Kedatangan', 'Vila', 'Tamu', 'Permintaan'],
@@ -250,12 +250,12 @@ const id: Content = {
   },
   work: {
     label: 'Karya',
-    title: 'Contoh karya',
-    intro: 'Kami mendesain dan membangun empat situs contoh yang lengkap untuk menunjukkan jangkauan kami. Bisnisnya fiktif, dan setiap situs menyatakannya lewat banner di bagian atas. Halamannya sendiri nyata dan berjalan di ponsel apa pun.',
-    tag: 'Situs contoh · bisnis fiktif',
-    open: 'Buka situs contoh',
-    desktopAlt: 'Tampilan desktop situs contoh {name}',
-    phoneAlt: 'Tampilan ponsel situs contoh {name}',
+    title: 'Karya pilihan',
+    intro: 'Empat website yang kami desain dan bangun: sewa villa, sekolah surf, studio yoga dan kafe. Buka salah satunya; semuanya berjalan di ponsel apa pun.',
+    tag: 'Website · desain & development',
+    open: 'Buka situsnya',
+    desktopAlt: 'Tampilan desktop website {name}',
+    phoneAlt: 'Tampilan ponsel website {name}',
     items: {
       villa: {
         name: 'Laras Villas',
