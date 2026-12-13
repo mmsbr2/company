@@ -472,6 +472,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     --rule: #dcd6ca;
     --gutter: clamp(1.25rem, 4vw, 3.5rem);
     --serif: 'Bodoni Moda Variable', 'Didot', Georgia, serif;
+    /* One screen, one story: the sample bar (2.5rem) and the nav sit above the hero. */
+    --chrome: 7.2rem;
+    --sec-y: clamp(5rem, 12vh, 9rem);
 
     background: var(--ground);
     color: var(--ink);
@@ -670,7 +673,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Hero ---------- */
   .hero {
-    padding: clamp(2.5rem, 6vh, 4.5rem) var(--gutter) 0;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--chrome));
+    min-height: calc(100svh - var(--chrome));
+    padding: clamp(1.5rem, 5vh, 4rem) var(--gutter) clamp(1.25rem, 3vh, 2rem);
     text-align: center;
   }
 
@@ -688,19 +695,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--muted);
   }
 
+  /* The photo takes whatever height the screen has left after the headline. */
   .hero-stage {
     position: relative;
-    margin-top: clamp(3rem, 7vw, 4.5rem);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: clamp(3rem, 7vh, 4.5rem);
   }
 
   .hero-img {
+    position: relative;
+    flex: 1;
+    min-height: clamp(18rem, 36vw, 24rem);
     overflow: hidden;
     border-radius: 50% 50% 1.5rem 1.5rem / clamp(3rem, 12vw, 11rem) clamp(3rem, 12vw, 11rem) 1.5rem 1.5rem;
   }
 
   .hero-img img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: clamp(22rem, 52vw, 44rem);
+    height: 100%;
     object-fit: cover;
   }
 
@@ -791,6 +807,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-size: 0.9375rem;
   }
 
+  /* On wider screens the form sits inside the photo so the hero stays one screen tall. */
+  @media (min-width: 48.01rem) {
+    .booking {
+      position: absolute;
+      bottom: clamp(1.25rem, 4vh, 2.5rem);
+      left: 50%;
+      margin: 0;
+      transform: translateX(-50%);
+    }
+
+    .hero-img {
+      min-height: 19rem;
+    }
+  }
+
   .wide {
     width: 100%;
     min-height: 2.9rem;
@@ -798,7 +829,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Approach ---------- */
   .approach {
-    padding: clamp(5rem, 11vw, 8rem) 0 clamp(4rem, 8vw, 6rem);
+    padding: var(--sec-y) 0 calc(var(--sec-y) * 0.75);
   }
 
   .approach .center {
@@ -938,7 +969,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Villas ---------- */
   .villas {
-    padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(5rem, 10vw, 8rem);
+    padding: calc(var(--sec-y) * 0.5) var(--gutter) var(--sec-y);
   }
 
   .split-head {
@@ -1091,7 +1122,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     position: relative;
     display: grid;
     gap: clamp(2.5rem, 5vw, 3.5rem);
-    padding: clamp(5rem, 10vw, 8rem) var(--gutter) clamp(14rem, 30vw, 24rem);
+    padding: var(--sec-y) var(--gutter) clamp(14rem, 30vw, 24rem);
     color: #fff;
     isolation: isolate;
   }
@@ -1182,7 +1213,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Services ---------- */
   .services {
-    padding: clamp(5rem, 10vw, 8rem) var(--gutter);
+    padding: var(--sec-y) var(--gutter);
   }
 
   .acc {
@@ -1277,8 +1308,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   /* ---------- Stories ---------- */
+  /* A short, visual section: one screen, content centred. */
   .stories {
-    padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 90vh;
+    min-height: 90svh;
+    padding: 0 var(--gutter) var(--sec-y);
   }
 
   .stage {
@@ -1620,6 +1657,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     .sbody img {
       margin-top: 0;
+    }
+
+    .stories {
+      min-height: 0;
     }
 
     .next-story {
