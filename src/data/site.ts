@@ -1,17 +1,10 @@
-// Business facts the owner still has to supply.
-// Every value below is a visible placeholder: replace it before launch.
+// Business facts used by the home page and the sample-site banner.
 export const site = {
   name: 'Lontar Studio',
-  // International format without "+" or spaces, e.g. "6281234567890".
-  whatsapp: '62XXXXXXXXXX',
-  whatsappDisplay: '+62 XXX-XXXX-XXXX',
-  email: 'hello@lontarstudio.example',
-  // Shown as the big "starting from" figure.
-  priceFrom: { en: 'Rp X jt', id: 'Rp X jt' },
-  // Typical days from signed brief to live site.
-  days: 'XX',
-  // Where you work. Add "· Remote" here once you confirm you take remote clients.
-  serviceArea: 'Bali',
+  // International format without "+" or spaces, for wa.me links.
+  whatsapp: '6289688996068',
+  whatsappDisplay: '+62 896 8899 6068',
+  email: 'krismahadhika@gmail.com',
 };
 
 /** Root-relative path that respects the deploy base (e.g. /company on GitHub Pages). */

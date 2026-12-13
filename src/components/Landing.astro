@@ -2,10 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
-import Offer from './Offer.astro';
+import Services from './Services.astro';
+import Work from './Work.astro';
 import Process from './Process.astro';
-import Types from './Types.astro';
-import Faq from './Faq.astro';
 import Contact from './Contact.astro';
 import { content, type Lang } from '../i18n/content';
 
@@ -13,20 +12,38 @@ interface Props {
   lang: Lang;
 }
 const t = content[Astro.props.lang];
-const skip = t.lang === 'en' ? 'Skip to content' : 'Lewati ke konten';
 ---
 
 <Base t={t}>
-  <a class="skip-link" href="#main">{skip}</a>
+  <a class="skip-link" href="#main">{t.skip}</a>
   <Nav t={t} />
   <main id="main">
-    <div class="sheet">
-      <Hero t={t} />
-      <Offer t={t} />
-      <Process t={t} />
-      <Types t={t} />
-      <Faq t={t} />
-    </div>
-    <Contact t={t} />
+    <Hero t={t} />
+    <Services t={t} />
+    <Work t={t} />
+    <Process t={t} />
   </main>
+  <Contact t={t} />
+
+  <script>
+    // Reveal blocks once as they enter the viewport. html.motion is only set
+    // when the visitor has not asked for reduced motion.
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add('is-in'));
+    }
+  </script>
 </Base>

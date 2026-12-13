@@ -1,0 +1,404 @@
+---
+import type { Content } from '../i18n/content';
+
+interface Props {
+  t: Content;
+}
+const { t } = Astro.props;
+const s = t.services;
+const c = s.concept;
+---
+
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label"><span class="num">01</span>{s.label}</p>
+      <div>
+        <h2 id="services-title">{s.title}</h2>
+        <p>{s.intro}</p>
+      </div>
+    </header>
+
+    <ol class="rows">
+      {s.items.map((item, i) => (
+        <li class="row" data-reveal>
+          <h3>
+            <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {item.title}
+          </h3>
+          <div class="body">
+            <p class="sub">{item.sub}</p>
+            <p class="text">{item.text}</p>
+          </div>
+          <ul class="list">
+            {item.list.map((l) => <li>{l}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+
+    <figure class="concept" data-reveal>
+      <div class="mocks">
+        <div class="browser dash" role="img" aria-label={`${c.browserTitle}: ${c.dash.heading}`}>
+          <div class="browser-bar"><i></i><i></i><i></i><span>{c.browserTitle}</span></div>
+          <div class="dash-body">
+            <aside class="dash-nav">
+              <b>Laras</b>
+              {c.dash.nav.map((n, i) => <span class={i === 0 ? 'on' : ''}>{n}</span>)}
+            </aside>
+            <div class="dash-main">
+              <p class="dash-h">{c.dash.heading}</p>
+              <div class="table">
+                <div class="tr th">{c.dash.cols.map((col, i) => <span class={`c${i}`}>{col}</span>)}</div>
+                {c.dash.rows.map((r) => (
+                  <div class="tr">
+                    {r.map((cell, i) => (
+                      <span class={`c${i}`}>{i === 3 ? <em class={cell === c.dash.rows[2][3] ? 'warn' : ''}>{cell}</em> : cell}</span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <aside class="dash-side">
+              <p class="dash-h">{c.dash.side}</p>
+              {c.dash.requests.map((r) => <span class="req">{r}</span>)}
+            </aside>
+          </div>
+        </div>
+
+        <div class="phone app" role="img" aria-label={`Ombak: ${c.app.place}, ${c.app.size}, ${c.app.wind}`}>
+          <div class="screen">
+            <p class="app-top"><b>OMBAK</b><span>{c.app.time}</span></p>
+            <p class="app-place">{c.app.place}</p>
+            <p class="app-size">{c.app.size}</p>
+            <p class="chips"><span>{c.app.wind}</span><span>{c.app.water}</span></p>
+            <div class="tide">
+              <span>{c.app.tide}</span>
+              <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                <path d="M0 40 C 30 10, 60 10, 90 32 S 150 58, 200 20" fill="none" stroke="#d23b33" stroke-width="2.5" />
+                <circle cx="62" cy="17" r="4" fill="#d23b33" />
+              </svg>
+            </div>
+            <div class="lesson">
+              <span>{c.app.lesson}</span>
+              <b>{c.app.lessonText}</b>
+            </div>
+            <span class="app-btn">{c.app.button}</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="label">{c.label}</span>
+        <span class="muted">{c.text}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .rows {
+    border-top: 1px solid var(--rule);
+  }
+
+  .row {
+    display: grid;
+    gap: 1rem 2.5rem;
+    padding: clamp(2rem, 3.5vw, 3rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .n {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sub {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .text {
+    margin-top: 0.5rem;
+    max-width: 34rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+  }
+
+  .list li {
+    position: relative;
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8rem;
+    width: 0.45rem;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  @media (min-width: 64rem) {
+    .row {
+      grid-template-columns: 1.15fr 1.5fr 1fr;
+      align-items: start;
+    }
+  }
+
+  /* Concept mockups */
+  .concept {
+    margin-top: clamp(4rem, 8vw, 7rem);
+  }
+
+  .mocks {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1.25rem, 4vw, 4rem);
+    border-radius: var(--radius);
+    background: #e6e4dd;
+  }
+
+  @media (min-width: 52rem) {
+    .mocks {
+      grid-template-columns: 1fr 16rem;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 44rem;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .dash {
+    container-type: inline-size;
+    font-size: 0.8125rem;
+  }
+
+  .browser-bar span {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .dash-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 17rem;
+    background: #fbfaf7;
+    color: #1b1b19;
+  }
+
+  .dash-nav,
+  .dash-side {
+    display: none;
+  }
+
+  .dash-main {
+    padding: 1.25rem;
+  }
+
+  .dash-h {
+    margin-bottom: 0.9rem;
+    font-weight: 650;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e4dfd4;
+  }
+
+  .tr .c2 {
+    display: none;
+  }
+
+  .th {
+    color: #6d6a62;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .tr em {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: #e9efe6;
+    color: #2e4d28;
+    font-style: normal;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .tr em.warn {
+    background: #fbe7c4;
+    color: #6b4500;
+  }
+
+  @container (min-width: 36rem) {
+    .dash-body {
+      grid-template-columns: 9rem 1fr 11rem;
+    }
+    .dash-nav,
+    .dash-side {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1.25rem 1rem;
+    }
+    .dash-nav {
+      background: #1b1b19;
+      color: #d9d6cd;
+    }
+    .dash-nav b {
+      margin-bottom: 0.75rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: 1.125rem;
+      letter-spacing: 0.25em;
+      color: #fbfaf7;
+    }
+    .dash-nav span {
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.4rem;
+    }
+    .dash-nav .on {
+      background: #34332f;
+      color: #fbfaf7;
+    }
+    .dash-side {
+      border-left: 1px solid #e4dfd4;
+    }
+    .req {
+      padding: 0.6rem 0.7rem;
+      border: 1px solid #e4dfd4;
+      border-radius: 0.5rem;
+      background: #fff;
+      font-size: 0.75rem;
+    }
+    .tr {
+      grid-template-columns: 1fr 1fr 0.9fr 1.1fr;
+    }
+    .tr .c2 {
+      display: block;
+    }
+  }
+
+  .app {
+    width: min(16rem, 70%);
+    justify-self: center;
+  }
+
+  .screen {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    aspect-ratio: 9 / 18.5;
+    padding: 1.1rem 1rem 1rem;
+    border-radius: 1.35rem;
+    background: #fbfaf7;
+    color: #121212;
+    font-size: 0.75rem;
+  }
+
+  .app-top {
+    display: flex;
+    justify-content: space-between;
+    color: #5b6366;
+  }
+
+  .app-top b {
+    color: #d23b33;
+    letter-spacing: 0.08em;
+  }
+
+  .app-place {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .app-size {
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .chips {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .chips span {
+    white-space: nowrap;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #e3eef0;
+  }
+
+  .tide {
+    margin-top: 0.5rem;
+    padding: 0.7rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    border: 1px solid #d9dcdb;
+    color: #5b6366;
+  }
+
+  .tide svg {
+    width: 100%;
+    height: 3rem;
+    margin-top: 0.35rem;
+  }
+
+  .lesson {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.7rem;
+    border-radius: 0.75rem;
+    background: #121212;
+    color: #fbfaf7;
+  }
+
+  .lesson span {
+    color: #b9bfc1;
+  }
+
+  .app-btn {
+    margin-top: auto;
+    padding: 0.7rem;
+    border-radius: 999px;
+    background: #d23b33;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+  }
+</style>

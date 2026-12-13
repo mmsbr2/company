@@ -1,26 +1,45 @@
 ---
-version: 1
+version: 2
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/id/index.astro"]
+related_targets: ["src/pages/id/index.astro", "src/components/Landing.astro"]
 ---
 
 # Home (EN `/`, ID `/id/`)
 
-Scope: the single marketing page, both locales. Mode: Persuade.
+Scope: the single marketing page, both locales. Mode: Persuade. Rebuilt December 2026.
+The poster/"Mission forge" build described in DESIGN.md has been replaced by the version below.
 
-Audience: expat business owners in Bali arriving from a WhatsApp or email link, mostly on phones; Indonesian SME owners on `/id/`. Action: a prefilled WhatsApp chat. Proof: none yet, so no invented clients, stats or testimonials.
+Message: Lontar is a design and development studio. It does design (UI/UX, brand identity),
+websites, web apps and business systems, and iOS/Android apps. Primary action: WhatsApp
+(+62 896 8899 6068), with email (krismahadhika@gmail.com) as the second channel.
 
-## Direction contract
+## Hard rules
 
-THESIS: A loud, poster-scaled studio page (owner-pinned reference: Dribbble "Mission / forge") translated to an honest Bali web studio: commitments instead of fabricated metrics, kinds of sites (labelled stock photos of a villa, café, surf break and yoga deck) instead of a fake portfolio. Refuses the soft split-hero agency template.
+- No prices, packages, "starting from", Rp/IDR, discounts or costs anywhere on the page.
+- No placeholders, invented clients, logos, testimonials or statistics.
+- The four `/work/*` pages are presented as sample sites for fictional businesses, using real screenshots.
+- Concept app screens (Laras back office, Ombak app) are labelled as drawn for this page, not client products.
 
-OWN-WORLD: Neutral grey ground (#EEEEEB) in one rounded sheet, near-black ink (#121211), one turmeric accent (kunyit, #FFB300) owning whole fields: the tall leaf card, the process card, the primary button. Dark closing sheet (#121211). Geist Variable, heavy and tight for display, regular for body. Hairline rules, pill nav, round icon buttons, giant faint "lontar" watermark. Tall kunyit leaf card has a real punched binding hole (mask cut-through) on its axis. No section kickers or index numbers: short notes sit on the heading row.
+## Inspiration (patterns taken)
 
-STORY: Who we build for → what you get (price, days, ownership, languages) → how we build → kinds of Bali sites → FAQ → dark "Ready to go live?" close with WhatsApp.
+Sources looked at: Awwwards "design agencies" listing, Dribbble agency/studio landing-page collections,
+and the homepages of Locomotive, Instrument, BASIC/DEPT, Metalab and Pentagram.
 
-FIRST VIEWPORT: Floating pill nav top centre (wordmark, section links, kunyit WhatsApp pill on both grounds; the pill body inverts on the dark sheet). Language switch top-left, short blurb top-right. Four-line right-aligned display headline ("Websites for Bali businesses.") filling the right half. Tall kunyit leaf card bottom-left with summary and details link. Round black arrow button plus "Chat on WhatsApp" under the headline. Watermark behind. Foot corners: "Based in Bali" / "Web design & development".
+1. One-sentence positioning hero with one primary CTA and a location line (Locomotive, Instrument).
+2. Services as a few big pillars, each with a short line and a discipline list (Instrument's three pillars, Pentagram's taxonomy). Here: four numbered rows.
+3. Work as large, image-led cards with an index counter ("01 / 04"), bold name, one-line summary and a single link (BASIC/DEPT, Metalab).
+4. Numbered section labels on a hairline rule, with an oversized heading beside them (common to Awwwards agency winners).
+5. A contact-led dark footer where the phone number and email are the biggest things on the screen (BASIC/DEPT).
 
-FORM: Owner-pinned reference, position 1 (no ordered list built). Seed key: none. concept-seed not run, per new-work.md: "a user- or brief-pinned direction beats the roll, always" and pinned sessions read mode-persuade.md instead. Code-led. Signature interaction: nav pill tracks the active section with a sliding indicator and inverts on the dark sheet; hero lines rise in once on load.
+Left out on purpose: client-logo and award strips (there are no clients or awards to show).
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+## Structure
+
+Sticky nav → hero (headline, lead, CTAs, discipline list, device composition of sample screenshots)
+→ 01 Services (four rows + concept app screens) → 02 Sample work (four alternating cards)
+→ 03 Process (four steps + ownership line) → 04 Contact (dark footer).
+
+Assets: `public/home/*-desktop.webp` (1440×860 viewport, sample bar cropped, 1200 wide) and
+`*-phone.webp` (390×804 viewport at 2x, 520 wide), captured with headless Chrome from a local
+`BASE_PATH=/company/` build. `og.webp` is a 1200×630 capture of this page's hero.

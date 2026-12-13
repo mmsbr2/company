@@ -17,7 +17,7 @@ Astro (static output), chosen by the user. No client framework.
 
 ## Product Purpose
 
-Lontar Studio is a Bali-based studio that designs and builds websites for local businesses. The site exists to start a conversation: success is a visitor opening a prefilled WhatsApp chat.
+Lontar Studio is a Bali-based design and development studio: UI/UX and brand identity, websites, web apps and business systems, and iOS/Android apps. The site exists to start a conversation: success is a visitor opening a prefilled WhatsApp chat.
 
 ## Positioning
 
@@ -27,7 +27,8 @@ A local Bali studio building bilingual (EN + ID) sites for the businesses that l
 
 - Primary action: WhatsApp chat with a prefilled message.
 - Site is bilingual: English at `/`, Indonesian at `/id/`.
-- Open decisions (not yet supplied by the owner, shown as visible placeholders in `src/data/site.ts`): WhatsApp number, starting price, typical delivery time, email/Instagram.
+- Contact (in `src/data/site.ts`): WhatsApp +62 896 8899 6068, email krismahadhika@gmail.com.
+- The home page shows no prices, packages or costs.
 
 ## Brand Commitments
 

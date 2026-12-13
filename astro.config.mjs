@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Set by the GitHub Pages workflow; replace with the real domain once registered.
-  site: process.env.SITE_URL ?? 'https://lontarstudio.example',
+  // Set by the GitHub Pages workflow; the fallback is the live GitHub Pages host.
+  site: process.env.SITE_URL ?? 'https://mmsbr2.github.io',
   base: process.env.BASE_PATH ?? '/',
   i18n: {
     defaultLocale: 'en',

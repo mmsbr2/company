@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+import type { Content, Sample } from '../i18n/content';
+import { path } from '../data/site';
+
+interface Props {
+  t: Content;
+}
+const { t } = Astro.props;
+const w = t.work;
+const order: Sample[] = ['villa', 'surf', 'yoga', 'cafe'];
+const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
+---
+
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label"><span class="num">02</span>{w.label}</p>
+      <div>
+        <h2 id="work-title">{w.title}</h2>
+        <p>{w.intro}</p>
+      </div>
+    </header>
+
+    <ol class="projects">
+      {order.map((key, i) => {
+        const item = w.items[key];
+        const href = path(`/work/${key}/`);
+        return (
+          <li class="project" data-reveal>
+            <div class="shots">
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <img src={path(`/home/${key}-desktop.webp`)} width="1200" height="717" alt={alt(w.desktopAlt, item.name)} loading="lazy" decoding="async" />
+              </div>
+              <div class="phone">
+                <img src={path(`/home/${key}-phone.webp`)} width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="info">
+              <p class="meta">
+                <span class="idx">{String(i + 1).padStart(2, '0')} / {String(order.length).padStart(2, '0')}</span>
+                <span class="tag">{w.tag}</span>
+              </p>
+              <h3>{item.name}</h3>
+              <p class="kind">{item.kind}</p>
+              <p class="text">{item.text}</p>
+              <a class="open" href={href}>
+                {w.open}<span class="sr-only">: {item.name}</span>
+                <Icon name="arrow-right" />
+              </a>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .projects {
+    display: grid;
+    gap: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .project {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .shots {
+    position: relative;
+    display: block;
+    padding: 0 12% 14% 0;
+  }
+
+  .shots .browser {
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .shots .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24%;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .project:hover .shots .browser {
+    transform: translateY(-6px);
+  }
+
+  .project:hover .shots .phone {
+    transform: translateY(-14px);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    font-size: 0.8125rem;
+  }
+
+  .idx {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 550;
+  }
+
+  h3 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .kind {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .text {
+    margin-top: 1.25rem;
+    max-width: 30rem;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    margin-top: 1.25rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--kunyit);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  /* The one link covers the whole card, so the screenshots are clickable too. */
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .open :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .open:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 64rem) {
+    .project {
+      grid-template-columns: 1.65fr 1fr;
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+    .project:nth-child(even) {
+      grid-template-columns: 1fr 1.65fr;
+    }
+    .project:nth-child(even) .shots {
+      order: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project:hover .shots .browser,
+    .project:hover .shots .phone {
+      transform: none;
+    }
+  }
+</style>
