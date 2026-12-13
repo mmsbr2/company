@@ -68,6 +68,32 @@ const letters = [
   ['Can I cancel?', 'Free until 6pm the day before. Message us on WhatsApp and it is done.', 'Mei, Jakarta'],
 ];
 
+// Today's tide. The curve is a half-cosine between turning points (hour, relative height 0–1);
+// the first and last points sit just outside the day so the curve runs off both edges.
+const hours = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h + m / 60;
+};
+const tideMarks = [
+  { kind: 'High', time: '05:48', v: 0.95 },
+  { kind: 'Low', time: '12:10', v: 0.12 },
+  { kind: 'High', time: '18:20', v: 0.85 },
+].map((m) => ({ ...m, t: hours(m.time) }));
+const turns = [{ t: -0.4, v: 0.18 }, ...tideMarks, { t: 24.6, v: 0.2 }];
+const tideHeight = (t: number) => {
+  const i = turns.findIndex((p) => p.t > t) - 1;
+  const a = turns[i];
+  const b = turns[i + 1];
+  const k = (1 - Math.cos((Math.PI * (t - a.t)) / (b.t - a.t))) / 2;
+  return a.v + (b.v - a.v) * k;
+};
+// Plot coordinates: x is 0–240 (ten units an hour), y is 0–100 (percent of plot height, top down).
+const tideY = (v: number) => 80 - v * 52;
+const tideLine =
+  'M' + Array.from({ length: 97 }, (_, i) => `${i * 2.5} ${tideY(tideHeight(i / 4)).toFixed(2)}`).join(' L');
+const lessonWindow = { from: '07:50', to: '09:45' };
+const pct = (t: number) => `${((t / 24) * 100).toFixed(3)}%`;
+
 const menu = [
   ['#lessons', 'Lessons'],
   ['#report', 'Surf report'],
@@ -206,24 +232,40 @@ const menu = [
         <div><dt>Water</dt><dd>28<small>°C</small></dd></div>
       </dl>
       <figure class="tide">
-        <svg viewBox="0 0 600 230" role="img" aria-labelledby="tide-cap">
-          <rect class="window" x="175" y="10" width="88" height="180" />
-          <text class="window-label" x="219" y="30">Lessons</text>
-          <path class="tide-fill" d="M0 138 C 60 138, 95 33, 145 33 C 210 33, 245 152, 304 152 C 370 152, 400 47, 458 47 C 520 47, 560 138, 600 138 V190 H0Z" />
-          <path class="tide-line" d="M0 138 C 60 138, 95 33, 145 33 C 210 33, 245 152, 304 152 C 370 152, 400 47, 458 47 C 520 47, 560 138, 600 138" />
-          <circle class="mark" cx="145" cy="33" r="5" />
-          <circle class="mark" cx="304" cy="152" r="5" />
-          <circle class="mark" cx="458" cy="47" r="5" />
-          <text class="pt" x="145" y="60">High 05:48</text>
-          <text class="pt" x="304" y="176">Low 12:10</text>
-          <text class="pt" x="458" y="74">High 18:20</text>
-          <line class="base" x1="0" y1="190" x2="600" y2="190" />
-          <text class="hr" x="4" y="214">00</text>
-          <text class="hr" x="150" y="214">06</text>
-          <text class="hr" x="300" y="214">12</text>
-          <text class="hr" x="450" y="214">18</text>
-          <text class="hr" x="586" y="214">24</text>
-        </svg>
+        <div
+          class="tide-chart"
+          role="img"
+          aria-label={`Tide chart: ${tideMarks.map((m) => `${m.kind.toLowerCase()} ${m.time}`).join(', ')}. Lessons in the water ${lessonWindow.from} to ${lessonWindow.to}.`}
+          style={`--from: ${pct(hours(lessonWindow.from))}; --to: ${pct(hours(lessonWindow.to))}`}
+        >
+          <p class="tide-window" aria-hidden="true">
+            <span>In the water</span>
+            <b>{lessonWindow.from}–{lessonWindow.to}</b>
+          </p>
+          <div class="tide-plot" aria-hidden="true">
+            <svg viewBox="0 0 240 100" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="tide-lesson">
+                  <rect x={hours(lessonWindow.from) * 10} y="0" width={(hours(lessonWindow.to) - hours(lessonWindow.from)) * 10} height="100" />
+                </clipPath>
+              </defs>
+              <path class="tide-fill" d={`${tideLine} V100 H0Z`} />
+              <path class="tide-line" d={tideLine} />
+              <path class="tide-line is-lesson" d={tideLine} clip-path="url(#tide-lesson)" />
+            </svg>
+            {
+              tideMarks.map((m) => (
+                <p class:list={['tide-mark', m.kind === 'Low' && 'is-low']} style={`left: ${pct(m.t)}; top: ${tideY(m.v)}%`}>
+                  <span>{m.kind}</span>
+                  <b>{m.time}</b>
+                </p>
+              ))
+            }
+          </div>
+          <ol class="tide-axis" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, i) => <li style={`left: ${pct(i * 3)}`}>{i % 2 ? '' : String(i * 3).padStart(2, '0')}</li>)}
+          </ol>
+        </div>
         <figcaption id="tide-cap">Today's tide. Beginners go out on the rising tide after sunrise, when the white water is soft.</figcaption>
       </figure>
     </section>
@@ -857,27 +899,76 @@ const menu = [
   }
 
   .tide {
-    max-width: 56rem;
     margin-left: calc(9rem + var(--gutter));
   }
 
-  .tide svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
+  .tide-chart {
+    --plot: clamp(12rem, 24vw, 19rem);
+    position: relative;
   }
 
-  .tide .window {
-    fill: rgb(210 59 51 / 0.1);
+  /* Lesson window: a label and a red rule above the plot, with hairlines down to the axis. */
+  .tide-window {
+    position: relative;
+    height: 2.75rem;
+    margin-left: var(--from);
+    width: calc(var(--to) - var(--from));
+    color: var(--red);
+    line-height: 1;
+    white-space: nowrap;
   }
 
-  .tide .window-label {
-    fill: var(--red);
-    font-size: 11px;
+  .tide-window b,
+  .tide-mark b {
+    font-family: var(--brush);
+    font-weight: 400;
+  }
+
+  .tide-window b {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+  }
+
+  .tide-window,
+  .tide-window span {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .tide-window span {
+    margin-bottom: 0.3rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-anchor: middle;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .tide-window::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -0.5rem;
+    height: 3px;
+    background: var(--red);
+  }
+
+  .tide-plot {
+    position: relative;
+    height: var(--plot);
+    margin-top: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+    background:
+      linear-gradient(to right, transparent var(--from), rgb(210 59 51 / 0.35) var(--from) calc(var(--from) + 1px), transparent 0)
+        no-repeat,
+      linear-gradient(to right, transparent calc(var(--to) - 1px), rgb(210 59 51 / 0.35) 0 var(--to), transparent 0) no-repeat,
+      linear-gradient(to right, rgb(18 18 18 / 0.08) 1px, transparent 1px) 0 0 / 25% 100%;
+  }
+
+  .tide-plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .tide-fill {
@@ -888,26 +979,103 @@ const menu = [
     fill: none;
     stroke: var(--ink);
     stroke-width: 2;
+    vector-effect: non-scaling-stroke;
   }
 
-  .tide .mark {
-    fill: var(--ink);
+  .tide-line.is-lesson {
+    stroke: var(--red);
+    stroke-width: 4;
   }
 
-  .tide .pt {
-    font-size: 12px;
+  /* Turning points: a dot on the curve, label above a high and below a low. */
+  .tide-mark {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 0;
+    margin: 0;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateY(calc(-100% - 0.9rem));
+  }
+
+  .tide-mark span {
+    margin-bottom: 0.2rem;
+    color: var(--muted);
+    font-size: 0.6875rem;
     font-weight: 600;
-    text-anchor: middle;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .tide .base {
-    stroke: var(--ink);
+  .tide-mark::after {
+    content: '';
+    position: absolute;
+    bottom: -0.9rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 2px solid var(--sky);
+    border-radius: 50%;
+    background: var(--ink);
+    transform: translateY(50%);
+    box-sizing: content-box;
   }
 
-  .tide .hr {
-    fill: var(--muted);
-    font-size: 11px;
-    text-anchor: middle;
+  .tide-mark.is-low {
+    transform: translateY(0.9rem);
+  }
+
+  .tide-mark.is-low::after {
+    top: -0.9rem;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .tide-axis {
+    position: relative;
+    height: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tide-axis li {
+    position: absolute;
+    top: 0;
+    padding-top: 0.6rem;
+    transform: translateX(-50%);
+  }
+
+  .tide-axis li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 0.4rem;
+    background: var(--ink);
+  }
+
+  .tide-axis li:first-child {
+    transform: none;
+  }
+
+  .tide-axis li:first-child::before {
+    left: 0;
+  }
+
+  .tide-axis li:last-child {
+    transform: translateX(-100%);
+  }
+
+  .tide-axis li:last-child::before {
+    left: auto;
+    right: 0;
   }
 
   .tide figcaption {
