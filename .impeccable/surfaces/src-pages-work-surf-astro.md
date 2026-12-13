@@ -11,20 +11,15 @@ Scope: one fictional demo site for Lontar prospects. Mode: Persuade. Sample bar 
 
 ## Direction contract
 
-THESIS: An 80s surf-shop poster you can scroll. A sunset sky, a striped sun, palms and a chrome script wordmark set the scene. Along the bottom of the screen, a cartoon surfer and his dog ride a wave that doubles as the page's progress bar. This refuses the blue-and-white surf-school template.
+THESIS: A surf magazine cover you can scroll. A bright beach photo fills the first screen, a dry-brush headline ("Everyone falls the first hundred times.") sits on the sky and overlaps the surfer's board, and a clean editorial column on the right reads like the opening of a feature. Replaces the earlier 80s-poster direction at the user's request (reference: an editorial surf-magazine layout).
 
 OWN-WORLD:
-- Sky bands run from dusk indigo #1d1147 through magenta #ff3e8a to tangerine #ff8a1f. Sun yellow #ffd23f, lagoon cyan #19c3c9, cream paper #fff3df for the content sections, indigo ink for every outline.
-- Type: Mr Dafoe chrome script for the wordmark, Bungee for headings, Archivo for body.
-- Illustration is flat cartoon with thick outlines. Lessons sit on ticket-stub cards. Photos are magenta and cyan duotones.
+- Ink #121212, editorial red #d23b33 for the masthead, CTAs and kicker accents, pale sky #e3eef0, paper #fbfaf7, hairlines #d9dcdb.
+- Type: Permanent Marker with an SVG displacement filter (#dry-brush) for the headline, quote, numbers and times; Geist (from the Demo layout) for everything else. Uppercase kickers with a red "/ section" suffix.
+- Layout: a 9rem left index column (menu, "Your level") on desktop that every section header and grid aligns to.
 
-STORY: Learn to surf in Uluwatu → today's surf report and tides → the lessons → where we surf → a day with us → what to bring → book on WhatsApp.
+STORY: Everyone falls (hero + head coach intro) → lessons as three numbered features → surf report and tide → the coach, in his words → field guide to four breaks → a morning with us → questions asked on WhatsApp → Paddle out (sunset photo + booking form).
 
-FIRST VIEWPORT:
-- Full-viewport sunset poster. A striped sun sets behind the huge chrome "Ombak" script, with palm silhouettes on both edges and a sea horizon.
-- Under the script: one line of copy and a working quick-book form (lesson, date, "Book on WhatsApp").
-- The wave strip is fixed to the bottom edge, with the surfer and the dog at its left.
+FIRST VIEWPORT: White top bar (red OMBAK wordmark, sample surf-report ticker, red "Book a lesson" block). Full-bleed photo scaled to 116% so the surfer sits between the headline and the right column. Below 64rem the headline sits on the photo's sky colour and the photo starts under it with a faded top edge, so the headline never crosses the surfer's face.
 
-FORM: User-pinned direction ("poster 80s tentang surf", with a surfer and a dog moving right as you scroll). It replaces the earlier 70s roll (93117508); a pinned direction beats the roll. Seed key: none (pinned). Code-led. Signature: the scroll-driven ride. The surfer and dog advance from left to right with scroll progress and bob on the wave, and the dog's tail and ears wag. With reduced motion they are still tied to scroll, but nothing bobs or wags.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+Photos: Unsplash, hotlinked through img() in src/data/photos.ts. Prices, times, the report and the letter-writers are sample data.

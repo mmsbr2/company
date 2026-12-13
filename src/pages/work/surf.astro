@@ -1,40 +1,48 @@
 ---
-import '@fontsource/mr-dafoe';
-import '@fontsource/bungee';
-import '@fontsource-variable/archivo';
+import '@fontsource/permanent-marker';
 import Demo from '../../layouts/Demo.astro';
 import { img } from '../../data/photos';
 
-const shots = [
-  { p: img('1502933691298-84fc14542831', 1.25, [400, 600, 900]), alt: 'A surfer riding a small wave on an orange board' },
-  { p: img('1486432155089-343c871b640f', 1.25, [400, 600, 900]), alt: 'A surfer walking the beach with a board under one arm' },
-  { p: img('1632299768491-51d27b80d088', 1.25, [400, 600, 900]), alt: 'Surfboards leaning against a tree by the sand' },
-];
+const hero = img('1554757716-46f23cad3134', 0.667, [1200, 1800, 2400]);
+const feature = img('1669574273770-4bf874c5896d', 1.3, [480, 720, 1080]);
+const closer = img('1566787265949-25a073201890', 0.6, [960, 1440, 2000]);
 
 const lessons = [
   {
+    id: 'first-wave',
     name: 'First wave',
     level: 'Never surfed before',
     price: '450k',
     unit: 'per person',
     time: '2 hours',
-    points: ['White water at Dreamland', 'Soft board and rash guard', 'Max 3 students per coach'],
+    photo: img('1650995696988-c269f4016475', 1.25, [400, 600, 900]),
+    alt: 'A woman walking into small white water with a soft board',
+    blurb: 'White water at Dreamland, a soft board that forgives everything, and a coach close enough to push you into the wave.',
+    points: ['Max 3 students per coach', 'Sand bottom, waist deep', 'Board and rash guard included'],
   },
   {
+    id: 'green-waves',
     name: 'Green waves',
     level: 'You can pop up',
     price: '650k',
     unit: 'per person',
     time: '2.5 hours',
-    points: ['Unbroken waves at Balangan', 'Video review over coffee', 'Pick-up from your hotel'],
+    photo: img('1462870269668-718e186aebb5', 1.25, [400, 600, 900]),
+    alt: 'A surfer in a wetsuit walking out of the sea with a yellow board',
+    blurb: 'Out past the white water to unbroken waves at Balangan. You learn to read a set, paddle into it and angle along the face.',
+    points: ['Video review over coffee', 'Pick-up from your hotel', 'Max 2 students per coach'],
   },
   {
+    id: 'surf-trip',
     name: 'Surf trip',
     level: 'You ride the green',
     price: '1.2m',
     unit: 'per day',
     time: 'Full day',
-    points: ['Guide picks the best break', 'Car or boat included', 'Lunch and coconut stop'],
+    photo: img('1730900144322-b0d41f64e2ff', 1.25, [400, 600, 900]),
+    alt: 'A surfer climbing down a rocky shore towards the reef break',
+    blurb: 'A guide who knows every break on the Bukit picks the best one for the swell, drives you there and paddles out with you.',
+    points: ['Car or boat included', 'Lunch and a coconut stop', 'Photos from the channel'],
   },
 ];
 
@@ -53,11 +61,19 @@ const day = [
   ['10:15', 'Back at your door, salty and happy'],
 ];
 
-const faq = [
-  ['I am not a strong swimmer. Can I still learn?', 'Yes, if you can swim 50 metres. First lessons stay in waist-deep white water and your coach is always next to you.'],
-  ['Do you teach kids?', 'From 8 years old, with one coach per child and a parent on the beach.'],
-  ['What if the waves are flat or too big?', 'We pick the spot each morning from the swell. If no spot works, we move your lesson or refund it.'],
-  ['Can I cancel?', 'Free until 6pm the day before. Message us on WhatsApp and it is done.'],
+const letters = [
+  ['I am not a strong swimmer. Can I still learn?', 'Yes, if you can swim 50 metres. First lessons stay in waist-deep white water and your coach is always next to you.', 'Hannah, Berlin'],
+  ['Do you teach kids?', 'From 8 years old, with one coach per child and a parent on the beach.', 'Ravi, Singapore'],
+  ['What if the waves are flat or too big?', 'We pick the spot each morning from the swell. If no spot works, we move your lesson or refund it.', 'Tom, Perth'],
+  ['Can I cancel?', 'Free until 6pm the day before. Message us on WhatsApp and it is done.', 'Mei, Jakarta'],
+];
+
+const menu = [
+  ['#lessons', 'Lessons'],
+  ['#report', 'Surf report'],
+  ['#coach', 'The coach'],
+  ['#spots', 'Spots'],
+  ['#letters', 'Questions'],
 ];
 ---
 
@@ -65,119 +81,173 @@ const faq = [
   title="Ombak Surf School"
   business="Ombak Surf School"
   description="Sample surf school website by Lontar Studio: Ombak Surf School in Uluwatu, Bali (fictional)."
-  themeColor="#1d1147"
+  themeColor="#d23b33"
 >
   <div class="surf">
+    <svg class="defs" width="0" height="0" aria-hidden="true">
+      <filter id="dry-brush" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale="2.6" />
+      </filter>
+    </svg>
+
+    <header class="bar">
+      <a class="brand" href="#top">Ombak</a>
+      <p class="ticker">
+        <span class="live" aria-hidden="true"></span>
+        Uluwatu this morning: 4–5 ft, offshore, water 28°C
+      </p>
+      <a class="bar-cta" href="#book">
+        Book a lesson
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+      </a>
+    </header>
+
     <section class="hero" id="top" aria-labelledby="surf-title">
-      <header class="nav">
-        <a class="brand" href="#top">Ombak</a>
-        <nav aria-label="Main">
-          <ul>
-            <li><a href="#report">Surf report</a></li>
-            <li><a href="#lessons">Lessons</a></li>
-            <li><a href="#spots">Spots</a></li>
-          </ul>
-        </nav>
-        <a class="nav-cta" href="#book">Book</a>
-      </header>
+      <img
+        class="hero-img"
+        src={hero.src}
+        srcset={hero.srcset}
+        sizes="116vw"
+        alt="A surfer in a wetsuit walking the beach with his board under one arm, the sea behind him"
+        width="1800"
+        height="1200"
+        fetchpriority="high"
+      />
 
-      <div class="stage">
-        <div class="sky" aria-hidden="true">
-          <div class="sun"></div>
-          <svg class="palm palm-l" viewBox="0 0 300 600"><use href="#palm" /></svg>
-          <svg class="palm palm-r" viewBox="0 0 300 600"><use href="#palm" /></svg>
+      <nav class="side" aria-label="Main">
+        <p class="side-label">School</p>
+        <ul>
+          {menu.map(([href, label], i) => (
+            <li><a href={href} aria-current={i === 0 ? 'true' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+        <p class="side-label">Your level</p>
+        <ul>
+          {lessons.map((l) => (
+            <li><a href={`#${l.id}`}>{l.level}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <h1 id="surf-title" class="brush">
+        <span class="l1">Everyone</span>
+        <span class="l2">falls</span>
+        <span class="l3">the first</span>
+        <span class="l4">hundred</span>
+        <span class="l5">times.</span>
+      </h1>
+
+      <aside class="story" aria-label="About the school">
+        <h2 class="story-title">Learn to surf in Uluwatu</h2>
+        <p class="kicker">Surf school <span>/ Bali</span></p>
+        <div class="byline">
+          <span class="avatar" aria-hidden="true">WS</span>
+          <p><strong>Wayan Sudarma</strong>Head coach, 22 years</p>
         </div>
-        <h1 id="surf-title" class="chrome">Ombak</h1>
-        <p class="tagline">Surf school · Uluwatu, Bali</p>
-      </div>
-
-      <div class="sea">
-        <div class="glints" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <p class="lede">Stand up on your first wave this week. Small groups, patient local coaches and warm water all year.</p>
-        <form class="quick" data-sample-action aria-label="Book a lesson">
-          <label>
-            <span>Lesson</span>
-            <select name="lesson">
-              {lessons.map((l) => <option>{l.name}</option>)}
-            </select>
-          </label>
-          <label>
-            <span>Date</span>
-            <input type="date" name="date" required />
-          </label>
-          <button type="submit">Book on WhatsApp</button>
-        </form>
-      </div>
-    </section>
-
-    <section class="sec report" id="report" aria-labelledby="report-title">
-      <div class="report-head">
-        <h2 id="report-title">Surf report</h2>
-        <p class="sub">Uluwatu, this morning. We check it at 5:30 and pick your spot from it.</p>
-      </div>
-      <div class="report-grid">
-        <dl class="board">
-          <div><dt>Swell</dt><dd>4–5<small>ft</small></dd></div>
-          <div><dt>Period</dt><dd>14<small>sec</small></dd></div>
-          <div><dt>Wind</dt><dd>Off<small>shore</small></dd></div>
-          <div><dt>Water</dt><dd>28<small>°C</small></dd></div>
-        </dl>
-        <figure class="tide">
-          <svg viewBox="0 0 600 230" role="img" aria-labelledby="tide-cap">
-            <rect class="window" x="175" y="10" width="88" height="180" rx="6" />
-            <text class="window-label" x="219" y="30">Lessons</text>
-            <path class="tide-fill" d="M0 138 C 60 138, 95 33, 145 33 C 210 33, 245 152, 304 152 C 370 152, 400 47, 458 47 C 520 47, 560 138, 600 138 V190 H0Z" />
-            <path class="tide-line" d="M0 138 C 60 138, 95 33, 145 33 C 210 33, 245 152, 304 152 C 370 152, 400 47, 458 47 C 520 47, 560 138, 600 138" />
-            <circle class="mark" cx="145" cy="33" r="6" />
-            <circle class="mark" cx="304" cy="152" r="6" />
-            <circle class="mark" cx="458" cy="47" r="6" />
-            <text class="pt" x="145" y="62">High 05:48</text>
-            <text class="pt" x="304" y="178">Low 12:10</text>
-            <text class="pt" x="458" y="76">High 18:20</text>
-            <line class="base" x1="0" y1="190" x2="600" y2="190" />
-            <text class="hr" x="4" y="214">00</text>
-            <text class="hr" x="150" y="214">06</text>
-            <text class="hr" x="300" y="214">12</text>
-            <text class="hr" x="450" y="214">18</text>
-            <text class="hr" x="586" y="214">24</text>
-          </svg>
-          <figcaption id="tide-cap">
-            Today's tide. Beginners go out on the rising tide after sunrise, when the white water is soft. <em>Sample report.</em>
-          </figcaption>
-        </figure>
-      </div>
+        <p>
+          We have watched thousands of people fall off a surfboard. Nobody stands up the first time, and nobody needs to. What matters is the
+          next paddle back out.
+        </p>
+        <p>
+          Small groups, patient local coaches and warm water all year. Most of our students ride their first wave on day one, and they all fall
+          on the way there.
+        </p>
+        <a class="story-cta" href="#lessons">See the lessons, from IDR 450k</a>
+      </aside>
     </section>
 
     <section class="sec lessons" id="lessons" aria-labelledby="lessons-title">
-      <h2 id="lessons-title">Pick your wave</h2>
-      <ul class="tickets">
+      <header class="sec-head">
+        <p class="kicker">Lessons <span>/ three ways in</span></p>
+        <h2 id="lessons-title">Pick the wave that fits you</h2>
+        <p class="sec-sub">Board, rash guard, reef-safe sunscreen, water and photos are in every lesson. You bring a towel.</p>
+      </header>
+      <ol class="cards">
         {
           lessons.map((l, i) => (
-            <li class={`ticket t${i}`}>
-              <div class="stub">
-                <p class="price">
-                  <span class="cur">IDR</span>
-                  {l.price}
-                </p>
-                <p class="unit">
-                  {l.unit} · {l.time}
-                </p>
-              </div>
-              <div class="body">
-                <h3>{l.name}</h3>
-                <p class="level">{l.level}</p>
-                <ul>
-                  {l.points.map((p) => (
-                    <li>{p}</li>
-                  ))}
-                </ul>
-                <a href="#book">Book this one</a>
-              </div>
+            <li class="card" id={l.id}>
+              <figure>
+                <img src={l.photo.src} srcset={l.photo.srcset} sizes="(max-width: 52rem) 100vw, 30vw" alt={l.alt} width="600" height="750" loading="lazy" />
+                <figcaption class="num">0{i + 1}</figcaption>
+              </figure>
+              <p class="kicker">
+                {l.level} <span>/ {l.time}</span>
+              </p>
+              <h3>{l.name}</h3>
+              <p class="blurb">{l.blurb}</p>
+              <ul>
+                {l.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              <p class="price">
+                <span>IDR</span> {l.price} <small>{l.unit}</small>
+              </p>
+              <a class="card-cta" href="#book">
+                Book {l.name.toLowerCase()}
+              </a>
             </li>
           ))
         }
-      </ul>
-      <p class="note">Board, rash guard, reef-safe sunscreen, water and photos are included in every lesson.</p>
+      </ol>
+    </section>
+
+    <section class="sec report" id="report" aria-labelledby="report-title">
+      <header class="sec-head">
+        <p class="kicker">Surf report <span>/ sample</span></p>
+        <h2 id="report-title">Checked at 5:30, every morning</h2>
+        <p class="sec-sub">Your coach reads this before breakfast and picks your spot from it. You get it on WhatsApp the night before.</p>
+      </header>
+      <dl class="board">
+        <div><dt>Swell</dt><dd>4–5<small>ft</small></dd></div>
+        <div><dt>Period</dt><dd>14<small>sec</small></dd></div>
+        <div><dt>Wind</dt><dd>Off<small>shore</small></dd></div>
+        <div><dt>Water</dt><dd>28<small>°C</small></dd></div>
+      </dl>
+      <figure class="tide">
+        <svg viewBox="0 0 600 230" role="img" aria-labelledby="tide-cap">
+          <rect class="window" x="175" y="10" width="88" height="180" />
+          <text class="window-label" x="219" y="30">Lessons</text>
+          <path class="tide-fill" d="M0 138 C 60 138, 95 33, 145 33 C 210 33, 245 152, 304 152 C 370 152, 400 47, 458 47 C 520 47, 560 138, 600 138 V190 H0Z" />
+          <path class="tide-line" d="M0 138 C 60 138, 95 33, 145 33 C 210 33, 245 152, 304 152 C 370 152, 400 47, 458 47 C 520 47, 560 138, 600 138" />
+          <circle class="mark" cx="145" cy="33" r="5" />
+          <circle class="mark" cx="304" cy="152" r="5" />
+          <circle class="mark" cx="458" cy="47" r="5" />
+          <text class="pt" x="145" y="60">High 05:48</text>
+          <text class="pt" x="304" y="176">Low 12:10</text>
+          <text class="pt" x="458" y="74">High 18:20</text>
+          <line class="base" x1="0" y1="190" x2="600" y2="190" />
+          <text class="hr" x="4" y="214">00</text>
+          <text class="hr" x="150" y="214">06</text>
+          <text class="hr" x="300" y="214">12</text>
+          <text class="hr" x="450" y="214">18</text>
+          <text class="hr" x="586" y="214">24</text>
+        </svg>
+        <figcaption id="tide-cap">Today's tide. Beginners go out on the rising tide after sunrise, when the white water is soft.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec coach" id="coach" aria-labelledby="coach-title">
+      <figure class="coach-photo">
+        <img src={feature.src} srcset={feature.srcset} sizes="(max-width: 52rem) 100vw, 40vw" alt="A surfer seen from behind at golden hour, board under his arm, walking towards the water" width="720" height="936" loading="lazy" />
+      </figure>
+      <div class="coach-copy">
+        <p class="kicker">The coach <span>/ in his words</span></p>
+        <h2 id="coach-title" class="sr-only">Wayan Sudarma, head coach</h2>
+        <blockquote class="brush quote">
+          <p>The sea doesn't care how good you are. It only asks you to come back.</p>
+        </blockquote>
+        <p class="drop">
+          Wayan grew up in Pecatu, ten minutes from the cliffs at Uluwatu, and borrowed his first board from a tourist who left it at the warung.
+          He has taught at Ombak since the school was a shed and two foam boards.
+        </p>
+        <p>
+          He still takes the first lesson of every new coach himself. “I want them to remember how it felt to be scared of a wave,” he says. “If
+          you forget that, you push people too fast, and they stop coming back.”
+        </p>
+        <p class="sign">Wayan Sudarma, head coach</p>
+      </div>
     </section>
 
     <section class="sec spots" id="spots" aria-labelledby="spots-title">
@@ -190,30 +260,30 @@ const faq = [
           {
             spots.map((s) => (
               <g class="pin">
-                <circle cx={s.x} cy={s.y} r="15" />
+                <circle cx={s.x} cy={s.y} r="14" />
                 <text x={s.x} y={s.y + 5}>{s.n}</text>
               </g>
             ))
           }
           <g class="school">
-            <rect x="190" y="252" width="62" height="24" rx="12" />
-            <text x="221" y="269">Ombak</text>
+            <rect x="190" y="252" width="66" height="24" />
+            <text x="223" y="269">Ombak</text>
           </g>
         </svg>
         <figcaption id="map-cap">The Bukit peninsula, south Bali. Not to scale.</figcaption>
       </figure>
       <div class="spots-copy">
-        <h2 id="spots-title">Where we surf</h2>
-        <p class="sub">Four breaks within twenty minutes of the school. Your coach picks one each morning from the swell, the tide and your level.</p>
+        <p class="kicker">Field guide <span>/ the Bukit</span></p>
+        <h2 id="spots-title">Four breaks, twenty minutes apart</h2>
+        <p class="sec-sub">Your coach picks one each morning from the swell, the tide and your level.</p>
         <ol class="spot-list">
           {
             spots.map((s) => (
               <li>
-                <span class="num">{s.n}</span>
+                <span class="n">{s.n}</span>
                 <div>
-                  <h3>
-                    {s.name} <span class="lvl">{s.level}</span>
-                  </h3>
+                  <h3>{s.name}</h3>
+                  <p class="kicker">{s.level}</p>
                   <p>{s.note}</p>
                 </div>
               </li>
@@ -224,64 +294,46 @@ const faq = [
     </section>
 
     <section class="sec day" id="day" aria-labelledby="day-title">
-      <div class="day-copy">
-        <h2 id="day-title">A morning with us</h2>
-        <ol class="schedule">
-          {
-            day.map(([t, what]) => (
-              <li>
-                <time>{t}</time>
-                <span>{what}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-      <ul class="shots">
+      <header class="sec-head">
+        <p class="kicker">A morning <span>/ first wave</span></p>
+        <h2 id="day-title">Home before the heat</h2>
+      </header>
+      <ol class="schedule">
         {
-          shots.map((s) => (
-            <li class="duo">
-              <img src={s.p.src} srcset={s.p.srcset} sizes="(max-width: 56rem) 33vw, 16vw" alt={s.alt} width="600" height="750" loading="lazy" />
+          day.map(([t, what]) => (
+            <li>
+              <time>{t}</time>
+              <span>{what}</span>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </section>
 
-    <section class="sec bring" id="bring" aria-labelledby="bring-title">
-      <div class="bring-list">
-        <h2 id="bring-title">Bring a towel. We bring the rest.</h2>
-        <ul>
-          <li><strong>You bring</strong> swimwear, a towel, a hat for the beach.</li>
-          <li><strong>We bring</strong> the board, rash guard, wax, reef-safe sunscreen and cold water.</li>
-          <li><strong>You leave with</strong> photos of your first ride, sent the same day.</li>
-        </ul>
-      </div>
-      <div class="faq">
+    <section class="sec letters" id="letters" aria-labelledby="letters-title">
+      <header class="sec-head">
+        <p class="kicker">Questions <span>/ asked on WhatsApp</span></p>
+        <h2 id="letters-title">What people ask before they book</h2>
+      </header>
+      <div class="qa">
         {
-          faq.map(([q, a]) => (
-            <details>
-              <summary>
-                {q}
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </summary>
+          letters.map(([q, a, who]) => (
+            <article>
+              <h3>{q}</h3>
+              <p class="who">{who}</p>
               <p>{a}</p>
-            </details>
+            </article>
           ))
         }
       </div>
     </section>
 
-    <section class="sec book" id="book" aria-labelledby="book-title">
-      <div class="sky sky-low" aria-hidden="true">
-        <div class="sun"></div>
-      </div>
+    <section class="book" id="book" aria-labelledby="book-title">
+      <img class="book-img" src={closer.src} srcset={closer.srcset} sizes="100vw" alt="" width="1440" height="864" loading="lazy" />
       <div class="book-inner">
-        <h2 id="book-title" class="chrome chrome-small">Paddle out</h2>
-        <p class="lede">Tell us the day and the lesson. We reply on WhatsApp within the hour, from 6am to 8pm.</p>
-        <form class="quick quick-full" data-sample-action aria-label="Book a lesson">
+        <h2 id="book-title" class="brush">Paddle out.</h2>
+        <p class="book-lede">Tell us the day and the lesson. We reply on WhatsApp within the hour, 6am to 8pm.</p>
+        <form class="quick" data-sample-action aria-label="Book a lesson">
           <label>
             <span>Lesson</span>
             <select name="lesson">
@@ -301,156 +353,46 @@ const faq = [
               <option>4+</option>
             </select>
           </label>
-          <button type="submit">Book on WhatsApp</button>
+          <button type="submit">
+            Book on WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+          </button>
         </form>
-        <p class="where">Jalan Labuansait, Pecatu · Open every day, 6:00–18:00</p>
       </div>
     </section>
 
     <footer class="footer">
       <p class="brand">Ombak</p>
-      <p>Surf school in Uluwatu, Bali</p>
+      <p>Surf school · Jalan Labuansait, Pecatu, Bali</p>
+      <p>Open every day, 6:00–18:00</p>
     </footer>
-
-    <div class="ride" data-ride aria-hidden="true">
-      <div class="wave wave-back"></div>
-      <div class="riders">
-        <div class="flip">
-          <svg class="dog" viewBox="0 0 100 80">
-            <path class="board" d="M4 70 C 25 62, 70 60, 96 66 C 92 75, 50 78, 18 76 C 10 75, 4 73, 4 70Z" fill="#ff3e8a" />
-            <path d="M30 58 L28 68 M38 58 L38 68 M54 58 L56 68 M62 56 L64 67" class="o8" />
-            <path d="M30 58 L28 68 M38 58 L38 68 M54 58 L56 68 M62 56 L64 67" class="fur4" />
-            <g class="tail">
-              <path d="M22 46 C 12 40, 10 30, 16 24" class="o8" />
-              <path d="M22 46 C 12 40, 10 30, 16 24" class="fur4" />
-            </g>
-            <ellipse cx="45" cy="48" rx="24" ry="12" class="fur" />
-            <ellipse cx="38" cy="45" rx="7" ry="5" fill="#fff3df" />
-            <path d="M62 42 C 66 48, 74 48, 79 44" class="collar" />
-            <circle cx="72" cy="34" r="12" class="fur" />
-            <ellipse cx="84" cy="38" rx="8" ry="6" class="muzzle" />
-            <ellipse cx="91" cy="35.5" rx="3" ry="2.4" fill="#1d1147" />
-            <path d="M84 44 C 84 51, 90 51, 89 44Z" class="tongue" />
-            <circle cx="74" cy="30" r="2.3" fill="#1d1147" />
-            <circle cx="74.8" cy="29.2" r=".8" fill="#fff" />
-            <g class="ear">
-              <path d="M64 25 C 55 21, 53 34, 58 42 C 62 38, 67 32, 64 25Z" class="earfill" />
-            </g>
-          </svg>
-          <svg class="surfer" viewBox="0 0 130 120">
-            <g class="spray">
-              <circle cx="6" cy="92" r="3" />
-              <circle cx="12" cy="84" r="2.2" />
-              <circle cx="3" cy="82" r="1.6" />
-            </g>
-            <path class="board" d="M6 100 C 30 90, 90 86, 124 94 C 118 104, 60 108, 20 106 C 10 105, 6 103, 6 100Z" fill="#ffd23f" />
-            <path d="M28 100 C 58 94, 92 93, 114 96" fill="none" stroke="#ff3e8a" stroke-width="4" stroke-linecap="round" />
-            <path d="M36 97 L44 78 L58 68 M86 95 L80 77 L66 68" class="o11" />
-            <path d="M36 97 L44 78 L58 68 M86 95 L80 77 L66 68" class="skin6" />
-            <path d="M63 45 L50 52 L36 49" class="o9" />
-            <path d="M63 45 L50 52 L36 49" class="skin5" />
-            <path d="M62 62 L66 41" class="o17" />
-            <path d="M62 62 L66 41" class="vest" />
-            <path d="M50 60 L74 60 L78 74 L66 72 L62 66 L58 72 L46 74Z" class="shorts" />
-            <path d="M68 45 L82 40 L97 31" class="o9" />
-            <path d="M68 45 L82 40 L97 31" class="skin5" />
-            <circle cx="68" cy="30" r="10" class="head" />
-            <path d="M57 29 C 56 15, 77 12, 80 25 C 74 21, 65 22, 57 29Z" class="hair" />
-            <rect x="64" y="27" width="16" height="5" rx="2.5" fill="#ff3e8a" stroke="#1d1147" stroke-width="2" />
-            <path d="M71 36 q3.5 2.4 7 0" fill="none" stroke="#1d1147" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </div>
-      </div>
-      <div class="wave wave-front"></div>
-    </div>
-
-    <svg width="0" height="0" class="defs" aria-hidden="true">
-      <symbol id="palm" viewBox="0 0 300 600">
-        <path d="M150 600 C 166 470, 126 330, 176 170" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" />
-        <path d="M176 170 C 130 120, 60 120, 6 190 C 60 160, 120 150, 176 170Z" />
-        <path d="M176 170 C 150 100, 90 60, 30 70 C 90 90, 140 120, 176 170Z" />
-        <path d="M176 170 C 180 100, 220 50, 270 40 C 230 80, 200 120, 176 170Z" />
-        <path d="M176 170 C 230 130, 290 140, 300 210 C 260 170, 220 160, 176 170Z" />
-        <path d="M176 170 C 220 180, 250 230, 240 290 C 220 230, 200 200, 176 170Z" />
-        <path d="M176 170 C 140 190, 110 240, 116 300 C 136 240, 156 200, 176 170Z" />
-        <circle cx="168" cy="182" r="9" />
-        <circle cx="184" cy="184" r="8" />
-      </symbol>
-    </svg>
   </div>
 </Demo>
 
-<script>
-  const ride = document.querySelector<HTMLElement>('[data-ride]');
-  if (ride) {
-    let last = window.scrollY;
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      const v = y - last;
-      last = y;
-      ride.style.setProperty('--p', p.toFixed(4));
-      ride.style.setProperty('--s', String(Math.round(y)));
-      ride.style.setProperty('--lean', `${Math.max(-10, Math.min(10, v * 0.25)).toFixed(1)}deg`);
-      if (v < -2) ride.dataset.dir = 'left';
-      else if (v > 2) ride.dataset.dir = 'right';
-      window.clearTimeout(settle);
-      settle = window.setTimeout(() => ride.style.setProperty('--lean', '0deg'), 160);
-    };
-    let settle = 0;
-    const queue = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update();
-  }
-</script>
-
 <style>
   .surf {
-    --night: #1d1147;
-    --dusk: #4a1773;
-    --magenta: #ff3e8a;
-    --tangerine: #ff8a1f;
-    --sun: #ffd23f;
-    --lagoon: #19c3c9;
-    --deep: #0b3d5c;
-    --paper: #fff3df;
-    --ink: #1d1147;
-    --strip: 5.75rem;
-    --gutter: clamp(1.25rem, 4vw, 3.5rem);
-    --head: 'Bungee', 'Archivo Variable', sans-serif;
-    --script: 'Mr Dafoe', cursive;
+    --ink: #121212;
+    --muted: #5b6366;
+    --red: #d23b33;
+    --sky: #e3eef0;
+    --paper: #fbfaf7;
+    --line: #d9dcdb;
+    --gutter: clamp(1.25rem, 3.5vw, 2.5rem);
+    --brush: 'Permanent Marker', 'Marker Felt', cursive;
 
-    position: relative;
-    overflow: clip;
-    padding-bottom: var(--strip);
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
-    font-size: 1.0625rem;
-    accent-color: var(--magenta);
-    caret-color: var(--magenta);
+    font-size: 1rem;
+    accent-color: var(--red);
   }
 
   .surf ::selection {
-    background: var(--magenta);
-    color: var(--paper);
-  }
-
-  :global(html:has(.surf)) {
-    scrollbar-color: var(--magenta) var(--night);
+    background: var(--red);
+    color: #fff;
   }
 
   .surf :focus-visible {
-    outline: 3px solid var(--sun);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
   }
 
@@ -458,376 +400,465 @@ const faq = [
     position: absolute;
   }
 
-  h2,
-  h3 {
-    font-family: var(--head);
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .brush {
+    font-family: var(--brush);
     font-weight: 400;
-    line-height: 1;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+    filter: url(#dry-brush);
   }
 
-  h2 {
-    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
-    letter-spacing: -0.01em;
-    text-wrap: balance;
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  .sub {
-    max-width: 44ch;
-    margin-top: 1rem;
-    font-size: 1.125rem;
+  .kicker span {
+    color: var(--red);
   }
 
-  /* ---------- Hero: the poster ---------- */
+  /* ---------- top bar ---------- */
+
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: stretch;
+    min-height: 3.5rem;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar .brand {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--gutter);
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .ticker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-left: clamp(0rem, 4vw, 3rem);
+    color: #9aa1a3;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .live {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  :global(html.motion) .live {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .bar-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    min-width: clamp(12rem, 22vw, 20rem);
+    padding-inline: 2rem;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .bar-cta:hover {
+    background: #b52f28;
+  }
+
+  .bar-cta svg,
+  .quick button svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bar-cta:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -4px;
+  }
+
+  /* ---------- hero ---------- */
+
   .hero {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100svh - 2.5rem);
-    background: var(--night);
-    color: var(--paper);
-  }
-
-  .stage {
-    position: relative;
-    flex: 1;
     display: grid;
-    justify-items: center;
-    align-content: end;
-    min-height: 17rem;
-    padding: 1rem var(--gutter) clamp(0.9rem, 2.5vh, 1.6rem);
-    text-align: center;
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(17rem, 22rem);
+    gap: 0 var(--gutter);
+    min-height: clamp(38rem, calc(100svh - 6rem), 58rem);
+    padding: 2.25rem var(--gutter) 3rem;
+    overflow: hidden;
+    background: #eef2f1;
     isolation: isolate;
   }
 
-  .sky {
+  .hero-img {
     position: absolute;
-    inset: 0;
     z-index: -1;
-    overflow: hidden;
+    top: 0;
+    left: 0;
+    width: 116%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0% 18%;
   }
 
-  .stage .sky {
-    background: linear-gradient(var(--night) 0 12%, var(--dusk) 12% 32%, #a61f7d 32% 52%, var(--magenta) 52% 74%, var(--tangerine) 74%);
+  .side {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
-  /* Striped sunset sun, sinking into the horizon at the stage's bottom edge. */
-  .sun {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: min(50vw, 38rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: linear-gradient(#fff07a, var(--sun) 28%, var(--tangerine) 50%, var(--magenta) 62%);
-    transform: translate(-50%, 42%);
-    -webkit-mask-image: linear-gradient(#000 30%, transparent 30% 32%, #000 32% 38%, transparent 38% 41%, #000 41% 46%, transparent 46% 50%, #000 50% 53%, transparent 53%);
-    mask-image: linear-gradient(#000 30%, transparent 30% 32%, #000 32% 38%, transparent 38% 41%, #000 41% 46%, transparent 46% 50%, #000 50% 53%, transparent 53%);
+  .side-label {
+    margin-bottom: 0.5rem;
+    color: #8f9a9c;
   }
 
-  .palm {
-    position: absolute;
-    bottom: -3%;
-    height: 96%;
-    width: auto;
-    color: var(--night);
-    fill: var(--night);
-  }
-
-  .palm-l {
-    left: -3%;
-    transform: rotate(-5deg);
-    transform-origin: bottom;
-  }
-
-  .palm-r {
-    right: -4%;
-    height: 106%;
-    transform: scaleX(-1) rotate(-3deg);
-    transform-origin: bottom;
-  }
-
-  :global(html.motion) .palm-l {
-    animation: sway 6s ease-in-out infinite alternate;
-  }
-
-  @keyframes sway {
-    to {
-      transform: rotate(-1.5deg);
-    }
-  }
-
-  .sea {
-    position: relative;
+  .side ul {
     display: grid;
-    justify-items: center;
-    padding: clamp(2.4rem, 5vh, 3.25rem) var(--gutter) calc(var(--strip) + clamp(1rem, 3vh, 2rem));
-    background: linear-gradient(#0f5a7a, var(--deep) 45%, var(--night));
-    text-align: center;
+    gap: 0.3rem;
+    margin-bottom: 3.5rem;
   }
 
-  .glints span {
-    position: absolute;
-    left: 50%;
-    height: 0.3rem;
-    border-radius: 999px;
-    background: var(--sun);
-    transform: translateX(-50%);
+  .side a {
+    text-decoration: none;
   }
 
-  .glints span:nth-child(1) { top: 0.4rem; width: min(40vw, 30rem); }
-  .glints span:nth-child(2) { top: 0.9rem; width: min(28vw, 21rem); background: var(--tangerine); }
-  .glints span:nth-child(3) { top: 1.4rem; width: min(16vw, 12rem); background: var(--magenta); }
-  .glints span:nth-child(4) { top: 1.85rem; width: min(7vw, 5rem); background: var(--magenta); }
-
-  :global(html.motion) .glints span {
-    animation: shimmer 3.2s ease-in-out infinite alternate;
+  .side a:hover,
+  .side a[aria-current] {
+    color: var(--red);
   }
 
-  :global(html.motion) .glints span:nth-child(2) { animation-delay: -0.8s; }
-  :global(html.motion) .glints span:nth-child(3) { animation-delay: -1.6s; }
-  :global(html.motion) .glints span:nth-child(4) { animation-delay: -2.4s; }
-
-  @keyframes shimmer {
-    to {
-      transform: translateX(-50%) scaleX(0.8);
-      opacity: 0.6;
-    }
+  .hero h1 {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    font-size: clamp(3.5rem, 9.2vw, 9rem);
+    pointer-events: none;
   }
 
-  .nav {
-    position: relative;
-    z-index: 2;
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero h1 .l2 {
+    font-size: 1.14em;
+    margin-left: 0.35em;
+  }
+
+  .hero h1 .l3 {
+    font-size: 0.48em;
+    margin: 0.18em 0 0 0.25em;
+  }
+
+  .hero h1 .l4 {
+    font-size: 0.7em;
+  }
+
+  .hero h1 .l5 {
+    font-size: 0.48em;
+    margin-left: 1.1em;
+  }
+
+  .story {
+    align-self: start;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .story-title {
+    font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .story .kicker {
+    margin: 1.1rem 0 1.6rem;
+  }
+
+  .byline {
     display: flex;
     align-items: center;
-    gap: 2rem;
-    padding: 1rem var(--gutter);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
-  .brand {
-    margin-right: auto;
-    font-family: var(--script);
-    font-size: 2.6rem;
-    line-height: 1;
-    color: var(--sun);
-    text-decoration: none;
-  }
-
-  .nav ul {
-    display: flex;
-    gap: 1.75rem;
-    font-family: var(--head);
-    font-size: 0.875rem;
-  }
-
-  .nav ul a {
-    text-decoration: none;
-  }
-
-  .nav ul a:hover {
-    color: var(--sun);
-  }
-
-  .nav-cta {
-    padding: 0.55rem 1.2rem;
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    background: var(--sun);
-    color: var(--ink);
-    font-family: var(--head);
-    font-size: 0.875rem;
-    text-decoration: none;
-    box-shadow: 0 4px 0 var(--ink);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .nav-cta:hover {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--ink);
-  }
-
-  /* Airbrushed chrome lettering: sky reflected over a horizon line. */
-  .chrome {
-    font-family: var(--script);
-    font-weight: 400;
-    font-size: clamp(6rem, min(17vw, 27vh), 15rem);
-    line-height: 0.8;
-    letter-spacing: 0;
-    padding: 0.08em 0.18em 0.12em;
-    background: linear-gradient(#ffffff 8%, #c6f4ff 40%, #2a2a8f 49%, #ffb4d8 53%, #fff4c2 78%, #ffffff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0.035em 0 var(--night)) drop-shadow(0 0.09em 0.08em rgb(29 17 71 / 0.45));
-    transform: rotate(-7deg);
-  }
-
-  .tagline {
-    margin-top: 0.4rem;
-    padding: 0.5rem 1.1rem 0.45rem;
-    border-radius: 999px;
-    background: var(--night);
-    color: var(--sun);
-    font-family: var(--head);
-    font-size: clamp(0.8125rem, 1.2vw, 1.0625rem);
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.04em;
   }
 
-  .hero .lede {
-    position: relative;
-    max-width: 44ch;
-    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  .byline p {
+    display: grid;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .byline strong {
+    font-size: 0.9375rem;
     font-weight: 500;
   }
 
-  .quick {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-    gap: 0.4rem;
-    width: min(100%, 38rem);
-    margin-top: clamp(1rem, 3vh, 1.75rem);
-    padding: 0.4rem;
-    border: 3px solid var(--ink);
-    border-radius: 1.25rem;
-    background: var(--paper);
-    color: var(--ink);
-    text-align: left;
-    box-shadow: 0 0.6rem 1.6rem -0.6rem rgb(10 6 30 / 0.7);
+  .story > p + p {
+    margin-top: 1.1rem;
   }
 
-  .quick label {
-    display: grid;
-    gap: 0.1rem;
-    min-width: 0;
-    padding: 0.35rem 0.8rem;
-    border-radius: 0.8rem;
-    font-family: var(--head);
-    font-size: 0.6875rem;
-  }
-
-  .quick label:focus-within {
-    background: #ffe8c2;
-  }
-
-  .quick input,
-  .quick select {
-    width: 100%;
-    min-width: 0;
-    min-height: 1.9rem;
-    border: 0;
-    background: transparent;
-    font-family: 'Archivo Variable', sans-serif;
-    font-size: 1rem;
+  .story-cta {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid var(--red);
     font-weight: 600;
+    text-decoration: none;
   }
 
-  .quick input:focus-visible,
-  .quick select:focus-visible {
-    outline: none;
+  .story-cta:hover {
+    color: var(--red);
   }
 
-  .quick button {
-    padding: 0 1.4rem;
-    border: 3px solid var(--ink);
-    border-radius: 0.9rem;
-    background: var(--magenta);
-    color: #fff;
-    font-family: var(--head);
-    font-size: 0.9375rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
+  /* ---------- sections ---------- */
 
-  .quick button:hover {
-    background: var(--night);
-  }
-
-  /* ---------- Shared section frame ---------- */
   .sec {
-    position: relative;
+    padding: clamp(4rem, 9vw, 7.5rem) var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+
+  .sec-head {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 36rem);
+    gap: 0.6rem var(--gutter);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .sec-head .kicker {
+    grid-row: span 2;
+    padding-top: 0.6rem;
+  }
+
+  .sec h2 {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .sec-sub {
+    grid-column: 2;
+    max-width: 32rem;
+    color: var(--muted);
+  }
+
+  /* lessons */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-left: calc(9rem + var(--gutter));
+  }
+
+  .card {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    padding: clamp(4rem, 9vh, 6.5rem) var(--gutter) calc(var(--strip) * 0.5 + clamp(2rem, 6vh, 4rem));
+    scroll-margin-top: 5rem;
   }
 
-  /* ---------- Surf report ---------- */
-  .report {
-    background: var(--paper);
+  .card figure {
+    position: relative;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
   }
 
-  .report-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem 3rem;
+  .card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .report-head .sub {
-    margin: 0;
+  .card:hover img {
+    transform: scale(1.04);
   }
 
-  .report-grid {
+  .card .num {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    color: #fff;
+    font-family: var(--brush);
+    font-size: 3.5rem;
+    line-height: 1;
+    filter: url(#dry-brush) drop-shadow(0 2px 10px rgb(0 0 0 / 0.35));
+  }
+
+  .card h3 {
+    margin: 0.5rem 0 0.6rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .blurb {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .card ul {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-    margin-top: clamp(2rem, 5vh, 3rem);
-    align-items: stretch;
+    gap: 0.35rem;
+    margin: 1.1rem 0 1.4rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+  }
+
+  .card li::before {
+    content: '— ';
+    color: var(--red);
+  }
+
+  .price {
+    margin-top: auto;
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .price span {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    vertical-align: 0.9em;
+  }
+
+  .price small {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+
+  .card-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .card-cta::after {
+    content: '→';
+  }
+
+  .card-cta:hover {
+    background: var(--red);
+  }
+
+  /* report */
+
+  .report {
+    background: var(--sky);
   }
 
   .board {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    padding: 3px;
-    border-radius: 1.5rem;
-    background: var(--ink);
-    overflow: hidden;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 3rem calc(9rem + var(--gutter));
+    border-top: 2px solid var(--ink);
   }
 
   .board div {
-    display: grid;
-    align-content: space-between;
-    gap: 1.5rem;
-    padding: clamp(1rem, 2vw, 1.6rem);
-    background: var(--night);
-    color: var(--paper);
+    padding: 1rem 1rem 0 0;
   }
 
-  .board div:first-child { border-top-left-radius: 1.3rem; }
-  .board div:nth-child(2) { border-top-right-radius: 1.3rem; }
-  .board div:nth-child(3) { border-bottom-left-radius: 1.3rem; }
-  .board div:nth-child(4) { border-bottom-right-radius: 1.3rem; }
+  .board div + div {
+    padding-left: 1rem;
+    border-left: 1px solid rgb(18 18 18 / 0.15);
+  }
 
   .board dt {
-    font-family: var(--head);
-    font-size: 0.8125rem;
-    color: var(--lagoon);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .board dd {
-    font-family: var(--head);
-    font-size: clamp(2.25rem, 4vw, 3.5rem);
-    line-height: 1;
-    color: var(--sun);
-    font-variant-numeric: tabular-nums;
+    font-family: var(--brush);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1.1;
+    filter: url(#dry-brush);
   }
 
   .board small {
     margin-left: 0.2em;
     font-size: 0.35em;
-    color: var(--paper);
+    color: var(--red);
   }
 
   .tide {
-    display: grid;
-    align-content: space-between;
-    gap: 1rem;
-    padding: clamp(1rem, 2vw, 1.6rem);
-    border: 3px solid var(--ink);
-    border-radius: 1.5rem;
-    background: #fff9ef;
+    max-width: 56rem;
+    margin-left: calc(9rem + var(--gutter));
   }
 
   .tide svg {
@@ -837,184 +868,110 @@ const faq = [
   }
 
   .tide .window {
-    fill: #ffd6e7;
+    fill: rgb(210 59 51 / 0.1);
   }
 
   .tide .window-label {
-    font-family: var(--head);
-    font-size: 15px;
-    fill: var(--magenta);
+    fill: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-anchor: middle;
+    text-transform: uppercase;
   }
 
   .tide-fill {
-    fill: #bdeff0;
+    fill: rgb(18 18 18 / 0.06);
   }
 
   .tide-line {
     fill: none;
     stroke: var(--ink);
-    stroke-width: 4;
-    stroke-linecap: round;
+    stroke-width: 2;
   }
 
   .tide .mark {
-    fill: var(--sun);
-    stroke: var(--ink);
-    stroke-width: 3;
+    fill: var(--ink);
   }
 
   .tide .pt {
-    font-family: var(--head);
-    font-size: 14px;
-    fill: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
     text-anchor: middle;
   }
 
   .tide .base {
     stroke: var(--ink);
-    stroke-width: 2;
   }
 
   .tide .hr {
-    font-size: 13px;
-    font-weight: 600;
-    fill: #5a4d7a;
+    fill: var(--muted);
+    font-size: 11px;
     text-anchor: middle;
   }
 
   .tide figcaption {
-    max-width: 60ch;
-    font-size: 0.9375rem;
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 
-  .tide em {
-    font-style: normal;
-    font-weight: 700;
-    color: var(--magenta);
-  }
+  /* coach */
 
-  /* ---------- Lessons: ticket stubs ---------- */
-  .lessons {
-    background: var(--magenta);
-    color: var(--paper);
-  }
-
-  .tickets {
+  .coach {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2.4vw, 2rem);
-    margin-top: clamp(2rem, 5vh, 3rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
   }
 
-  .ticket {
-    --notch: radial-gradient(circle at 0 7.25rem, transparent 0.85rem, #000 0.9rem) left / 51% 100% no-repeat,
-      radial-gradient(circle at 100% 7.25rem, transparent 0.85rem, #000 0.9rem) right / 51% 100% no-repeat;
-    display: flex;
-    flex-direction: column;
-    color: var(--ink);
-    -webkit-mask: var(--notch);
-    mask: var(--notch);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  .coach-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 10 / 13;
+    object-fit: cover;
   }
 
-  .ticket.t0 { transform: rotate(-1.5deg); }
-  .ticket.t2 { transform: rotate(1.5deg); }
-
-  .ticket:hover {
-    transform: rotate(0) translateY(-6px);
+  .quote {
+    margin: 1.25rem 0 2rem;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    line-height: 0.95;
   }
 
-  .stub {
-    height: 7.25rem;
-    padding: 1.1rem 1.4rem;
-    border-radius: 1.25rem 1.25rem 0 0;
-    background: var(--sun);
-    border-bottom: 3px dashed var(--ink);
+  .coach-copy > p:not(.kicker) {
+    max-width: 34rem;
+    color: #2b2f30;
+    line-height: 1.7;
   }
 
-  .t1 .stub { background: var(--lagoon); }
-  .t2 .stub { background: var(--tangerine); }
-
-  .price {
-    display: flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    font-family: var(--head);
-    font-size: 3rem;
-    line-height: 1;
+  .coach-copy > p + p {
+    margin-top: 1rem;
   }
 
-  .cur {
-    font-size: 0.875rem;
+  .drop::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--red);
+    font-family: var(--brush);
+    font-size: 3.6em;
+    line-height: 0.8;
   }
 
-  .unit {
-    margin-top: 0.4rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-  }
-
-  .ticket .body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 1.4rem;
-    border-radius: 0 0 1.25rem 1.25rem;
-    background: var(--paper);
-  }
-
-  .ticket h3 {
-    font-size: 1.6rem;
-  }
-
-  .level {
-    margin-top: 0.3rem;
-    font-weight: 700;
-    color: #b0185a;
-  }
-
-  .ticket ul {
-    display: grid;
-    gap: 0.5rem;
-    margin: 1.1rem 0 1.4rem;
-  }
-
-  .ticket ul li {
-    padding-left: 1.4rem;
-    background: radial-gradient(circle at 0.4rem 0.7em, var(--magenta) 0.32rem, transparent 0.35rem);
-  }
-
-  .ticket a {
-    margin-top: auto;
-    align-self: flex-start;
-    padding: 0.6rem 1.2rem;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--head);
-    font-size: 0.875rem;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-  }
-
-  .ticket a:hover {
-    background: var(--magenta);
-  }
-
-  .lessons .note {
-    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  .coach-copy .sign {
+    margin-top: 1.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  /* ---------- Spots ---------- */
+  /* spots */
+
   .spots {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
+    gap: clamp(2rem, 6vw, 6rem);
     align-items: center;
-    align-content: center;
-    background: var(--lagoon);
   }
 
   .map svg {
@@ -1023,612 +980,434 @@ const faq = [
   }
 
   .map .land {
-    fill: var(--sun);
-    stroke: var(--ink);
-    stroke-width: 4;
-    stroke-linejoin: round;
-  }
-
-  .map .road {
-    fill: none;
-    stroke: var(--tangerine);
-    stroke-width: 4;
-    stroke-dasharray: 2 10;
-    stroke-linecap: round;
-  }
-
-  .map .place {
-    font-family: var(--head);
-    font-size: 26px;
-    fill: var(--ink);
-  }
-
-  .map .place.small {
-    font-size: 13px;
-  }
-
-  .map .pin circle {
-    fill: var(--magenta);
-    stroke: var(--ink);
-    stroke-width: 3.5;
-  }
-
-  .map .pin text {
-    font-family: var(--head);
-    font-size: 15px;
-    fill: #fff;
-    text-anchor: middle;
-  }
-
-  .map .school rect {
-    fill: var(--night);
-  }
-
-  .map .school text {
-    font-family: var(--script);
-    font-size: 21px;
-    fill: var(--sun);
-    text-anchor: middle;
-  }
-
-  .map figcaption {
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .spot-list {
-    display: grid;
-    gap: 1.1rem;
-    margin-top: clamp(1.5rem, 4vh, 2.5rem);
-  }
-
-  .spot-list li {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-  }
-
-  .num {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border: 3px solid var(--ink);
-    border-radius: 50%;
-    background: var(--magenta);
-    color: #fff;
-    font-family: var(--head);
-    font-size: 0.9375rem;
-  }
-
-  .spot-list h3 {
-    font-size: 1.35rem;
-  }
-
-  .lvl {
-    display: inline-block;
-    margin-left: 0.4rem;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: var(--paper);
-    font-family: 'Archivo Variable', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    vertical-align: middle;
-  }
-
-  .spot-list p {
-    margin-top: 0.25rem;
-  }
-
-  /* ---------- Day ---------- */
-  .day {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-    align-content: center;
-    background: var(--night);
-    color: var(--paper);
-  }
-
-  .day h2 {
-    color: var(--sun);
-  }
-
-  .schedule {
-    margin-top: clamp(1.5rem, 4vh, 2.5rem);
-  }
-
-  .schedule li {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0.95rem 0;
-    border-bottom: 2px solid rgb(255 243 223 / 0.18);
-    font-size: 1.125rem;
-  }
-
-  .schedule time {
-    min-width: 4.5rem;
-    color: var(--lagoon);
-    font-family: var(--head);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .shots li:nth-child(2) {
-    transform: translateY(2.5rem);
-  }
-
-  /* Magenta-to-indigo duotone, like a surf-shop flyer. */
-  .duo {
-    position: relative;
-    overflow: hidden;
-    border: 3px solid var(--paper);
-    border-radius: 999px 999px 1rem 1rem;
-    background: var(--magenta);
-  }
-
-  .duo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.15) brightness(1.05);
-    mix-blend-mode: multiply;
-  }
-
-  .duo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--night);
-    mix-blend-mode: lighten;
-    pointer-events: none;
-  }
-
-  /* ---------- Bring + FAQ ---------- */
-  .bring {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-    align-content: center;
-    background: var(--paper);
-  }
-
-  .bring-list ul {
-    display: grid;
-    gap: 1rem;
-    margin-top: clamp(1.5rem, 4vh, 2.5rem);
-    font-size: 1.125rem;
-  }
-
-  .bring-list li {
-    max-width: 44ch;
-    padding-left: 1.6rem;
-    background: radial-gradient(circle at 0.5rem 0.7em, var(--tangerine) 0.4rem, transparent 0.44rem);
-  }
-
-  .faq {
-    border-top: 3px solid var(--ink);
-  }
-
-  .faq details {
-    border-bottom: 3px solid var(--ink);
-  }
-
-  .faq summary {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.1rem 0;
-    font-weight: 700;
-    font-size: 1.125rem;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq summary svg {
-    flex: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    fill: none;
-    stroke: var(--magenta);
-    stroke-width: 3;
-    stroke-linecap: round;
-    transition: transform 0.3s ease;
-  }
-
-  .faq details[open] summary svg {
-    transform: rotate(45deg);
-  }
-
-  .faq details p {
-    max-width: 56ch;
-    padding-bottom: 1.2rem;
-  }
-
-  /* ---------- Book ---------- */
-  .book {
-    align-items: center;
-    color: var(--paper);
-    text-align: center;
-    isolation: isolate;
-  }
-
-  .sky-low {
-    background: linear-gradient(var(--night) 0 30%, var(--dusk) 30% 50%, #a61f7d 50% 64%, var(--magenta) 64% 76%, var(--tangerine) 76%);
-  }
-
-  .sky-low .sun {
-    top: auto;
-    bottom: 0;
-    width: min(70vw, 48rem);
-    transform: translate(-50%, 52%);
-  }
-
-  .book-inner {
-    display: grid;
-    justify-items: center;
-    width: min(100%, 46rem);
-  }
-
-  .chrome-small {
-    font-size: clamp(4.5rem, 11vw, 9rem);
-  }
-
-  .book .lede {
-    max-width: 44ch;
-    margin-top: 1.25rem;
-    font-size: 1.1875rem;
-    font-weight: 500;
-  }
-
-  .quick-full {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-    width: 100%;
-  }
-
-  .where {
-    margin-top: 1.25rem;
-    font-weight: 700;
-    color: var(--night);
-  }
-
-  .footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding: 1.25rem var(--gutter);
-    background: var(--night);
-    color: var(--paper);
-    font-size: 0.875rem;
-  }
-
-  .footer .brand {
-    margin: 0;
-    font-size: 2rem;
-  }
-
-  /* ---------- The ride: wave strip, surfer and dog ---------- */
-  .ride {
-    --p: 0;
-    --s: 0;
-    --lean: 0deg;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    height: var(--strip);
-    pointer-events: none;
-  }
-
-  .wave {
-    position: absolute;
-    left: 0;
-    right: 0;
-    background-repeat: repeat-x;
-    background-position-x: calc(var(--s) * -0.35px);
-  }
-
-  .wave-back {
-    bottom: 1.4rem;
-    height: 2.6rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 42'%3E%3Cpath d='M0 22 C 25 22 30 4 55 4 C 72 4 78 16 70 22 C 90 22 100 22 100 22 C 125 22 130 4 155 4 C 172 4 178 16 170 22 C 190 22 200 22 200 22 V42 H0Z' fill='%230f8f9a' stroke='%231d1147' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-size: 12.5rem 2.6rem;
-  }
-
-  .wave-front {
-    bottom: 0;
-    height: 2.4rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 38'%3E%3Cpath d='M0 12 C 20 2 40 2 60 10 C 75 16 85 16 100 10 C 120 2 140 2 160 12 V38 H0Z' fill='%2319c3c9' stroke='%231d1147' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M14 12 C 26 7 38 7 48 11 M112 10 C 124 6 136 6 146 10' fill='none' stroke='%23fff3df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-size: 10rem 2.4rem;
-    background-position-x: calc(var(--s) * -0.6px);
-  }
-
-  .riders {
-    position: absolute;
-    left: 0;
-    bottom: 0.9rem;
-    width: 14.5rem;
-    transform: translateX(calc(var(--p) * (100vw - 15.5rem) + 0.5rem));
-    will-change: transform;
-  }
-
-  .flip {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.25rem;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  [data-dir='left'] .flip {
-    transform: scaleX(-1);
-  }
-
-  .surfer {
-    width: 8rem;
-    height: auto;
-    overflow: visible;
-    transform: rotate(var(--lean));
-    transform-origin: 50% 90%;
-    transition: transform 0.25s ease-out;
-  }
-
-  .dog {
-    width: 5.75rem;
-    height: auto;
-    overflow: visible;
-    margin-bottom: 0.1rem;
-  }
-
-  .ride .board {
-    stroke: var(--ink);
-    stroke-width: 3.5;
-    stroke-linejoin: round;
-  }
-
-  .o8, .o9, .o11, .o17 {
-    fill: none;
-    stroke: var(--ink);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .o8 { stroke-width: 8; }
-  .o9 { stroke-width: 9; }
-  .o11 { stroke-width: 11; }
-  .o17 { stroke-width: 17; }
-
-  .skin5, .skin6 {
-    fill: none;
-    stroke: #d98a52;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .skin5 { stroke-width: 4.5; }
-  .skin6 { stroke-width: 5.5; }
-
-  .vest {
-    fill: none;
-    stroke: var(--lagoon);
-    stroke-width: 11;
-    stroke-linecap: round;
-  }
-
-  .shorts {
-    fill: var(--magenta);
-    stroke: var(--ink);
-    stroke-width: 3;
-    stroke-linejoin: round;
-  }
-
-  .head {
-    fill: #d98a52;
-    stroke: var(--ink);
-    stroke-width: 3.5;
-  }
-
-  .hair {
-    fill: #3b1d10;
-    stroke: var(--ink);
-    stroke-width: 3;
-    stroke-linejoin: round;
-  }
-
-  .spray circle {
-    fill: #fff;
+    fill: var(--sky);
     stroke: var(--ink);
     stroke-width: 1.5;
   }
 
-  .fur {
-    fill: #e9a54b;
-    stroke: var(--ink);
-    stroke-width: 3.5;
-  }
-
-  .fur4 {
+  .map .road {
     fill: none;
-    stroke: #e9a54b;
-    stroke-width: 4;
-    stroke-linecap: round;
-  }
-
-  .muzzle {
-    fill: #fff3df;
     stroke: var(--ink);
-    stroke-width: 3;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
   }
 
-  .tongue {
-    fill: #ff7aa8;
-    stroke: var(--ink);
-    stroke-width: 2;
-    stroke-linejoin: round;
+  .map .place {
+    fill: var(--muted);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
   }
 
-  .earfill {
-    fill: #a8642a;
-    stroke: var(--ink);
-    stroke-width: 3;
-    stroke-linejoin: round;
+  .map .place.small {
+    font-size: 10px;
+    letter-spacing: 0.1em;
   }
 
-  .collar {
-    fill: none;
-    stroke: var(--lagoon);
-    stroke-width: 4;
-    stroke-linecap: round;
+  .map .pin circle {
+    fill: var(--red);
   }
 
-  .tail { transform-origin: 22px 46px; }
-  .ear { transform-origin: 64px 26px; }
-
-  :global(html.motion) .flip > svg {
-    animation: bob 1.6s ease-in-out infinite;
+  .map .pin text {
+    fill: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
   }
 
-  :global(html.motion) .flip > .dog {
-    animation-delay: -0.5s;
+  .map .school rect {
+    fill: var(--ink);
   }
 
-  :global(html.motion) .tail {
-    animation: wag 0.35s ease-in-out infinite alternate;
+  .map .school text {
+    fill: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-anchor: middle;
+    text-transform: uppercase;
   }
 
-  :global(html.motion) .ear {
-    animation: flap 0.5s ease-in-out infinite alternate;
+  .map figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
   }
 
-  :global(html.motion) .spray {
-    animation: spray 0.8s ease-out infinite;
+  .spots-copy h2 {
+    margin: 0.75rem 0;
   }
 
-  @keyframes bob {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -5px; }
+  .spots-copy .sec-sub {
+    margin-bottom: 2rem;
   }
 
-  @keyframes wag {
-    from { transform: rotate(-14deg); }
-    to { transform: rotate(16deg); }
+  .spot-list li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
   }
 
-  @keyframes flap {
-    from { transform: rotate(-6deg); }
-    to { transform: rotate(14deg); }
+  .spot-list .n {
+    color: var(--red);
+    font-family: var(--brush);
+    font-size: 2rem;
+    line-height: 1;
   }
 
-  @keyframes spray {
-    from { opacity: 1; translate: 0 0; }
-    to { opacity: 0; translate: -8px -6px; }
+  .spot-list h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
-  /* ---------- Small screens ---------- */
-  @media (max-width: 56rem) {
-    .surf {
-      --strip: 4.5rem;
+  .spot-list .kicker {
+    margin: 0.1rem 0 0.35rem;
+    color: var(--red);
+  }
+
+  .spot-list p:last-child {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  /* day */
+
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-left: calc(9rem + var(--gutter));
+    border-top: 2px solid var(--ink);
+  }
+
+  .schedule li {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.1rem 1.25rem 0 0;
+  }
+
+  .schedule time {
+    font-family: var(--brush);
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1;
+    filter: url(#dry-brush);
+  }
+
+  .schedule li:first-child time {
+    color: var(--red);
+  }
+
+  .schedule span {
+    font-size: 0.9375rem;
+  }
+
+  /* letters */
+
+  .letters {
+    background: #fff;
+  }
+
+  .qa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--gutter);
+    margin-left: calc(9rem + var(--gutter));
+  }
+
+  .qa article {
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .qa h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .qa .who {
+    margin: 0.4rem 0 0.9rem;
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .qa p:last-child {
+    color: var(--muted);
+  }
+
+  /* book */
+
+  .book {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: clamp(34rem, 90svh, 52rem);
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+    overflow: hidden;
+    background: #2a1a10;
+    color: #fff;
+    isolation: isolate;
+  }
+
+  .book-img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  .book::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.1) 70%);
+  }
+
+  .book .brush {
+    font-size: clamp(4.5rem, 15vw, 13rem);
+  }
+
+  .book-lede {
+    max-width: 30rem;
+    margin: 1.25rem 0 2rem;
+    font-size: 1.125rem;
+  }
+
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    max-width: 60rem;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .quick label {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 1.1rem;
+    border-right: 1px solid var(--line);
+  }
+
+  .quick label span {
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .quick select,
+  .quick input {
+    min-height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .quick select:focus-visible,
+  .quick input:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .quick button {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 1.75rem;
+    border: 0;
+    background: var(--red);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .quick button:hover {
+    background: #b52f28;
+  }
+
+  .quick button:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -4px;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    align-items: baseline;
+    padding: 2rem var(--gutter);
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .footer .brand {
+    margin-right: auto;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- smaller screens ---------- */
+
+  @media (max-width: 64rem) {
+    .hero {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      min-height: 0;
+      padding-bottom: 0;
+      background: var(--paper);
     }
 
-    .nav ul {
+    /* The headline sits on the plain sky above the photo, then overlaps its top edge. */
+    .hero {
+      background: #f3f5f4;
+    }
+
+    .hero-img {
+      top: 13rem;
+      width: 100%;
+      height: clamp(30rem, 62vw, 40rem);
+      object-position: 55% 0%;
+      mask-image: linear-gradient(transparent, #000 22%);
+    }
+
+    .hero h1 {
+      min-height: calc(10.75rem + clamp(30rem, 62vw, 40rem));
+      font-size: clamp(3.25rem, 11vw, 6.5rem);
+    }
+
+    .story {
+      grid-column: 1 / -1;
+      max-width: 40rem;
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .sec-head,
+    .cards,
+    .board,
+    .tide,
+    .schedule,
+    .qa {
+      margin-left: 0;
+    }
+
+    .sec-head {
+      grid-template-columns: 1fr;
+    }
+
+    .sec-head .kicker {
+      grid-row: auto;
+      padding: 0;
+    }
+
+    .sec-sub {
+      grid-column: auto;
+    }
+
+    .schedule {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .ticker {
       display: none;
     }
 
-    .brand {
-      font-size: 2.2rem;
+    .bar {
+      grid-template-columns: 1fr auto;
     }
 
-    .sun {
-      width: 96vw;
+    .bar-cta {
+      min-width: 0;
+      gap: 1rem;
+      padding-inline: 1.25rem;
     }
 
-    .palm {
-      height: 78%;
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .palm-l { left: -14%; }
-    .palm-r { right: -16%; height: 86%; }
+    .side {
+      display: none;
+    }
+
+    .hero-img {
+      top: 10rem;
+      height: 30rem;
+      object-position: 58% 0%;
+    }
+
+    .hero h1 {
+      min-height: 37.75rem;
+      font-size: clamp(3.25rem, 16vw, 6rem);
+    }
+
+    .cards,
+    .coach,
+    .spots,
+    .qa {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cards {
+      gap: 3.5rem;
+    }
+
+    .board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .board div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .schedule {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
+
+    .schedule li {
+      grid-template-columns: 5rem 1fr;
+      align-items: baseline;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+    }
 
     .quick {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .quick label:first-child {
+      grid-column: 1 / -1;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick label:nth-child(3) {
+      border-right: 0;
     }
 
     .quick button {
       grid-column: 1 / -1;
-      min-height: 3.1rem;
-    }
-
-    .quick-full label:first-child {
-      grid-column: 1 / -1;
-    }
-
-    .report-grid,
-    .spots,
-    .day,
-    .bring {
-      grid-template-columns: 1fr;
-    }
-
-    .tickets {
-      grid-template-columns: 1fr;
-      max-width: 26rem;
-    }
-
-    .ticket.t0,
-    .ticket.t2 {
-      transform: none;
-    }
-
-    .shots li:nth-child(2) {
-      transform: translateY(1.25rem);
-    }
-
-    .riders {
-      width: 10.5rem;
-      transform: translateX(calc(var(--p) * (100vw - 11rem) + 0.25rem));
-      bottom: 0.7rem;
-    }
-
-    .surfer {
-      width: 5.9rem;
-    }
-
-    .dog {
-      width: 4.2rem;
-    }
-
-    .wave-back {
-      bottom: 1.1rem;
-      height: 2rem;
-      background-size: 9.6rem 2rem;
-    }
-
-    .wave-front {
-      height: 1.9rem;
-      background-size: 8rem 1.9rem;
-    }
-  }
-
-  @media (max-width: 30rem) {
-    .stage .chrome {
-      font-size: 6.25rem;
+      justify-content: space-between;
+      min-height: 3.25rem;
     }
   }
 </style>
