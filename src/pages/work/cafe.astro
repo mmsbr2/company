@@ -727,15 +727,17 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
   .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: min(52rem, calc(100svh - 6rem));
+    /* One screen under the sample bar (2.5rem) and the sticky nav (3.8rem). */
+    min-height: calc(100vh - 6.3rem);
+    min-height: calc(100svh - 6.3rem);
   }
 
   .hero-copy {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1.75rem;
-    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+    gap: clamp(1rem, 3vh, 1.75rem);
+    padding: clamp(2rem, 6vh, 5rem) var(--gutter);
   }
 
   .open {
@@ -770,9 +772,14 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
     letter-spacing: -0.015em;
   }
 
+  /* The drawing shrinks on short screens so the hero still fits one screen. */
   .hero-art {
     position: relative;
-    width: min(100%, 24rem);
+    flex: 1 1 0;
+    align-self: flex-start;
+    min-height: 10rem;
+    max-width: 100%;
+    max-height: 24rem;
     aspect-ratio: 1;
     color: var(--blue);
   }
@@ -841,19 +848,27 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
     }
 
     .hero-art {
+      flex: none;
       width: min(100%, 18rem);
+      min-height: 0;
       align-self: center;
     }
   }
 
   /* Story */
+  /* A short story on blue: give it most of a screen, text centred. */
   .story {
-    padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
+    display: grid;
+    align-content: center;
+    min-height: 85vh;
+    min-height: 85svh;
+    padding: clamp(5rem, 12vh, 9rem) var(--gutter);
     background: var(--blue);
     color: #fff;
   }
 
   .story p {
+    width: 100%;
     max-width: 46rem;
     margin-inline: auto;
     font-size: clamp(1.15rem, 1.7vw, 1.4rem);
@@ -876,7 +891,7 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
     gap: clamp(1rem, 2.5vw, 2rem);
     max-width: 76rem;
     margin: 0 auto;
-    padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+    padding: clamp(5rem, 12vh, 9rem) var(--gutter);
   }
 
   .poster {
@@ -1007,7 +1022,7 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
     align-items: center;
     max-width: 72rem;
     margin: 0 auto;
-    padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+    padding: clamp(5rem, 12vh, 9rem) var(--gutter);
   }
 
   .display {
@@ -1169,7 +1184,7 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(3.5rem, 8vw, 6rem) 0;
+    padding: clamp(5rem, 12vh, 9rem) 0;
   }
 
   .moments-head {
@@ -1274,8 +1289,13 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
   }
 
   /* Reserve */
+  /* The booking call to action: one screen under the sticky nav, content centred. */
   .reserve {
     position: relative;
+    display: grid;
+    align-content: center;
+    min-height: calc(100vh - 3.8rem);
+    min-height: calc(100svh - 3.8rem);
     isolation: isolate;
     color: #fff;
   }
@@ -1302,9 +1322,10 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
+    width: 100%;
     max-width: 76rem;
     margin: 0 auto;
-    padding: clamp(4rem, 10vw, 8rem) var(--gutter);
+    padding: clamp(5rem, 12vh, 9rem) var(--gutter);
   }
 
   .reserve h2 {
@@ -1389,6 +1410,14 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
   }
 
   @media (max-width: 56rem) {
+    .story {
+      min-height: 60svh;
+    }
+
+    .reserve {
+      min-height: 0;
+    }
+
     .reserve-inner {
       grid-template-columns: 1fr;
     }
