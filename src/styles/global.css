@@ -36,6 +36,14 @@
   }
 }
 
+/* Phones: no screen-tall blocks. Content sets the height, so a short block never
+   leaves a hole, and sections sit a steady 4rem apart. */
+@media (max-width: 47.99rem) {
+  :root {
+    --fold-pad: 2rem;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -152,6 +160,12 @@ svg {
   justify-content: center;
   min-height: var(--screen);
   padding-block: var(--fold-pad);
+}
+
+@media (max-width: 47.99rem) {
+  .fold {
+    min-height: 0;
+  }
 }
 
 .label {

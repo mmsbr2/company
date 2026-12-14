@@ -348,9 +348,9 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       right: 6%;
       bottom: 0;
     }
+    /* The caption hangs under the phones; the bottom margin leaves room for its two lines. */
     .stage {
-      margin-top: 3rem;
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
     }
     figcaption {
       left: 0;
@@ -359,6 +359,14 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       bottom: auto;
       margin-top: 1rem;
       text-align: left;
+    }
+  }
+
+  /* Phones: the headline already names the disciplines and Services lists them,
+     so the repeat list goes and the showcase follows the buttons directly. */
+  @media (max-width: 47.99rem) {
+    .disc {
+      display: none;
     }
   }
 </style>

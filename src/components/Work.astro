@@ -100,7 +100,17 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     }
   }
 
-  /* One sample per screen; the first screen also carries the section heading. */
+  /* The first screen carries the heading and the first sample; the rest follow at
+     their own height, so a short sample does not leave half a screen empty. */
+  .fold + .fold {
+    min-height: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .fold + .fold {
+      padding-top: 0.5rem;
+    }
+  }
 
   .project {
     position: relative;
