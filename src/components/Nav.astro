@@ -11,11 +11,12 @@ interface Props {
 const { t, page = 'home' } = Astro.props;
 const home = pageHref(t.lang, 'home');
 const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
-// Work has its own page; the other links are sections of the home page.
+// Work and Careers have their own pages; the other links are sections of the home page.
 const links = [
   [pageHref(t.lang, 'work'), t.nav.work, page === 'work'],
   [`${home}#services`, t.nav.services, false],
   [`${home}#process`, t.nav.process, false],
+  [pageHref(t.lang, 'careers'), t.careers.label, page === 'careers'],
   ['#contact', t.nav.contact, false],
 ] as const;
 ---
