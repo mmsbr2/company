@@ -83,19 +83,17 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
 <section id="services" aria-labelledby="services-title">
   <div class="wrap fold">
     <header class="sec-head">
-      <p class="label"><span class="num">01</span>{s.label}</p>
+      <p class="label">{s.label}</p>
       <div>
         <h2 id="services-title">{s.title}</h2>
         <p>{s.intro}</p>
       </div>
-      <img class="mascot m-bob point" src={path('/mascot/point.webp')} width="900" height="898" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </header>
 
     <ol class="rows">
       {s.items.map((item, i) => (
         <li class="row" data-reveal>
           <h3>
-            <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {item.title}
           </h3>
           <div class="body">
@@ -332,30 +330,6 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
 </section>
 
 <style>
-  /* Cicak sits at the right end of the heading, pointing back at it. */
-  .sec-head {
-    --point: clamp(7.5rem, 13vw, 12rem);
-    position: relative;
-  }
-
-  .point {
-    display: none;
-    position: absolute;
-    right: 0;
-    bottom: -1rem;
-    width: var(--point);
-  }
-
-  @media (min-width: 48rem) {
-    .point {
-      display: block;
-    }
-    /* Longer titles (Indonesian) wrap before they reach Cicak. */
-    .sec-head > div {
-      padding-right: calc(var(--point) + 1rem);
-    }
-  }
-
   .rows {
     border-top: 1px solid var(--rule);
   }
@@ -375,14 +349,6 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 1;
-  }
-
-  .n {
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
   }
 
   .sub {

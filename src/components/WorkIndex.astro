@@ -45,10 +45,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
                     <img src={path(`/home/${key}-phone.webp`)} width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                   </div>
                 </div>
-                <p class="meta">
-                  <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="tag">{w.tag}</span>
-                </p>
                 <h2>{item.name}</h2>
                 <p class="kind">{item.kind}</p>
                 <p class="text">{item.text}</p>
@@ -145,29 +141,8 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     transform: translateY(-14px);
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    align-items: center;
-    margin-top: 1.75rem;
-    font-size: 0.8125rem;
-  }
-
-  .idx {
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .tag {
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-weight: 550;
-  }
-
   h2 {
-    margin-top: 1rem;
+    margin-top: 1.75rem;
     font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: 700;
     letter-spacing: -0.05em;

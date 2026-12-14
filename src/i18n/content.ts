@@ -5,7 +5,7 @@ export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
 const en = {
   lang: 'en' as Lang,
   meta: {
-    title: 'Cicak Studio — Design, websites, web apps and mobile apps',
+    title: 'Cicak Studio · Design, websites, web apps and mobile apps',
     description:
       'Cicak Studio is a design and development studio. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
   },
@@ -24,7 +24,7 @@ const en = {
   hero: {
     eyebrow: ['Design & development studio', 'English & Indonesian'],
     title: ['Websites and apps', 'for your', 'business.'],
-    lead: 'Design to launch, in English and Indonesian. You own all of it.',
+    lead: 'From the first sketch to launch on the web, the App Store and Google Play.',
     primary: 'Chat on WhatsApp',
     secondary: 'See our work',
     disciplinesLabel: 'Disciplines',
@@ -125,7 +125,7 @@ const en = {
   },
   workPage: {
     meta: {
-      title: 'Work — Cicak Studio',
+      title: 'Work · Cicak Studio',
       description: 'Websites designed and built by Cicak Studio: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
     },
     label: 'Work',
@@ -201,7 +201,7 @@ const en = {
   },
   careers: {
     meta: {
-      title: 'Careers — Cicak Studio',
+      title: 'Careers · Cicak Studio',
       description: 'Work with Cicak Studio, a design and development studio. No open roles right now; designers and developers can send us their work.',
     },
     label: 'Careers',
@@ -238,7 +238,7 @@ export type Content = typeof en;
 const id: Content = {
   lang: 'id',
   meta: {
-    title: 'Cicak Studio — Desain, website, aplikasi web dan aplikasi mobile',
+    title: 'Cicak Studio · Desain, website, aplikasi web dan aplikasi mobile',
     description:
       'Cicak Studio adalah studio desain dan pengembangan. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
   },
@@ -257,7 +257,7 @@ const id: Content = {
   hero: {
     eyebrow: ['Studio desain & pengembangan', 'Indonesia & Inggris'],
     title: ['Website & aplikasi', 'untuk bisnis', 'Anda.'],
-    lead: 'Dari desain sampai rilis, dalam bahasa Indonesia dan Inggris. Semuanya milik Anda.',
+    lead: 'Dari sketsa pertama sampai rilis di web, App Store dan Google Play.',
     primary: 'Chat lewat WhatsApp',
     secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
@@ -358,7 +358,7 @@ const id: Content = {
   },
   workPage: {
     meta: {
-      title: 'Karya — Cicak Studio',
+      title: 'Karya · Cicak Studio',
       description: 'Website yang didesain dan dibangun Cicak Studio: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
     },
     label: 'Karya',
@@ -434,7 +434,7 @@ const id: Content = {
   },
   careers: {
     meta: {
-      title: 'Karir — Cicak Studio',
+      title: 'Karir · Cicak Studio',
       description: 'Bekerja bersama Cicak Studio, studio desain dan pengembangan. Belum ada lowongan saat ini; desainer dan developer bisa mengirim karyanya.',
     },
     label: 'Karir',

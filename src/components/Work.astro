@@ -20,7 +20,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       <div class="wrap fold">
         {i === 0 && (
           <header class="sec-head">
-            <p class="label"><span class="num">02</span>{w.label}</p>
+            <p class="label">{w.label}</p>
             <div>
               <h2 id="work-title">{w.title}</h2>
               <p>{w.intro}</p>
@@ -29,7 +29,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
                 <Icon name="arrow-right" />
               </a>
             </div>
-            <img class="mascot m-bob peek" src={path('/mascot/peek.webp')} width="506" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           </header>
         )}
         <article class="project" data-reveal>
@@ -43,10 +42,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
             </div>
           </div>
           <div class="info">
-            <p class="meta">
-              <span class="idx">{String(i + 1).padStart(2, '0')} / {String(order.length).padStart(2, '0')}</span>
-              <span class="tag">{w.tag}</span>
-            </p>
             <h3>{item.name}</h3>
             <p class="kind">{item.kind}</p>
             <p class="text">{item.text}</p>
@@ -62,7 +57,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 </section>
 
 <style>
-  /* Cicak peeks in from the right edge of the screen, level with the heading. */
   .sec-head {
     position: relative;
   }
@@ -83,21 +77,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
   .all :global(svg) {
     width: 1.1rem;
     height: 1.1rem;
-  }
-
-  .peek {
-    display: none;
-    position: absolute;
-    top: 50%;
-    right: calc(-1 * var(--gutter) - max(0px, (100vw - 90rem) / 2));
-    width: clamp(5rem, 8vw, 7.5rem);
-    translate: 0 -50%;
-  }
-
-  @media (min-width: 48rem) {
-    .peek {
-      display: block;
-    }
   }
 
   /* The first screen carries the heading and the first sample; the rest follow at
@@ -148,28 +127,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     transform: translateY(-14px);
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    align-items: center;
-    font-size: 0.8125rem;
-  }
-
-  .idx {
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .tag {
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-weight: 550;
-  }
-
   h3 {
-    margin-top: 1.25rem;
     font-size: clamp(2.25rem, min(5.2vw, 9svh), 5rem);
     font-weight: 700;
     letter-spacing: -0.05em;
