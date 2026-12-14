@@ -12,7 +12,7 @@ interface Props {
 const t = content[Astro.props.lang];
 const c = t.careers;
 // One illustration per role, in the same order as c.who.
-const roleArt = ['designer', 'web', 'mobile', 'writer'];
+const roleArt = ['designer', 'web-dev', 'mobile-dev', 'writer'];
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject)}`;
 ---
 
@@ -26,7 +26,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
         <h1>{c.title}</h1>
         <div class="head-body">
           <p class="intro">{c.intro}</p>
-          <img class="hero" src={path('/careers/hero.webp')} width="1200" height="800" alt={c.heroAlt} decoding="async" fetchpriority="high" />
+          <img class="hero" src={path('/careers/hero.webp')} width="1200" height="900" alt={c.heroAlt} decoding="async" fetchpriority="high" />
         </div>
       </header>
 
@@ -103,7 +103,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
 
   @media (min-width: 56rem) {
     .head-body {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
       align-items: start;
       gap: 3rem;
     }
