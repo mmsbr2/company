@@ -26,7 +26,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
         <h1>{c.title}</h1>
         <div class="head-body">
           <p class="intro">{c.intro}</p>
-          <img class="hero" src={path('/careers/hero.webp')} width="800" height="800" alt={c.heroAlt} decoding="async" fetchpriority="high" />
+          <img class="hero" src={path('/careers/hero.webp')} width="1200" height="800" alt={c.heroAlt} decoding="async" fetchpriority="high" />
         </div>
       </header>
 
@@ -103,7 +103,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
 
   @media (min-width: 56rem) {
     .head-body {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
       gap: 3rem;
     }
@@ -118,7 +118,6 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
 
   .hero {
     width: 100%;
-    max-width: 26rem;
     height: auto;
     border-radius: var(--radius);
   }
