@@ -1,6 +1,6 @@
 ---
 name: Cicak Studio
-description: Poster-scaled, honest web studio for Bali businesses; one grey sheet, near-black ink, one turmeric accent.
+description: Poster-scaled, honest design and development studio; one grey sheet, near-black ink, one turmeric accent.
 colors:
   ground: "#eeeeeb"
   ground-raised: "#fafaf8"

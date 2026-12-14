@@ -5,9 +5,9 @@ export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
 const en = {
   lang: 'en' as Lang,
   meta: {
-    title: 'Cicak Studio — Design, websites, web apps and mobile apps, from Bali',
+    title: 'Cicak Studio — Design, websites, web apps and mobile apps',
     description:
-      'Cicak Studio is a design and development studio in Bali. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
+      'Cicak Studio is a design and development studio. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
   },
   waMessage: "Hi Cicak Studio, I'd like to talk about a project.",
   skip: 'Skip to content',
@@ -22,8 +22,8 @@ const en = {
     switchShort: 'ID',
   },
   hero: {
-    eyebrow: ['Design & development studio', 'Bali, Indonesia'],
-    title: ['Websites and apps', 'for Bali', 'businesses.'],
+    eyebrow: ['Design & development studio', 'English & Indonesian'],
+    title: ['Websites and apps', 'for your', 'business.'],
     lead: 'Design to launch, in English and Indonesian. You own all of it.',
     primary: 'Chat on WhatsApp',
     secondary: 'See our work',
@@ -126,7 +126,7 @@ const en = {
   workPage: {
     meta: {
       title: 'Work — Cicak Studio',
-      description: 'Websites designed and built by Cicak Studio in Bali: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
+      description: 'Websites designed and built by Cicak Studio: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
     },
     label: 'Work',
     title: 'Our work',
@@ -202,11 +202,11 @@ const en = {
   careers: {
     meta: {
       title: 'Careers — Cicak Studio',
-      description: 'Work with Cicak Studio, a design and development studio in Bali. No open roles right now; designers and developers can send us their work.',
+      description: 'Work with Cicak Studio, a design and development studio. No open roles right now; designers and developers can send us their work.',
     },
     label: 'Careers',
     title: 'Work with us',
-    intro: 'Cicak Studio is a small studio. We have no open roles right now, but we want to know the designers and developers in Bali and across Indonesia, so we can call you when a project needs more hands.',
+    intro: 'Cicak Studio is a small studio. We have no open roles right now, but we want to get to know designers and developers now, so we can call you when a project needs more hands.',
     heroAlt: 'Illustration of Cicak, the studio’s yellow gecko mascot, working at a small desk with a laptop, sketches and a plant.',
     openLabel: 'Open roles',
     open: 'None right now. When a role opens, it will be listed here with what it pays and how long it runs.',
@@ -216,13 +216,6 @@ const en = {
       { title: 'Web developers', text: 'Fast, accessible sites and web apps. Show us something live we can open on a phone.' },
       { title: 'Mobile developers', text: 'iOS and Android. Tell us which apps you took through store review.' },
       { title: 'Writers', text: 'Copy in English and Bahasa Indonesia, written for people reading on a phone.' },
-    ],
-    howLabel: 'How we work',
-    how: [
-      'Phone first: every page is checked on a real phone before anyone else sees it.',
-      'Both languages are first-class: English and Bahasa Indonesia.',
-      'Honest over impressive: we show what we built, not invented numbers.',
-      'The client owns the result: domain, code and design files are in their name.',
     ],
     applyLabel: 'How to get in touch',
     apply: 'Send a short message with a link to your work, what you do and where you are based. English or Bahasa Indonesia are both fine.',
@@ -245,9 +238,9 @@ export type Content = typeof en;
 const id: Content = {
   lang: 'id',
   meta: {
-    title: 'Cicak Studio — Desain, website, aplikasi web dan aplikasi mobile, dari Bali',
+    title: 'Cicak Studio — Desain, website, aplikasi web dan aplikasi mobile',
     description:
-      'Cicak Studio adalah studio desain dan pengembangan di Bali. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
+      'Cicak Studio adalah studio desain dan pengembangan. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
   },
   waMessage: 'Halo Cicak Studio, saya ingin membicarakan sebuah proyek.',
   skip: 'Lewati ke konten',
@@ -262,8 +255,8 @@ const id: Content = {
     switchShort: 'EN',
   },
   hero: {
-    eyebrow: ['Studio desain & pengembangan', 'Bali, Indonesia'],
-    title: ['Website & aplikasi', 'untuk bisnis', 'di Bali.'],
+    eyebrow: ['Studio desain & pengembangan', 'Indonesia & Inggris'],
+    title: ['Website & aplikasi', 'untuk bisnis', 'Anda.'],
     lead: 'Dari desain sampai rilis, dalam bahasa Indonesia dan Inggris. Semuanya milik Anda.',
     primary: 'Chat lewat WhatsApp',
     secondary: 'Lihat karya kami',
@@ -366,7 +359,7 @@ const id: Content = {
   workPage: {
     meta: {
       title: 'Karya — Cicak Studio',
-      description: 'Website yang didesain dan dibangun Cicak Studio di Bali: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
+      description: 'Website yang didesain dan dibangun Cicak Studio: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
     },
     label: 'Karya',
     title: 'Karya kami',
@@ -442,11 +435,11 @@ const id: Content = {
   careers: {
     meta: {
       title: 'Karir — Cicak Studio',
-      description: 'Bekerja bersama Cicak Studio, studio desain dan pengembangan di Bali. Belum ada lowongan saat ini; desainer dan developer bisa mengirim karyanya.',
+      description: 'Bekerja bersama Cicak Studio, studio desain dan pengembangan. Belum ada lowongan saat ini; desainer dan developer bisa mengirim karyanya.',
     },
     label: 'Karir',
     title: 'Kerja bareng kami',
-    intro: 'Cicak Studio adalah studio kecil. Saat ini belum ada lowongan, tapi kami ingin kenal desainer dan developer di Bali dan seluruh Indonesia, supaya bisa menghubungi Anda saat sebuah proyek butuh tambahan tangan.',
+    intro: 'Cicak Studio adalah studio kecil. Saat ini belum ada lowongan, tapi kami ingin kenal desainer dan developer dari sekarang, supaya bisa menghubungi Anda saat sebuah proyek butuh tambahan tangan.',
     heroAlt: 'Ilustrasi Cicak, maskot cicak kuning studio kami, bekerja di meja kecil dengan laptop, sketsa dan tanaman.',
     openLabel: 'Lowongan',
     open: 'Belum ada saat ini. Kalau ada posisi terbuka, akan kami tulis di sini lengkap dengan bayaran dan lamanya.',
@@ -456,13 +449,6 @@ const id: Content = {
       { title: 'Web developer', text: 'Situs dan aplikasi web yang cepat dan aksesibel. Tunjukkan sesuatu yang sudah live dan bisa dibuka di ponsel.' },
       { title: 'Mobile developer', text: 'iOS dan Android. Ceritakan aplikasi mana yang Anda bawa sampai lolos review store.' },
       { title: 'Penulis', text: 'Copy dalam Bahasa Indonesia dan Inggris, ditulis untuk orang yang membaca di ponsel.' },
-    ],
-    howLabel: 'Cara kami bekerja',
-    how: [
-      'Ponsel dulu: setiap halaman dicek di ponsel sungguhan sebelum dilihat orang lain.',
-      'Dua bahasa sama pentingnya: Bahasa Indonesia dan Inggris.',
-      'Jujur lebih penting dari mengesankan: kami tunjukkan yang kami bangun, bukan angka karangan.',
-      'Hasilnya milik klien: domain, kode dan file desain atas nama mereka.',
     ],
     applyLabel: 'Cara menghubungi kami',
     apply: 'Kirim pesan singkat berisi tautan karya Anda, bidang Anda dan domisili Anda. Boleh dalam Bahasa Indonesia atau Inggris.',
