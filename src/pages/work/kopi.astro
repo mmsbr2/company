@@ -1,0 +1,1400 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import Demo from '../../layouts/Demo.astro';
+import { path } from '../../data/site';
+
+// The scroll story scrubs a WebP frame sequence cut from one macro shot
+// (scripts/kopi-frames.sh). FRAME_COUNT must match what the script wrote.
+const FRAME_COUNT = 128;
+const frameDir = path('/work/kopi/frames');
+const frame = (i: number, size: 'lg' | 'sm' = 'lg') => `${frameDir}/${size}/${String(i).padStart(3, '0')}.webp`;
+const srcset = (i: number) => `${frame(i, 'sm')} 720w, ${frame(i, 'lg')} 1280w`;
+
+type Stage = { id: string; label: string; title: string; text: string; notes?: string[]; still: number; side: 'left' | 'right' };
+const stages: Stage[] = [
+  {
+    id: 'cherry',
+    label: 'The cherry',
+    title: 'Picked ripe at 1,500 m.',
+    text: 'Only the deep-red cherries, by hand. Each tree on the slope gets picked three or four times a season.',
+    still: 6,
+    side: 'left',
+  },
+  {
+    id: 'bean',
+    label: 'The bean',
+    title: 'Washed clean.',
+    text: 'Pulped the same day, fermented 36 hours in spring water, then dried three weeks on raised beds.',
+    still: 36,
+    side: 'right', // only used by the reduced-motion layout
+  },
+  {
+    id: 'roast',
+    label: 'The roast',
+    title: 'A medium roast.',
+    text: 'Small batches, roasted in Kintamani two days before they ship.',
+    notes: ['Orange zest', 'Palm sugar', 'Cacao'],
+    still: 70,
+    side: 'left',
+  },
+  {
+    id: 'cup',
+    label: 'The cup',
+    title: 'Pulled as espresso.',
+    text: 'Eighteen grams in, a thick and sweet shot out, with a long cacao finish.',
+    still: FRAME_COUNT - 1,
+    side: 'left',
+  },
+];
+
+const stats = [
+  { value: 1500, suffix: ' m', label: 'above sea level' },
+  { value: 36, suffix: ' h', label: 'fermentation in spring water' },
+  { value: 21, suffix: ' days', label: 'on raised drying beds' },
+  { value: 12, suffix: '', label: 'farming families' },
+];
+
+const facts: [string, string][] = [
+  ['Region', 'Kintamani, Bangli, Bali'],
+  ['Variety', 'Arabica S795 and Kopyol'],
+  ['Process', 'Fully washed'],
+  ['Harvest', 'May to September'],
+  ['Shade', 'Orange and tamarillo trees'],
+  ['Farming', 'One subak abian, Bali’s farmers’ cooperative'],
+];
+
+type Coffee = { name: string; kind: string; text: string; notes: string[]; roast: 1 | 2 | 3; roastLabel: string; brew: string; still: number; pos: string };
+const coffees: Coffee[] = [
+  {
+    name: 'Caldera',
+    kind: 'Espresso blend',
+    text: 'Two Kintamani lots, one washed and one natural, roasted together for a shot that holds up in milk.',
+    notes: ['Cacao', 'Palm sugar', 'Orange zest'],
+    roast: 2,
+    roastLabel: 'Medium',
+    brew: 'Espresso, moka pot',
+    still: FRAME_COUNT - 1,
+    pos: '62% 60%',
+  },
+  {
+    name: 'Lereng Filter',
+    kind: 'Single origin, washed',
+    text: 'Our washed lot on its own, roasted light so the fruit from the orange groves comes through.',
+    notes: ['Mandarin', 'Jasmine', 'Wild honey'],
+    roast: 1,
+    roastLabel: 'Light',
+    brew: 'V60, Chemex, AeroPress',
+    still: 58,
+    pos: '50% 50%',
+  },
+  {
+    name: 'Kabut',
+    kind: 'Cold brew',
+    text: 'Steeped cold for 18 hours and bottled at the roastery every Monday. Named for the morning fog on the lake.',
+    notes: ['Dark chocolate', 'Brown sugar', 'Dried cherry'],
+    roast: 3,
+    roastLabel: 'Medium-dark',
+    brew: 'Over ice, or with milk',
+    still: 92,
+    pos: '50% 70%',
+  },
+];
+---
+
+<Demo
+  title="Lereng Coffee — Kintamani single origin"
+  business="Lereng Coffee"
+  description="Single-origin arabica grown on the slopes of Mount Batur, Kintamani. Washed, medium roasted, and roasted in Bali."
+  themeColor="#0a0f0c"
+>
+  <div class="lr">
+    <section class="story" aria-label="From cherry to cup">
+      <div class="stage" data-stage>
+        <img class="poster" src={frame(0)} srcset={srcset(0)} sizes="100vw" width="1280" height="720" alt="A ripe red coffee cherry covered in water drops" fetchpriority="high" />
+        <canvas class="canvas" data-canvas data-frames={frameDir} data-count={FRAME_COUNT} aria-hidden="true"></canvas>
+        <div class="shade" aria-hidden="true"></div>
+
+        <header class="top">
+          <a class="brand" href="#top" aria-label="Lereng Coffee">
+            <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 21 15 6l6 7 4-4 13 12" /><circle cx="30" cy="5" r="2.6" /></svg>
+            <span>Lereng</span>
+          </a>
+          <nav aria-label="Lereng Coffee">
+            <a href="#origin">Origin</a>
+            <a href="#coffees">Coffees</a>
+            <a href="#visit">Visit</a>
+          </nav>
+        </header>
+
+        <div class="hero" id="top" data-hero>
+          <p class="eyebrow">Kintamani · Bali · 1,500 m</p>
+          <h1>From the slope<br /><em>to the cup.</em></h1>
+          <p class="hero-text">Single-origin arabica from the slopes of Mount Batur.</p>
+          <p class="cue" aria-hidden="true"><span></span>Scroll</p>
+        </div>
+
+        <ol class="panels">
+          {
+            stages.map((s, i) => (
+              <li class={`panel ${s.side}`} data-panel={s.id}>
+                <img class="still" src={frame(s.still)} srcset={srcset(s.still)} sizes="(min-width: 56rem) 50vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+                <div class="copy">
+                  <p class="eyebrow">
+                    <span class="n">0{i + 1}</span>
+                    {s.label}
+                  </p>
+                  <h2>{s.title}</h2>
+                  <p class="panel-text">{s.text}</p>
+                  {s.notes && (
+                    <ul class="notes" aria-label="Tasting notes">
+                      {s.notes.map((n) => (
+                        <li>{n}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="progress" aria-hidden="true">
+          <div class="track"><i data-bar></i></div>
+          <ol>
+            {stages.map((s) => <li data-step={s.id}>{s.label.replace('The ', '')}</li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="origin" id="origin" aria-labelledby="origin-title">
+      <div class="wrap">
+        <div class="origin-head">
+          <p class="eyebrow" data-rise>Origin</p>
+          <h2 id="origin-title" data-rise>Kintamani, on the rim of <em>Mount Batur.</em></h2>
+          <p class="lede" data-rise>
+            The farm sits on the north slope of the Batur caldera, in black volcanic soil, with the lake below and cold air every night. The coffee
+            grows under orange trees, and you can taste them in the cup.
+          </p>
+        </div>
+
+        <figure class="ridge" aria-hidden="true">
+          <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
+            <path class="ridge-back" pathLength="1" data-draw d="M0 230 C120 214 210 170 330 150 S520 90 600 58 S720 40 780 72 S930 150 1040 176 S1150 206 1200 212" />
+            <path class="ridge-front" pathLength="1" data-draw d="M0 250 C160 240 260 206 380 190 S560 140 640 112 S760 96 830 130 S980 200 1200 236" />
+            <line class="ridge-mark" x1="472" y1="0" x2="472" y2="160" />
+            <circle class="ridge-dot" cx="472" cy="160" r="7" />
+          </svg>
+          <figcaption class="ridge-label"><span>1,500 m</span>Lereng farm</figcaption>
+        </figure>
+
+        <ul class="stats">
+          {
+            stats.map((s) => (
+              <li data-rise>
+                <p class="stat-value">
+                  <span data-count={s.value}>{s.value.toLocaleString('en-US')}</span>
+                  {s.suffix}
+                </p>
+                <p class="stat-label">{s.label}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <dl class="facts">
+          {
+            facts.map(([k, v]) => (
+              <div data-rise>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="coffees" id="coffees" aria-labelledby="coffees-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-rise>Our coffees</p>
+          <h2 id="coffees-title" data-rise>Three ways to <em>drink the slope.</em></h2>
+        </div>
+        <ul class="coffee-list">
+          {
+            coffees.map((c) => (
+              <li class="coffee" data-rise>
+                <div class="coffee-pic">
+                  <img src={frame(c.still, 'sm')} width="720" height="405" alt="" loading="lazy" decoding="async" style={`object-position: ${c.pos}`} />
+                </div>
+                <div class="coffee-body">
+                  <p class="coffee-kind">{c.kind}</p>
+                  <h3>{c.name}</h3>
+                  <p class="coffee-text">{c.text}</p>
+                  <ul class="notes" aria-label={`Tasting notes for ${c.name}`}>
+                    {c.notes.map((n) => (
+                      <li>{n}</li>
+                    ))}
+                  </ul>
+                  <dl class="coffee-meta">
+                    <div>
+                      <dt>Roast</dt>
+                      <dd>
+                        <span class="roast" aria-hidden="true">
+                          {[1, 2, 3].map((n) => (
+                            <i class={n <= c.roast ? 'on' : ''} />
+                          ))}
+                        </span>
+                        {c.roastLabel}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Brew</dt>
+                      <dd>{c.brew}</dd>
+                    </div>
+                  </dl>
+                  <a class="coffee-link" href="#" data-sample-action>
+                    Order {c.name}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <img class="visit-bg" src={frame(FRAME_COUNT - 1)} srcset={srcset(FRAME_COUNT - 1)} sizes="100vw" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+      <div class="wrap visit-inner">
+        <p class="eyebrow" data-rise>Visit the roastery</p>
+        <h2 id="visit-title" data-rise>Come taste it <em>on the slope.</em></h2>
+        <p class="lede" data-rise>
+          Our roastery and tasting bar looks out over Lake Batur. Drop in for a cup, join a Saturday cupping, or order beans on WhatsApp and we
+          deliver anywhere in Bali within two days.
+        </p>
+        <div class="actions" data-rise>
+          <a class="btn btn-solid" href="#" data-sample-action>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8Z" /></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-line" href="#" data-sample-action>Get directions</a>
+        </div>
+        <dl class="visit-info" data-rise>
+          <div>
+            <dt>Find us</dt>
+            <dd>Jalan Raya Penelokan<br />Kintamani, Bali 80652</dd>
+          </div>
+          <div>
+            <dt>Open</dt>
+            <dd>Every day<br />8:00 – 17:00</dd>
+          </div>
+          <div>
+            <dt>Cupping</dt>
+            <dd>Saturdays at 10:00<br />Book a seat on WhatsApp</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p class="footer-mark" aria-hidden="true">Lereng</p>
+        <div class="footer-row">
+          <p>Single-origin coffee from the slopes of Mount Batur.</p>
+          <nav aria-label="Footer">
+            <a href="#origin">Origin</a>
+            <a href="#coffees">Coffees</a>
+            <a href="#visit">Visit</a>
+            <a href="#" data-sample-action>Instagram</a>
+          </nav>
+        </div>
+        <p class="footer-base">© 2026 Lereng Coffee · Kintamani, Bali</p>
+      </div>
+    </footer>
+  </div>
+</Demo>
+
+<style>
+  .lr {
+    --bg: #0a0f0c;
+    --bg-2: #111713;
+    --line: rgb(239 230 214 / 0.14);
+    --cream: #efe6d6;
+    --soft: #b9ae9b;
+    --muted: #8a8172;
+    --cherry: #d0473a;
+    --serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+    --gutter: clamp(1.5rem, 5vw, 5rem);
+
+    background: var(--bg);
+    color: var(--cream);
+    overflow-x: clip;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  em {
+    font-style: italic;
+    color: var(--cream);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .lr :focus-visible {
+    outline-color: var(--cherry);
+  }
+
+  /* ---------- Scroll story ---------- */
+
+  .stage {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .poster,
+  .canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .poster {
+    object-fit: cover;
+  }
+
+  .canvas {
+    display: none;
+  }
+
+  /* Edge vignette in the colour of the footage, so the frame melts into the page. */
+  .shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 50% 45%, transparent 40%, rgb(10 15 12 / 0.85) 100%),
+      linear-gradient(to top, var(--bg) 0, rgb(10 15 12 / 0) 22%);
+  }
+
+  .top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem var(--gutter);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-variation-settings: 'opsz' 48, 'SOFT' 100;
+    text-decoration: none;
+  }
+
+  .brand svg {
+    width: 2.1rem;
+    height: auto;
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .brand circle {
+    fill: var(--cherry);
+    stroke: none;
+  }
+
+  .top nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    font-size: 0.9375rem;
+  }
+
+  .top nav a,
+  .footer nav a {
+    text-decoration: none;
+    color: var(--soft);
+    transition: color 0.2s;
+  }
+
+  .top nav a:hover,
+  .footer nav a:hover {
+    color: var(--cream);
+  }
+
+  .hero {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem var(--gutter) 5rem;
+  }
+
+  .hero h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(3.25rem, 6.4vw, 7rem);
+    line-height: 0.92;
+  }
+
+  .hero-text {
+    margin-top: 1.5rem;
+    max-width: 22rem;
+    font-size: 1.125rem;
+    color: var(--soft);
+  }
+
+  .cue {
+    position: absolute;
+    left: 50%;
+    bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    translate: -50% 0;
+  }
+
+  .cue span {
+    width: 1px;
+    height: 2.5rem;
+    background: linear-gradient(var(--cream), transparent);
+    transform-origin: top;
+  }
+
+  .motion .cue span {
+    animation: cue 2.2s ease-in-out infinite;
+  }
+
+  @keyframes cue {
+    0% {
+      transform: scaleY(0);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+
+  .panel h2 {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  }
+
+  .panel-text {
+    margin-top: 1.25rem;
+    max-width: 24rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+
+  .n {
+    color: var(--cherry);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .notes li {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: var(--cream);
+  }
+
+  .progress {
+    display: none;
+  }
+
+  /* Without motion the story is a plain list of the four stages, under a still hero. */
+  :global(html:not(.motion)) .stage {
+    padding-top: 100svh;
+  }
+
+  :global(html:not(.motion)) :is(.poster, .shade, .hero) {
+    bottom: auto;
+    height: 100svh;
+  }
+
+  :global(html:not(.motion)) .panels {
+    position: relative;
+    display: grid;
+    gap: clamp(3rem, 8vw, 6rem);
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: clamp(4rem, 10vw, 8rem) var(--gutter);
+    background: var(--bg);
+  }
+
+  :global(html:not(.motion)) .panel {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  :global(html:not(.motion)) .still {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+
+  @media (min-width: 56rem) {
+    :global(html:not(.motion)) .panel {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+    }
+    :global(html:not(.motion)) .panel.right .still {
+      order: 2;
+    }
+  }
+
+  /* With motion the stage is pinned and the frames play on the canvas. */
+  :global(.motion) .stage {
+    height: 100svh;
+  }
+
+  :global(.motion) .canvas {
+    display: block;
+  }
+
+  :global(.motion) .still {
+    display: none;
+  }
+
+  :global(.motion) .panel {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 6rem var(--gutter) 6rem;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  :global(.motion) .copy {
+    max-width: min(32rem, 38vw);
+  }
+
+  :global(.motion) .progress {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 1.75rem;
+    z-index: 3;
+    display: block;
+  }
+
+  .track {
+    height: 1px;
+    background: var(--line);
+  }
+
+  .track i {
+    display: block;
+    height: 100%;
+    background: var(--cream);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .progress ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .progress li {
+    transition: color 0.3s;
+  }
+
+  .progress li.on {
+    color: var(--cream);
+  }
+
+  .progress li:nth-child(2),
+  .progress li:nth-child(3) {
+    text-align: center;
+  }
+
+  .progress li:last-child {
+    text-align: right;
+  }
+
+  /* Wide screens: the frame is enlarged and pushed right, clear of the words on the left.
+     The canvas script uses the same numbers (WIDE_* in the script below). */
+  @media (min-width: 900px) and (min-aspect-ratio: 9/10) {
+    :global(html) .stage .poster {
+      inset: auto;
+      left: 0;
+      top: -8svh;
+      width: 116%;
+      height: 116svh;
+      object-position: 25% 50%;
+    }
+  }
+
+  /* Portrait screens: the frame sits in the upper part, the words underneath.
+     The canvas script uses the same numbers (PORTRAIT_* in the script below). */
+  @media (max-aspect-ratio: 9/10) {
+    :global(html) .stage .poster {
+      inset: auto;
+      left: 50%;
+      top: 40svh;
+      width: max(100%, 60svh * 16 / 9);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      translate: -50% -50%;
+    }
+
+    .shade {
+      background:
+        linear-gradient(to bottom, var(--bg) 0, rgb(10 15 12 / 0) 14%, rgb(10 15 12 / 0) 50%, var(--bg) 72%),
+        radial-gradient(90% 50% at 50% 40%, transparent 50%, rgb(10 15 12 / 0.7) 100%);
+    }
+
+    .hero {
+      justify-content: flex-end;
+      padding-bottom: 6.5rem;
+    }
+
+    .cue {
+      display: none;
+    }
+
+    :global(.motion) .panel,
+    :global(.motion) .panel.right {
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding-bottom: 5.5rem;
+    }
+
+    :global(.motion) .copy {
+      max-width: 30rem;
+    }
+
+    .panel h2 {
+      font-size: clamp(2.25rem, 10vw, 3.5rem);
+    }
+
+    .panel-text {
+      margin-top: 0.85rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .top nav {
+      display: none;
+    }
+
+    .progress ol {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  /* ---------- Origin ---------- */
+
+  .origin {
+    padding: clamp(5rem, 12vw, 10rem) 0 clamp(4rem, 8vw, 7rem);
+  }
+
+  .origin-head h2,
+  .section-head h2,
+  .visit h2 {
+    margin-top: 1.25rem;
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 6vw, 5.75rem);
+  }
+
+  .lede {
+    margin-top: 1.75rem;
+    max-width: 36rem;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--soft);
+  }
+
+  .ridge {
+    position: relative;
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+  }
+
+  .ridge svg {
+    width: 100%;
+    height: clamp(8rem, 20vw, 16rem);
+    overflow: visible;
+  }
+
+  .ridge path {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ridge-back {
+    stroke: rgb(239 230 214 / 0.3);
+    stroke-width: 1;
+  }
+
+  .ridge-front {
+    stroke: var(--cream);
+    stroke-width: 1.5;
+  }
+
+  .ridge-mark {
+    stroke: var(--cherry);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ridge-dot {
+    fill: var(--cherry);
+  }
+
+  .ridge-label {
+    position: absolute;
+    top: -0.25rem;
+    right: calc(60.67% + 0.9rem);
+    display: grid;
+    text-align: right;
+    font-size: 0.8125rem;
+    color: var(--soft);
+  }
+
+  .ridge-label span {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--cream);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .stat-value {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-variation-settings: 'opsz' 144;
+    font-weight: 340;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  .facts {
+    display: grid;
+    gap: 0 2rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.15rem;
+  }
+
+  @media (min-width: 56rem) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ---------- Coffees ---------- */
+
+  .coffees {
+    padding: clamp(4rem, 10vw, 8rem) 0;
+    background: var(--bg-2);
+  }
+
+  .coffee-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .coffee {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .coffee-pic {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .coffee-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .coffee:hover .coffee-pic img {
+    transform: scale(1.05);
+  }
+
+  .coffee-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .coffee-kind {
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cherry);
+  }
+
+  .coffee h3 {
+    margin-top: 0.6rem;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+  }
+
+  .coffee-text {
+    margin-top: 0.9rem;
+    color: var(--soft);
+  }
+
+  .coffee-meta {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  .coffee-meta div {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+  }
+
+  .coffee-meta dt {
+    color: var(--muted);
+  }
+
+  .coffee-meta dd {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .roast {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+
+  .roast i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 1px solid var(--soft);
+    border-radius: 50%;
+  }
+
+  .roast i.on {
+    border-color: var(--cherry);
+    background: var(--cherry);
+  }
+
+  .coffee-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    min-height: 2.75rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .coffee-link svg,
+  .btn svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s;
+  }
+
+  .coffee-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 56rem) {
+    .coffee-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- Visit ---------- */
+
+  .visit {
+    position: relative;
+    padding: clamp(6rem, 14vw, 11rem) 0 clamp(4rem, 9vw, 7rem);
+    overflow: hidden;
+  }
+
+  .visit-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 60%;
+    opacity: 0.45;
+  }
+
+  .visit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--bg) 15%, rgb(10 15 12 / 0.4) 100%);
+  }
+
+  .visit-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 550;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .btn-solid {
+    background: var(--cream);
+    color: var(--bg);
+  }
+
+  .btn-solid:hover {
+    background: #fff;
+  }
+
+  .btn-line {
+    border: 1px solid rgb(239 230 214 / 0.4);
+  }
+
+  .btn-line:hover {
+    background: rgb(239 230 214 / 0.08);
+  }
+
+  .visit-info {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    max-width: 52rem;
+  }
+
+  .visit-info dt {
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .visit-info dd {
+    margin-top: 0.4rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 48rem) {
+    .visit-info {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- Footer ---------- */
+
+  .footer {
+    padding: clamp(3rem, 7vw, 5rem) 0 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(5rem, 22vw, 18rem);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--cream);
+  }
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: 2.5rem;
+    color: var(--soft);
+  }
+
+  .footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .footer-base {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const motion = document.documentElement.classList.contains('motion');
+
+  if (motion) {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    initStory();
+    initReveals();
+  }
+
+  function initStory() {
+    const stage = document.querySelector<HTMLElement>('[data-stage]');
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-canvas]');
+    const poster = stage?.querySelector<HTMLImageElement>('.poster');
+    const ctx = canvas?.getContext('2d');
+    if (!stage || !canvas || !ctx) return;
+
+    const count = Number(canvas.dataset.count);
+    const last = count - 1;
+    // Phones get the 720-wide frames; everything else the 1280-wide ones.
+    const size = window.innerWidth < 768 ? 'sm' : 'lg';
+    const url = (i: number) => `${canvas.dataset.frames}/${size}/${String(i).padStart(3, '0')}.webp`;
+
+    // Frames load in order, a few at a time; the canvas shows the nearest one already in.
+    const frames: (HTMLImageElement | null)[] = new Array(count).fill(null);
+    const load = (i: number) =>
+      new Promise<void>((resolve) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          frames[i] = img;
+          if (Math.abs(i - current) < 3 || i === 0) render();
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = url(i);
+      });
+
+    let next = 1;
+    const worker = async () => {
+      while (next < count) await load(next++);
+    };
+    load(0).then(() => {
+      for (let k = 0; k < 6; k++) worker();
+    });
+
+    // Portrait screens: scale so the frame fills 60% of the height, centred at 40%.
+    // Wide screens: cover a box 116% of the stage, anchored left, with the picture
+    // aligned at 25% so the subject sits right of centre. Both match the .poster rules.
+    const PORTRAIT_HEIGHT = 0.6;
+    const PORTRAIT_CENTER = 0.4;
+    const WIDE_MIN = 900;
+    const WIDE_BOX = 1.16;
+    const WIDE_ALIGN = 0.25;
+    let current = 0;
+    let drawn = -1;
+    let w = 0;
+    let h = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = stage.clientWidth;
+      h = stage.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingQuality = 'high';
+      drawn = -1;
+      render();
+    };
+
+    const nearest = (i: number) => {
+      for (let d = 0; d < count; d++) {
+        if (frames[i - d]) return frames[i - d];
+        if (frames[i + d]) return frames[i + d];
+      }
+      return null;
+    };
+
+    function render() {
+      const img = nearest(current);
+      if (!img || !w) return;
+      const key = frames.indexOf(img);
+      if (key === drawn) return;
+      drawn = key;
+
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      let x: number, y: number, dw: number, dh: number;
+      if (w / h <= 0.9) {
+        const scale = Math.max(w / iw, (h * PORTRAIT_HEIGHT) / ih);
+        dw = iw * scale;
+        dh = ih * scale;
+        x = (w - dw) / 2;
+        y = h * PORTRAIT_CENTER - dh / 2;
+      } else {
+        const wide = w >= WIDE_MIN;
+        const bw = wide ? w * WIDE_BOX : w;
+        const bh = wide ? h * WIDE_BOX : h;
+        const scale = Math.max(bw / iw, bh / ih);
+        dw = iw * scale;
+        dh = ih * scale;
+        x = (bw - dw) * (wide ? WIDE_ALIGN : 0.5);
+        y = (h - dh) / 2;
+      }
+      ctx.fillStyle = '#0a0f0c';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, x, y, dw, dh);
+      if (poster) poster.style.visibility = 'hidden';
+    }
+
+    resize();
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 100);
+    });
+
+    // The timeline runs in "beats". Each stretch of footage gets as many beats as
+    // its stage needs, so the words have time on screen while the frames keep moving.
+    const sec = (t: number) => (t / 16) * last; // video second -> frame index
+    const segments: [number, number][] = [
+      // [until video second, beats]
+      [1.6, 1.4], // cherry, whole
+      [3.5, 0.8], // cherry bursts
+      [6, 1.0], // green beans
+      [10, 1.4], // roasting
+      [12, 0.6], // beans fall
+      [16, 1.2], // espresso pour
+    ];
+
+    const state = { frame: 0 };
+    const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    let at = 0;
+    for (const [until, beats] of segments) {
+      tl.to(state, { frame: sec(until), duration: beats, onUpdate: () => setFrame(state.frame) }, at);
+      at += beats;
+    }
+    tl.to({}, { duration: 0.4 }); // hold on the cup
+
+    function setFrame(f: number) {
+      const i = Math.min(last, Math.max(0, Math.round(f)));
+      if (i === current) return;
+      current = i;
+      render();
+    }
+
+    const hero = stage.querySelector('[data-hero]');
+    const top = stage.querySelector('.top');
+    tl.to([hero, top], { autoAlpha: 0, y: -40, duration: 0.3 }, 0.15);
+
+    // [stage id, fade in at, fade out at] in beats; the last panel stays.
+    const windows: [string, number, number | null][] = [
+      ['cherry', 0.45, 1.3],
+      ['bean', 2.0, 3.05],
+      ['roast', 3.3, 4.45],
+      ['cup', 5.3, null],
+    ];
+    for (const [id, inAt, outAt] of windows) {
+      const panel = stage.querySelector(`[data-panel="${id}"] .copy`);
+      const wrap = stage.querySelector<HTMLElement>(`[data-panel="${id}"]`);
+      if (!panel || !wrap) continue;
+      gsap.set(wrap, { visibility: 'visible' });
+      gsap.set(panel, { autoAlpha: 0, y: 50 });
+      tl.to(panel, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out' }, inAt);
+      if (outAt !== null) tl.to(panel, { autoAlpha: 0, y: -50, duration: 0.25, ease: 'power2.in' }, outAt);
+    }
+
+    const bar = stage.querySelector<HTMLElement>('[data-bar]');
+    const steps = [...stage.querySelectorAll<HTMLElement>('[data-step]')];
+    const stepStarts = [0, 1.4 + 0.6, 3.2, 5.2]; // beats where each stage begins
+
+    ScrollTrigger.create({
+      animation: tl,
+      trigger: stage,
+      start: 'top top',
+      end: () => `+=${window.innerHeight * 5.5}`,
+      pin: true,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        if (bar) bar.style.transform = `scaleX(${self.progress})`;
+        const t = tl.time();
+        let active = 0;
+        stepStarts.forEach((s, i) => {
+          if (t >= s) active = i;
+        });
+        steps.forEach((el, i) => el.classList.toggle('on', i <= active));
+      },
+    });
+    steps[0]?.classList.add('on');
+  }
+
+  function initReveals() {
+    gsap.utils.toArray<HTMLElement>('[data-rise]').forEach((el) => {
+      gsap.from(el, {
+        autoAlpha: 0,
+        y: 36,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const n = { v: 0 };
+      el.textContent = '0';
+      gsap.to(n, {
+        v: target,
+        duration: 1.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        onUpdate: () => (el.textContent = Math.round(n.v).toLocaleString('en-US')),
+      });
+    });
+
+    document.querySelectorAll<SVGPathElement>('[data-draw]').forEach((path, i) => {
+      // pathLength="1" on the path, so the dash is the whole line whatever the scale.
+      gsap.fromTo(
+        path,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          duration: 2.4,
+          delay: i * 0.25,
+          ease: 'power2.inOut',
+          scrollTrigger: { trigger: path, start: 'top 85%', once: true },
+        },
+      );
+    });
+  }
+</script>
