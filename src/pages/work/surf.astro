@@ -532,7 +532,7 @@ const menu = [
     align-items: center;
     gap: 0.6rem;
     padding-left: clamp(0rem, 4vw, 3rem);
-    color: #9aa1a3;
+    color: #656e70;
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.06em;
@@ -630,7 +630,7 @@ const menu = [
 
   .side-label {
     margin-bottom: 0.5rem;
-    color: #8f9a9c;
+    color: #656e70;
   }
 
   .side ul {
@@ -842,8 +842,13 @@ const menu = [
   }
 
   .card li::before {
-    content: '— ';
-    color: var(--red);
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 2px;
+    margin-right: 0.5em;
+    vertical-align: 0.3em;
+    background: var(--red);
   }
 
   .price {
@@ -890,7 +895,9 @@ const menu = [
 
   /* report */
 
+  /* The school red is 4.0:1 on sky; a deeper red keeps the small labels at AA. */
   .report {
+    --red: #b5302a;
     background: var(--sky);
   }
 
@@ -1698,7 +1705,7 @@ const menu = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .board div:nth-child(3) {
+    .board div + div:nth-child(3) {
       padding-left: 0;
       border-left: 0;
     }
@@ -1725,6 +1732,32 @@ const menu = [
       grid-column: 1 / -1;
       justify-content: space-between;
       min-height: 3.25rem;
+    }
+  }
+
+  /* The map scales with its column; on a phone its 10-13 unit labels would land at 7-9px. */
+  @media (max-width: 36rem) {
+    .map text,
+    .map .sea.small,
+    .map .poi,
+    .map .north text {
+      font-size: 16px;
+    }
+
+    /* At this size the two sea labels would nearly touch. */
+    .map .sea:not(.small) {
+      transform: translateX(-18px);
+    }
+
+    .map .compass text,
+    .map .scale text,
+    .map .pin text {
+      font-size: 15.5px;
+    }
+
+    .map .school text {
+      font-size: 15.5px;
+      letter-spacing: 0.04em;
     }
   }
 </style>
