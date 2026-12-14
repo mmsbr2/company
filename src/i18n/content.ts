@@ -206,7 +206,7 @@ const en = {
     },
     label: 'Careers',
     title: 'Work with us',
-    intro: 'Cicak Studio is a small studio. We have no open roles right now, but we'd like to meet good designers and developers early, so we know who to call when a project needs more hands.',
+    intro: 'Cicak Studio is a small studio. We have no open roles right now, but we would like to meet good designers and developers early, so we know who to call when a project needs more hands.',
     heroAlt: 'Illustration of Cicak, the studio’s yellow gecko mascot, working at a small desk with a laptop, sketches and a plant.',
     openLabel: 'Open roles',
     open: 'None right now. When a role opens, it will be listed here with what it pays and how long it runs.',
