@@ -5,7 +5,7 @@
 #   scripts/kopi-frames.sh [video] [step]
 #
 # video  defaults to assets-src/kopi/kopi.mp4 (swap in an upscale later)
-# step   keep every Nth frame, default 3 (384 frames -> 128)
+# step   keep every Nth frame, default 2 (384 frames -> 192)
 #
 # Writes public/work/kopi/frames/lg/NNN.webp (1280 wide) and
 # public/work/kopi/frames/sm/NNN.webp (720 wide), numbered from 000.
@@ -14,7 +14,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 VIDEO="${1:-assets-src/kopi/kopi.mp4}"
-STEP="${2:-3}"
+STEP="${2:-2}"
 OUT=public/work/kopi/frames
 QUALITY=70
 

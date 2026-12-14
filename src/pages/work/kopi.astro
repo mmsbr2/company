@@ -6,7 +6,9 @@ import { path } from '../../data/site';
 
 // The scroll story scrubs a WebP frame sequence cut from one macro shot
 // (scripts/kopi-frames.sh). FRAME_COUNT must match what the script wrote.
-const FRAME_COUNT = 128;
+const FRAME_COUNT = 192;
+// Frame index at a given second of the 16-second source video.
+const at = (sec: number) => Math.round((sec / 16) * (FRAME_COUNT - 1));
 const frameDir = path('/work/kopi/frames');
 const frame = (i: number, size: 'lg' | 'sm' = 'lg') => `${frameDir}/${size}/${String(i).padStart(3, '0')}.webp`;
 const srcset = (i: number) => `${frame(i, 'sm')} 720w, ${frame(i, 'lg')} 1280w`;
@@ -18,7 +20,7 @@ const stages: Stage[] = [
     label: 'The cherry',
     title: 'Picked ripe at 1,500 m.',
     text: 'Only the deep-red cherries, by hand. Each tree on the slope gets picked three or four times a season.',
-    still: 6,
+    still: at(0.75),
     side: 'left',
   },
   {
@@ -26,7 +28,7 @@ const stages: Stage[] = [
     label: 'The bean',
     title: 'Washed clean.',
     text: 'Pulped the same day, fermented 36 hours in spring water, then dried three weeks on raised beds.',
-    still: 36,
+    still: at(4.5),
     side: 'right', // only used by the reduced-motion layout
   },
   {
@@ -35,7 +37,7 @@ const stages: Stage[] = [
     title: 'A medium roast.',
     text: 'Small batches, roasted in Kintamani two days before they ship.',
     notes: ['Orange zest', 'Palm sugar', 'Cacao'],
-    still: 70,
+    still: at(8.8),
     side: 'left',
   },
   {
@@ -85,7 +87,7 @@ const coffees: Coffee[] = [
     roast: 1,
     roastLabel: 'Light',
     brew: 'V60, Chemex, AeroPress',
-    still: 58,
+    still: at(7.3),
     pos: '50% 50%',
   },
   {
@@ -96,7 +98,7 @@ const coffees: Coffee[] = [
     roast: 3,
     roastLabel: 'Medium-dark',
     brew: 'Over ice, or with milk',
-    still: 92,
+    still: at(11.6),
     pos: '50% 70%',
   },
 ];
@@ -611,6 +613,19 @@ const coffees: Coffee[] = [
 
   :global(.motion) .canvas {
     display: block;
+  }
+
+  /* On wide screens a soft shade on the left keeps the stage copy readable
+     wherever the footage drifts under it. */
+  @media (min-aspect-ratio: 9/10) {
+    :global(.motion) .stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgb(10 15 12 / 0.82) 0%, rgb(10 15 12 / 0.55) 30%, rgb(10 15 12 / 0) 55%);
+      pointer-events: none;
+    }
   }
 
   :global(.motion) .still {
@@ -1165,14 +1180,26 @@ const coffees: Coffee[] = [
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
 
   const motion = document.documentElement.classList.contains('motion');
 
   if (motion) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
+    initSmoothScroll();
     initStory();
     initReveals();
+  }
+
+  // Wheel and trackpad scrolling eased by Lenis and driven by GSAP's ticker, so the
+  // scrubbed footage glides instead of jumping a notch at a time. Touch scrolling
+  // stays native.
+  function initSmoothScroll() {
+    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
   }
 
   function initStory() {
@@ -1196,7 +1223,10 @@ const coffees: Coffee[] = [
         img.decoding = 'async';
         img.onload = () => {
           frames[i] = img;
-          if (Math.abs(i - current) < 3 || i === 0) render();
+          if (Math.abs(i - current) < 3 || i === 0) {
+            drawn = -1;
+            render();
+          }
           resolve();
         };
         img.onerror = () => resolve();
@@ -1219,7 +1249,7 @@ const coffees: Coffee[] = [
     const WIDE_MIN = 900;
     const WIDE_BOX = 1.16;
     const WIDE_ALIGN = 0.25;
-    let current = 0;
+    let current = 0; // fractional frame position
     let drawn = -1;
     let w = 0;
     let h = 0;
@@ -1244,13 +1274,32 @@ const coffees: Coffee[] = [
       return null;
     };
 
+    // Draws the frame under the scroll position and blends in the next one by the
+    // fraction between them, so motion stays fluid between the sampled frames.
     function render() {
-      const img = nearest(current);
-      if (!img || !w) return;
-      const key = frames.indexOf(img);
+      if (!w) return;
+      const i0 = Math.floor(current);
+      const t = current - i0;
+      const a = nearest(i0);
+      if (!a) return;
+      const b = t > 0.01 ? frames[Math.min(last, i0 + 1)] : null;
+      const key = Math.round(current * 100);
       if (key === drawn) return;
       drawn = key;
 
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#0a0f0c';
+      ctx.fillRect(0, 0, w, h);
+      draw(a);
+      if (b && b !== a) {
+        ctx.globalAlpha = t;
+        draw(b);
+        ctx.globalAlpha = 1;
+      }
+      if (poster) poster.style.visibility = 'hidden';
+    }
+
+    function draw(img: HTMLImageElement) {
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
       let x: number, y: number, dw: number, dh: number;
@@ -1270,10 +1319,7 @@ const coffees: Coffee[] = [
         x = (bw - dw) * (wide ? WIDE_ALIGN : 0.5);
         y = (h - dh) / 2;
       }
-      ctx.fillStyle = '#0a0f0c';
-      ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, x, y, dw, dh);
-      if (poster) poster.style.visibility = 'hidden';
     }
 
     resize();
@@ -1306,9 +1352,7 @@ const coffees: Coffee[] = [
     tl.to({}, { duration: 0.4 }); // hold on the cup
 
     function setFrame(f: number) {
-      const i = Math.min(last, Math.max(0, Math.round(f)));
-      if (i === current) return;
-      current = i;
+      current = Math.min(last, Math.max(0, f));
       render();
     }
 
@@ -1343,19 +1387,21 @@ const coffees: Coffee[] = [
       start: 'top top',
       end: () => `+=${window.innerHeight * 5.5}`,
       pin: true,
-      scrub: 0.6,
+      scrub: 1,
       invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        if (bar) bar.style.transform = `scaleX(${self.progress})`;
+    });
+    steps[0]?.classList.add('on');
+
+    // Bar and stage labels follow the eased timeline, so they stay in step with the frames.
+    tl.eventCallback('onUpdate', () => {
+        if (bar) bar.style.transform = `scaleX(${tl.progress()})`;
         const t = tl.time();
         let active = 0;
         stepStarts.forEach((s, i) => {
           if (t >= s) active = i;
         });
         steps.forEach((el, i) => el.classList.toggle('on', i <= active));
-      },
     });
-    steps[0]?.classList.add('on');
   }
 
   function initReveals() {
