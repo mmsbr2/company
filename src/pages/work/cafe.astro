@@ -856,13 +856,9 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
   }
 
   /* Story */
-  /* A short story on blue: give it most of a screen, text centred. */
+  /* A short story on blue: a band sized to its paragraph, text centred. */
   .story {
-    display: grid;
-    align-content: center;
-    min-height: 85vh;
-    min-height: 85svh;
-    padding: clamp(5rem, 12vh, 9rem) var(--gutter);
+    padding: clamp(4rem, 9vw, 7rem) var(--gutter);
     background: var(--blue);
     color: #fff;
   }
@@ -1410,10 +1406,6 @@ const ring = 'slow mornings · good coffee · sambal & sourdough · open daily f
   }
 
   @media (max-width: 56rem) {
-    .story {
-      min-height: 60svh;
-    }
-
     .reserve {
       min-height: 0;
     }
