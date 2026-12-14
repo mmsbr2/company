@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-12-14T01:37:05.711Z",
         "reason": "Sample client sites under src/pages/work/ each carry their own type (villa/yoga use Albert Sans, cafe Raleway); DESIGN.md covers the Cicak Studio site only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "fraunces variable",
+        "files": [
+          "src/pages/work/lensa.astro"
+        ],
+        "createdAt": "2026-12-14T01:50:46.467Z",
+        "reason": "Sample client sites under src/pages/work/ each carry their own type (kopi already uses Fraunces); DESIGN.md covers the Cicak Studio site only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sf mono",
+        "files": [
+          "src/pages/work/lensa.astro"
+        ],
+        "createdAt": "2026-12-14T01:50:46.477Z",
+        "reason": "Sample client sites under src/pages/work/ each carry their own type (kopi already uses Fraunces); DESIGN.md covers the Cicak Studio site only"
       }
     ]
   }

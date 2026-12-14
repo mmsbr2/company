@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'id';
 
-export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
+export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah' | 'lensa';
 
 const en = {
   lang: 'en' as Lang,
@@ -126,7 +126,7 @@ const en = {
   workPage: {
     meta: {
       title: 'Work — Cicak Studio',
-      description: 'Websites designed and built by Cicak Studio in Bali: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
+      description: 'Websites designed and built by Cicak Studio in Bali: a villa rental, a surf school, a yoga studio, a café, a coffee roaster, a kindergarten and a photo diary.',
     },
     label: 'Work',
     title: 'Our work',
@@ -135,7 +135,7 @@ const en = {
   work: {
     label: 'Work',
     title: 'Selected work',
-    intro: 'Six websites we designed and built: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten. Open any of them; they run on any phone.',
+    intro: 'Seven websites we designed and built: a villa rental, a surf school, a yoga studio, a café, a coffee roaster, a kindergarten and a photo diary. Open any of them; they run on any phone.',
     tag: 'Website · design & build',
     open: 'Open the site',
     all: 'See all work',
@@ -171,6 +171,11 @@ const en = {
         name: 'Sekolah Kunang',
         kind: 'Kindergarten and primary school',
         text: 'Playful and bold: thick black outlines, hard shadows and a firefly yellow. Parents switch between age groups, follow a morning at school, see every fee on one page and book a visit on WhatsApp.',
+      },
+      lensa: {
+        name: 'Lensa',
+        kind: 'Photo diary',
+        text: 'An experiment in one endless zoom. Each photo, shot on a 2004 pocket camera, hides a detail; tap it and the camera dives in until that detail is the next photo. The sixth photo leads back to the first.',
       },
     } as Record<Sample, { name: string; kind: string; text: string }>,
   },
@@ -336,7 +341,7 @@ const id: Content = {
   workPage: {
     meta: {
       title: 'Karya — Cicak Studio',
-      description: 'Website yang didesain dan dibangun Cicak Studio di Bali: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
+      description: 'Website yang didesain dan dibangun Cicak Studio di Bali: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi, TK dan buku harian foto.',
     },
     label: 'Karya',
     title: 'Karya kami',
@@ -345,7 +350,7 @@ const id: Content = {
   work: {
     label: 'Karya',
     title: 'Karya pilihan',
-    intro: 'Enam website yang kami desain dan bangun: sewa villa, sekolah surf, studio yoga, kafe, roastery kopi dan TK. Buka salah satunya; semuanya berjalan di ponsel apa pun.',
+    intro: 'Tujuh website yang kami desain dan bangun: sewa villa, sekolah surf, studio yoga, kafe, roastery kopi, TK dan buku harian foto. Buka salah satunya; semuanya berjalan di ponsel apa pun.',
     tag: 'Website · desain & development',
     open: 'Buka situsnya',
     all: 'Lihat semua karya',
@@ -381,6 +386,11 @@ const id: Content = {
         name: 'Sekolah Kunang',
         kind: 'TK dan SD',
         text: 'Ceria dan berani: garis hitam tebal, bayangan tegas dan kuning kunang-kunang. Orang tua memilih kelompok usia, melihat satu pagi di sekolah, membaca semua biaya di satu halaman dan memesan kunjungan lewat WhatsApp.',
+      },
+      lensa: {
+        name: 'Lensa',
+        kind: 'Buku harian foto',
+        text: 'Eksperimen satu zoom tanpa akhir. Setiap foto, diambil dengan kamera saku tahun 2004, menyimpan satu detail; ketuk dan kamera masuk sampai detail itu menjadi foto berikutnya. Foto keenam kembali ke foto pertama.',
       },
     },
   },
