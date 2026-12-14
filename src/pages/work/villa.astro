@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '@fontsource-variable/albert-sans';
 import Demo from '../../layouts/Demo.astro';
 import { path } from '../../data/site';
@@ -68,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   title="Laras Villas"
   business="Laras Villas"
   description="Laras Villas, six private pool villas across Bali. Website designed and built by Cicak Studio."
-  themeColor="#efebe3"
+  themeColor="#f4f6f5"
 >
   <div class="lv">
     <header class="nav">
@@ -464,14 +462,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <style>
   .lv {
-    --ground: #efebe3;
-    --paper: #fbfaf7;
-    --ink: #1b1b19;
-    --muted: #6d6a62;
-    --soft: #a7a296;
-    --rule: #dcd6ca;
+    /* Cool white ground, near-black ink and one accent: the deep green of the
+       jungle and rice terraces around the villas. Text pairs all pass WCAG AA. */
+    --ground: #f4f6f5;
+    --paper: #ffffff;
+    --ink: #14181a;
+    --muted: #4b5650;
+    --rule: #d9e0dc;
+    --jungle: #1f5a3d;
+    --jungle-hi: #2a6e4c;
+    --forest: #0e1f17;
     --gutter: clamp(1.25rem, 4vw, 3.5rem);
-    --serif: 'Bodoni Moda Variable', 'Didot', Georgia, serif;
     /* One screen, one story: the sample bar (2.5rem) and the nav sit above the hero. */
     --chrome: 7.2rem;
     --sec-y: clamp(5rem, 12vh, 9rem);
@@ -491,10 +492,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   h1,
   h2 {
-    font-family: var(--serif);
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: -0.035em;
-    line-height: 1.02;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
@@ -507,11 +507,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-weight: 600;
   }
 
-  /* An accent word set in the display face's own italic. */
+  /* An accent word picked out in the jungle green. */
   .sw {
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    color: var(--jungle);
   }
 
   .center {
@@ -555,12 +553,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .pill.dark {
-    background: var(--ink);
+    background: var(--jungle);
     color: #fff;
   }
 
   .pill.dark:hover {
-    background: #3a3a36;
+    background: var(--jungle-hi);
   }
 
   .pill.light {
@@ -588,8 +586,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .round.dark {
-    border-color: var(--ink);
-    background: var(--ink);
+    border-color: var(--jungle);
+    background: var(--jungle);
     color: #fff;
   }
 
@@ -617,9 +615,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .logo {
     margin-right: auto;
-    font-family: var(--serif);
     font-size: 1.35rem;
-    font-weight: 500;
+    font-weight: 800;
     letter-spacing: 0.22em;
     text-decoration: none;
   }
@@ -757,9 +754,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .badge span {
-    font-family: var(--serif);
     font-size: clamp(2rem, 3.4vw, 2.75rem);
-    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.04em;
     line-height: 1;
   }
 
@@ -845,7 +842,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .statement span {
-    color: var(--soft);
+    color: var(--muted);
   }
 
   .track {
@@ -889,9 +886,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .acard h3 {
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    font-weight: 500;
+    font-size: 1.2rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 
@@ -1058,9 +1054,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .vbody h3 {
     grid-column: 1;
-    font-family: var(--serif);
-    font-size: 1.4rem;
-    font-weight: 500;
+    font-size: 1.3rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 
@@ -1085,8 +1080,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .vcard:hover .round.small {
-    border-color: var(--ink);
-    background: var(--ink);
+    border-color: var(--jungle);
+    background: var(--jungle);
     color: #fff;
   }
 
@@ -1100,7 +1095,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .rating span {
-    color: #c68a2c;
+    color: #9a6a12;
   }
 
   .rating small,
@@ -1111,9 +1106,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .price {
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    font-weight: 500;
+    font-size: 1.2rem;
+    font-weight: 700;
     text-align: right;
   }
 
@@ -1141,7 +1135,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgb(14 36 66 / 0.86), rgb(14 36 66 / 0.6) 45%, rgb(14 36 66 / 0.15) 80%);
+    background: linear-gradient(to bottom, rgb(14 31 23 / 0.88), rgb(14 31 23 / 0.62) 45%, rgb(14 31 23 / 0.15) 80%);
+  }
+
+  .travel .sw {
+    color: #8fd3a8;
   }
 
   .travel .center > p {
@@ -1167,14 +1165,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     flex-direction: column;
     justify-content: space-between;
     border: 1px solid rgb(255 255 255 / 0.28);
-    background: rgb(14 36 66 / 0.4);
+    background: rgb(14 31 23 / 0.45);
     backdrop-filter: blur(10px);
   }
 
   .stat strong {
-    font-family: var(--serif);
     font-size: clamp(2.5rem, 4vw, 3.25rem);
-    font-weight: 400;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     line-height: 1;
   }
 
@@ -1193,16 +1191,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: 1.6rem;
     margin-bottom: 1.5rem;
     fill: none;
-    stroke: #3d6b4f;
+    stroke: var(--jungle);
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .tcard h3 {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 700;
   }
 
   .tcard p {
@@ -1240,13 +1237,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .num {
-    font-family: var(--serif);
-    font-size: 1.35rem;
+    color: var(--jungle);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   .stitle {
-    font-family: var(--serif);
-    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-weight: 700;
     letter-spacing: -0.02em;
     transition: transform 0.3s ease;
   }
@@ -1323,7 +1322,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     margin-top: clamp(2rem, 5vw, 3rem);
     overflow: hidden;
     border-radius: 1.5rem;
-    background: #2b2f2a;
+    background: var(--forest);
   }
 
   .story {
@@ -1361,15 +1360,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: min(26rem, 100%);
     padding: 1.5rem;
     border-radius: 1.1rem;
-    background: rgb(251 250 247 / 0.94);
+    background: rgb(255 255 255 / 0.95);
     backdrop-filter: blur(8px);
   }
 
   .qcard blockquote {
     margin: 0;
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    line-height: 1.4;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
 
   .qcard figcaption,
@@ -1424,7 +1423,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding: 0.45rem 1rem 0.45rem 0.45rem;
     border: 0;
     border-radius: 999px;
-    background: rgb(251 250 247 / 0.55);
+    background: rgb(255 255 255 / 0.85);
     color: var(--muted);
     text-align: left;
     cursor: pointer;
@@ -1439,8 +1438,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* ---------- Footer ---------- */
   .footer {
     padding: clamp(3.5rem, 7vw, 5rem) var(--gutter) 1.5rem;
-    background: #121211;
-    color: #f2efe8;
+    background: var(--forest);
+    color: #eef3f0;
   }
 
   .footer a {
@@ -1464,7 +1463,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .fcols nav a,
   .fbottom a {
-    color: #a8a59d;
+    color: #a6b8ae;
     font-size: 0.875rem;
     transition: color 0.2s ease;
   }
@@ -1482,7 +1481,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .fbrand p:not(.logo) {
     max-width: 22rem;
     margin: 0.75rem 0 1.25rem;
-    color: #a8a59d;
+    color: #a6b8ae;
     font-size: 0.875rem;
   }
 
@@ -1496,7 +1495,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .news p,
   .reach p {
-    color: #a8a59d;
+    color: #a6b8ae;
     font-size: 0.875rem;
   }
 
@@ -1507,7 +1506,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     max-width: 24rem;
     margin-top: 1rem;
     padding: 0.3rem 0.3rem 0.3rem 1.1rem;
-    border: 1px solid #3a3a36;
+    border: 1px solid #3a5045;
     border-radius: 999px;
   }
 
@@ -1522,7 +1521,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .news-field input::placeholder {
-    color: #8a877f;
+    color: #8a9c92;
   }
 
   .news-field input:focus-visible {
@@ -1530,7 +1529,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .news-field:focus-within {
-    border-color: #f2efe8;
+    border-color: #eef3f0;
   }
 
   .reach {
@@ -1541,8 +1540,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .reach a {
     display: block;
     margin-bottom: 0.4rem;
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .wordmark {
@@ -1568,9 +1568,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .wordmark p {
     color: rgb(255 255 255 / 0.92);
-    font-family: var(--serif);
     font-size: clamp(4rem, 17vw, 15rem);
-    font-weight: 400;
+    font-weight: 800;
     letter-spacing: 0.08em;
     line-height: 1;
   }
@@ -1580,7 +1579,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     justify-content: space-between;
     gap: 1rem;
     margin-top: 1.25rem;
-    color: #8a877f;
+    color: #a6b8ae;
     font-size: 0.8125rem;
   }
 
