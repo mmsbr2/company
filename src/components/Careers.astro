@@ -49,15 +49,6 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
         </ul>
       </section>
 
-      <section class="block" aria-labelledby="how-title">
-        <h2 id="how-title" class="label">{c.howLabel}</h2>
-        <ul class="how">
-          {c.how.map((line) => (
-            <li><Icon name="check" />{line}</li>
-          ))}
-        </ul>
-      </section>
-
       <section class="block apply" aria-labelledby="apply-title">
         <h2 id="apply-title" class="label">{c.applyLabel}</h2>
         <p class="apply-text">{c.apply}</p>
@@ -217,27 +208,6 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(c.emailSubject
   .who p {
     margin-top: 0.5rem;
     color: var(--ink-soft);
-  }
-
-  .how {
-    display: grid;
-    gap: 1rem;
-    max-width: 40rem;
-  }
-
-  .how li {
-    display: grid;
-    grid-template-columns: 1.25rem 1fr;
-    gap: 0.75rem;
-    font-size: 1.0625rem;
-    color: var(--ink-soft);
-  }
-
-  .how :global(svg) {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: 0.15em;
-    color: var(--kunyit);
   }
 
   .apply {
