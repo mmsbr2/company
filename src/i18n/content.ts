@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'id';
 
-export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi';
+export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
 
 const en = {
   lang: 'en' as Lang,
@@ -126,7 +126,7 @@ const en = {
   workPage: {
     meta: {
       title: 'Work — Cicak Studio',
-      description: 'Websites designed and built by Cicak Studio in Bali: a villa rental, a surf school, a yoga studio, a café and a coffee roaster.',
+      description: 'Websites designed and built by Cicak Studio in Bali: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
     },
     label: 'Work',
     title: 'Our work',
@@ -135,7 +135,7 @@ const en = {
   work: {
     label: 'Work',
     title: 'Selected work',
-    intro: 'Five websites we designed and built: a villa rental, a surf school, a yoga studio, a café and a coffee roaster. Open any of them; they run on any phone.',
+    intro: 'Six websites we designed and built: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten. Open any of them; they run on any phone.',
     tag: 'Website · design & build',
     open: 'Open the site',
     all: 'See all work',
@@ -166,6 +166,11 @@ const en = {
         name: 'Lereng Coffee',
         kind: 'Specialty coffee roaster',
         text: 'A dark, cinematic product page. Scrolling plays a single coffee cherry through to the finished espresso, frame by frame, with the story of each stage alongside. Then the Kintamani farm, three coffees and their tasting notes.',
+      },
+      sekolah: {
+        name: 'Sekolah Kunang',
+        kind: 'Kindergarten and primary school',
+        text: 'Playful and bold: thick black outlines, hard shadows and a firefly yellow. Parents switch between age groups, follow a morning at school, see every fee on one page and book a visit on WhatsApp.',
       },
     } as Record<Sample, { name: string; kind: string; text: string }>,
   },
@@ -331,7 +336,7 @@ const id: Content = {
   workPage: {
     meta: {
       title: 'Karya — Cicak Studio',
-      description: 'Website yang didesain dan dibangun Cicak Studio di Bali: sewa vila, sekolah surf, studio yoga, kafe dan roastery kopi.',
+      description: 'Website yang didesain dan dibangun Cicak Studio di Bali: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
     },
     label: 'Karya',
     title: 'Karya kami',
@@ -340,7 +345,7 @@ const id: Content = {
   work: {
     label: 'Karya',
     title: 'Karya pilihan',
-    intro: 'Lima website yang kami desain dan bangun: sewa villa, sekolah surf, studio yoga, kafe dan roastery kopi. Buka salah satunya; semuanya berjalan di ponsel apa pun.',
+    intro: 'Enam website yang kami desain dan bangun: sewa villa, sekolah surf, studio yoga, kafe, roastery kopi dan TK. Buka salah satunya; semuanya berjalan di ponsel apa pun.',
     tag: 'Website · desain & development',
     open: 'Buka situsnya',
     all: 'Lihat semua karya',
@@ -371,6 +376,11 @@ const id: Content = {
         name: 'Lereng Coffee',
         kind: 'Roastery kopi spesialti',
         text: 'Halaman produk yang gelap dan sinematik. Saat digulir, satu buah kopi berubah menjadi espresso, bingkai demi bingkai, dengan cerita tiap tahap di sampingnya. Lalu kebun di Kintamani, tiga kopi dan catatan rasanya.',
+      },
+      sekolah: {
+        name: 'Sekolah Kunang',
+        kind: 'TK dan SD',
+        text: 'Ceria dan berani: garis hitam tebal, bayangan tegas dan kuning kunang-kunang. Orang tua memilih kelompok usia, melihat satu pagi di sekolah, membaca semua biaya di satu halaman dan memesan kunjungan lewat WhatsApp.',
       },
     },
   },
