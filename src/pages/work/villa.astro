@@ -21,20 +21,20 @@ const villas = [
 
 const approach = [
   { img: 'a-flex', alt: 'A calm white bedroom with a glass door', title: 'Flexible dates', text: 'Move your stay for free up to 14 days before you arrive. Plans change; your booking should too.' },
-  { img: 'a-confidence', alt: 'A woman reading in a chair in the afternoon sun', title: 'Stay with confidence', text: 'We inspect every villa each month, so what you see in the photos is what you walk into.', feature: true },
-  { img: 'a-care', alt: 'A floating breakfast tray in an infinity pool facing Mount Agung', title: 'Curated with care', text: 'Breakfast, airport pickup and a local host are part of every stay, not extras at checkout.' },
+  { img: 'a-confidence', alt: 'A woman reading in a chair in the afternoon sun', title: 'Checked every month', text: 'We inspect every villa each month, so what you see in the photos is what you walk into.', feature: true },
+  { img: 'a-care', alt: 'A floating breakfast tray in an infinity pool facing Mount Agung', title: 'Breakfast and pickup included', text: 'Breakfast, airport pickup and a local host are part of every stay, not extras at checkout.' },
   { img: 'a-hosts', alt: 'A Balinese host in a kebaya holding a basket of offerings', title: 'Hosts who live here', text: 'Your host grew up a few villages away and is on WhatsApp from the moment you land.', feature: true },
   { img: 'a-price', alt: 'A wooden bedroom opening onto a tropical garden', title: 'One honest price', text: 'Tax and service are in the nightly rate. Booking direct means no platform fees on top.' },
 ];
 
 const travel = [
   { kind: 'stat', value: '8,400+', label: 'nights hosted since 2016' },
-  { kind: 'card', icon: 'gate', title: 'Private by design', text: 'Every villa has its own pool, garden and gate. Nothing is shared with other guests.' },
+  { kind: 'card', icon: 'gate', title: 'Nothing shared', text: 'Every villa has its own pool, garden and gate. Nothing is shared with other guests.' },
   { kind: 'gap' },
-  { kind: 'card', icon: 'calendar', title: 'Plan on your terms', text: 'Early arrival, late checkout, a cot for the baby: tell us before you fly and it is ready.' },
-  { kind: 'card', icon: 'leaf', title: 'Your kind of quiet', text: 'Rice fields, jungle or the sound of the sea. Pick the Bali you want to wake up in.' },
+  { kind: 'card', icon: 'calendar', title: 'Ask before you fly', text: 'Early arrival, late checkout, a cot for the baby: tell us before you fly and it is ready.' },
+  { kind: 'card', icon: 'leaf', title: 'Rice fields, jungle or sea', text: 'Ubud has the rice fields, Munduk the jungle and Uluwatu the sea. Pick where you want to wake up.' },
   { kind: 'gap' },
-  { kind: 'card', icon: 'receipt', title: 'Travel with clarity', text: 'The price you see includes tax, breakfast and pickup. Nothing is added at checkout.' },
+  { kind: 'card', icon: 'receipt', title: 'Nothing added at checkout', text: 'The price you see includes tax, breakfast and airport pickup.' },
   { kind: 'stat', value: '4.9', label: 'average rating across 560 guest reviews' },
 ];
 
@@ -90,11 +90,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="hero" id="top" aria-labelledby="hero-title">
       <h1 id="hero-title">
-        <span class="sw">Find</span> a <span class="sw">Villa</span>
-        <span class="line">That Feels Like Your Own Bali</span>
+        Six pool villas in Bali,
+        <span class="line"><span class="sw">booked direct</span> with the hosts</span>
       </h1>
       <p class="lede">
-        Six private pool villas, from the rice fields of Ubud to the cliffs of Uluwatu. Each one is run by a local team who looks after you from the airport to checkout.
+        From the rice fields of Ubud to the cliffs above Uluwatu, each villa is run by a local team who looks after you from the airport to checkout.
       </p>
 
       <div class="hero-stage">
@@ -140,10 +140,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="approach" id="approach" aria-labelledby="approach-title">
       <div class="center">
-        <h2 id="approach-title">The <span class="sw">Laras</span> Approach</h2>
+        <h2 id="approach-title">What every stay includes</h2>
         <p class="statement">
-          Laras looks after six private villas across Bali, booked direct with the people who run them.
-          <span>No platform fees and no call centre: a local team, a fair price, and a villa that feels like yours for the week.</span>
+          We look after six villas across Bali and nothing else.
+          <span>You book with the team who runs them, so there are no platform fees and no call centre in between.</span>
         </p>
       </div>
 
@@ -175,8 +175,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="villas" id="villas" aria-labelledby="villas-title">
       <div class="split-head">
-        <h2 id="villas-title"><span class="sw">Discover</span> a Villa<br />You’ll Love Coming Back To</h2>
-        <p>Six villas in five corners of Bali, each with its own pool, cook and host. Prices are per night and include breakfast and airport pickup.</p>
+        <h2 id="villas-title">Six villas, from one<br />to four bedrooms</h2>
+        <p>From Munduk in the north to Uluwatu in the south, each with its own pool, cook and host. Prices are per night and include breakfast and airport pickup.</p>
       </div>
       <ul class="vgrid">
         {
@@ -215,8 +215,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <section class="travel" aria-labelledby="travel-title">
       <img class="travel-bg" src={pic('travel')} srcset={`${pic('travel-sm')} 1200w, ${pic('travel')} 2400w`} sizes="100vw" alt="" width="2400" height="1500" loading="lazy" />
       <div class="center">
-        <h2 id="travel-title"><span class="sw">Designed</span> Around the<br />Way You Travel</h2>
-        <p>Whether you come for a honeymoon, a family reunion or a month of remote work, the villa adapts to you, not the other way round.</p>
+        <h2 id="travel-title">Your dates, your pace</h2>
+        <p>Honeymoon, family reunion or a month of remote work: tell us what the trip is for and the team sets the villa up for it.</p>
       </div>
       <ul class="tgrid">
         {
@@ -243,7 +243,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
-      <h2 id="services-title"><span class="sw">Everything</span> You Need<br />for an Unhurried Week in Bali</h2>
+      <h2 id="services-title">What the team<br />takes care of</h2>
       <div class="acc">
         {
           services.map((s, i) => (
@@ -270,8 +270,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="stories" id="stories" aria-labelledby="stories-title">
       <div class="center">
-        <h2 id="stories-title"><span class="sw">Every</span> Stay Has<br />a Story to Tell</h2>
-        <p>A few words from guests who booked direct.</p>
+        <h2 id="stories-title">What guests wrote<br />after checking out</h2>
+        <p>Four guests, four villas, all booked direct.</p>
       </div>
       <div class="stage">
         {
@@ -507,7 +507,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-weight: 600;
   }
 
-  /* An accent word picked out in the jungle green. */
+  /* The one accent in the hero headline, in the jungle green. */
   .sw {
     color: var(--jungle);
   }
@@ -919,11 +919,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     position: absolute;
     inset: auto 0 0;
     padding: 4rem 1.25rem 1.25rem;
-    background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+    /* Held dark behind the text, so white stays above 4.5:1 on a bright photo. */
+    background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.6) 65%, transparent);
   }
 
   .acard.feature p {
-    color: rgb(255 255 255 / 0.85);
+    color: rgb(255 255 255 / 0.92);
   }
 
   .controls {
@@ -1138,10 +1139,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     background: linear-gradient(to bottom, rgb(14 31 23 / 0.88), rgb(14 31 23 / 0.62) 45%, rgb(14 31 23 / 0.15) 80%);
   }
 
-  .travel .sw {
-    color: #8fd3a8;
-  }
-
   .travel .center > p {
     color: rgb(255 255 255 / 0.82);
   }
@@ -1165,7 +1162,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     flex-direction: column;
     justify-content: space-between;
     border: 1px solid rgb(255 255 255 / 0.28);
-    background: rgb(14 31 23 / 0.45);
+    /* Dark enough for white text over any part of the photo, scrim or not. */
+    background: rgb(14 31 23 / 0.78);
     backdrop-filter: blur(10px);
   }
 
