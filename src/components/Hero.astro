@@ -64,8 +64,8 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
   </div>
 
   <div class="wrap fold hero-stage">
-    <figure class="stage" data-reveal>
-      <div class="browser main-shot">
+    <figure class="stage">
+      <div class="browser main-shot" data-reveal>
         <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img
           src={path('/home/surf-desktop.webp')}
@@ -75,30 +75,108 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
           fetchpriority="high"
         />
       </div>
-      <div class="phone ph-a">
+      <div class="phone ph-a" data-reveal>
         <img src={path('/home/cafe-phone.webp')} width="520" height="1072" alt={alt(w.phoneAlt, w.items.cafe.name)} />
       </div>
-      <div class="phone ph-b">
+      <div class="phone ph-b" data-reveal>
         <img src={path('/home/yoga-phone.webp')} width="520" height="1072" alt={alt(w.phoneAlt, w.items.yoga.name)} />
       </div>
-      <figcaption class="muted">{t.hero.caption}</figcaption>
+      <span class="peek" aria-hidden="true">
+        <img class="mascot" src={path('/mascot/peek.webp')} width="506" height="900" alt="" loading="lazy" decoding="async" />
+      </span>
+      <span class="bug" aria-hidden="true" data-reveal>
+        <img class="mascot m-wiggle" src={path('/mascot/bug.webp')} width="846" height="900" alt="" loading="lazy" decoding="async" />
+      </span>
+      <figcaption>{t.hero.caption}</figcaption>
     </figure>
   </div>
 </section>
 
 <style>
-  /* Screen one: title, intro and disciplines. Screen two: the showcase, sized so
-     the whole figure fits in one screen. On phones the showcase follows the intro
-     directly, as one long first screen. */
+  /* Screen one: title, intro and disciplines. Below it, the showcase: a stage sized
+     to fit one screen, its top edge one gap under the intro. A marigold slab starts
+     a third of the way down the browser and runs to Services, so the screens rise
+     out of it and the colour change marks the section break. */
+  .hero-top {
+    min-height: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-top {
+      padding-bottom: clamp(2.5rem, 6svh, 4rem);
+    }
+  }
+
+  .hero-stage {
+    --slab-tail: clamp(3rem, 9svh, 6rem);
+    min-height: 0;
+    padding-block: 0 var(--slab-tail);
+  }
+
   .stage {
+    /* The browser fills the stage's content box, so cqi measures it. */
+    --shot-h: calc(100cqi * 717 / 1200 + 1.75rem);
+    --seam: calc(var(--shot-h) / 3);
+    --after: 0px;
+    container-type: inline-size;
+    isolation: isolate;
     width: min(100%, calc((var(--screen) - 2 * var(--fold-pad) - 2rem) * 1.65));
     margin-inline: auto;
   }
 
-  @media (max-width: 47.99rem) {
-    .hero-stage {
-      min-height: 0;
-      padding-top: 0;
+  /* Full bleed: centred on the stage and as wide as the viewport (body clips the overflow). */
+  .stage::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: var(--seam);
+    bottom: calc(-1 * (var(--slab-tail) + var(--after)));
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    background: var(--kunyit);
+  }
+
+  .main-shot {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Cicak peeks out from behind the browser's left edge, cut off at the seam as if
+     clinging to the slab. Only the head and hand above the seam show. */
+  .peek {
+    --w: 10cqi;
+    --shown: calc(var(--w) * 900 / 506 * 0.57);
+    position: absolute;
+    top: calc(var(--seam) - var(--shown));
+    right: calc(91% - 1px);
+    width: var(--w);
+    height: var(--shown);
+    overflow: hidden;
+  }
+
+  .peek img {
+    width: 100%;
+  }
+
+  /* The bug Cicak is eyeing, perched on the browser's corner. */
+  .bug {
+    position: absolute;
+    z-index: 3;
+    top: -4.2cqi;
+    left: calc(9% - 0.8cqi);
+    width: 4.5cqi;
+  }
+
+  .bug img {
+    width: 100%;
+  }
+
+  /* Below desktop the phones fill the browser's side gaps, so Cicak and the bug sit out. */
+  @media (max-width: 63.99rem) {
+    .peek,
+    .bug {
+      display: none;
     }
   }
 
@@ -297,6 +375,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 
   .phone {
     position: absolute;
+    z-index: 2;
     width: 22%;
   }
 
@@ -317,6 +396,8 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     bottom: 0;
     text-align: center;
     font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
   }
 
   @media (min-width: 64rem) {
@@ -348,9 +429,11 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
       right: 6%;
       bottom: 0;
     }
-    /* The caption hangs under the phones; the bottom margin leaves room for its two lines. */
+    /* The caption hangs under the phones; the bottom margin leaves room for its two lines,
+       and the slab runs on through it. */
     .stage {
-      margin-bottom: 3.5rem;
+      --after: 3.5rem;
+      margin-bottom: var(--after);
     }
     figcaption {
       left: 0;
