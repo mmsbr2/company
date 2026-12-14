@@ -25,10 +25,10 @@ const week = days.map((_, d) =>
   }),
 );
 const steps = [
-  ['Diagnosis', 'A first conversation about your body, your sleep and what you came for.'],
-  ['Your own practice', 'A short sequence built for you, not copied from a video.'],
-  ['Small classes', 'Twelve mats at most, so the teacher sees every one of them.'],
-  ['After the class', 'Notes and a few minutes of practice to take home with you.'],
+  ['Come early', 'Ten minutes before class, tell the teacher about old injuries, how you slept and what you came for.'],
+  ['75 minutes', 'The teacher shapes the sequence around the people in the room that day.'],
+  ['Twelve mats at most', 'Small enough for the teacher to see, and adjust, every one of them.'],
+  ['Ginger tea after', 'Stay for a cup on the terrace and ask what you did not want to ask in class.'],
 ];
 // Unsplash License photos, cropped 4:5 and converted to grayscale.
 const teachers = [
@@ -88,8 +88,8 @@ const hours = [
 
     <section class="hero" id="top" aria-labelledby="yoga-title">
       <div class="aside aside-l">
-        <p class="label">for every body</p>
-        <p>Small classes and private sessions, shaped around your body and the way it feels today.</p>
+        <p class="label">beginners welcome</p>
+        <p>Four classes a day, twelve mats at most, and private sessions at the shala or your villa.</p>
       </div>
       <div class="aside aside-r">
         <p class="label">with Kai &amp; team</p>
@@ -112,7 +112,7 @@ const hours = [
 
     <section class="method" id="method" aria-labelledby="method-title">
       <p class="label">how it works</p>
-      <h2 id="method-title">A step-by-step way <br /><em>back to your own body</em></h2>
+      <h2 id="method-title">How a <em>first class</em> works</h2>
       <ol class="steps">
         {
           steps.map(([name, text], i) => (
@@ -134,7 +134,7 @@ const hours = [
     <section class="about" aria-labelledby="about-title">
       <div class="about-card">
         <p class="label">about the shala</p>
-        <h2 id="about-title"><em>Our way</em> towards balance <br />and quiet strength</h2>
+        <h2 id="about-title">Six mats on a terrace in <em>Penestanan</em></h2>
         <div class="about-grid">
           <div class="about-col">
             <p class="num">(01)</p>
@@ -144,8 +144,8 @@ const hours = [
             </p>
             <p class="num">(02)</p>
             <p>
-              Ten years on the terrace is a little bigger, but the idea is the same: slow down, breathe
-              properly and leave a little lighter than you came.
+              Ten years on the terrace holds twelve mats. Classes still start on time, still run at an easy
+              pace, and still end with tea.
             </p>
           </div>
           <img
@@ -159,9 +159,9 @@ const hours = [
           <div class="about-col">
             <p class="num">(today) <span aria-hidden="true">♡</span></p>
             <p>Four classes a day, small groups of twelve, and mats, blocks and ginger tea waiting for you.</p>
-            <h3>Ready to begin <em>this journey?</em></h3>
-            <p>Message us with a little about yourself and we will suggest the right first class.</p>
-            <a class="pill pill-dark" href="#" data-sample-action>Book a free consultation</a>
+            <h3>Not sure which class?</h3>
+            <p>Tell us on WhatsApp how often you practise and we will suggest one for your first visit.</p>
+            <a class="pill pill-dark" href="#" data-sample-action>Message us</a>
           </div>
         </div>
       </div>
@@ -178,8 +178,8 @@ const hours = [
     <section class="schedule" id="schedule" aria-labelledby="schedule-title">
       <div class="schedule-head">
         <div>
-          <p class="label">this week</p>
-          <h2 id="schedule-title">The <em>schedule</em></h2>
+          <p class="label">schedule</p>
+          <h2 id="schedule-title">This week's classes</h2>
         </div>
         <div class="days" role="tablist" aria-label="Day">
           {
@@ -224,7 +224,7 @@ const hours = [
 
     <section class="teachers" aria-labelledby="teachers-title">
       <p class="label">the teachers</p>
-      <h2 id="teachers-title">Four people, <em>one slow pace</em></h2>
+      <h2 id="teachers-title">Four teachers, forty-three years of practice</h2>
       <ul class="teacher-list">
         {
           teachers.map((t) => (
@@ -243,7 +243,7 @@ const hours = [
     <section class="prices" id="prices" aria-labelledby="prices-title">
       <div class="prices-head">
         <p class="label">prices</p>
-        <h2 id="prices-title">Feel <em>fully at home</em> <br />in your own body</h2>
+        <h2 id="prices-title">Mat, blocks and tea included</h2>
       </div>
       <img
         class="cut prices-figure"
@@ -271,7 +271,7 @@ const hours = [
               from IDR {p.price} {p.unit}
             </p>
             <a class:list={['pill', i === 0 ? 'pill-dark' : 'pill-line']} href="#" data-sample-action>
-              Book a free consultation
+              {i === 0 ? 'Book a class' : 'Book a private session'}
             </a>
           </article>
         ))
@@ -281,7 +281,7 @@ const hours = [
 
     <section class="journal" id="journal" aria-labelledby="journal-title">
       <p class="label">journal</p>
-      <h2 id="journal-title">Learn a little more about <br /><em>yourself and your body</em></h2>
+      <h2 id="journal-title">Notes from the shala</h2>
       <ul class="posts">
         {
           journal.map((j) => (
@@ -297,7 +297,7 @@ const hours = [
 
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <p class="label">visit</p>
-      <h2 id="visit-title">Find your <em>way here</em></h2>
+      <h2 id="visit-title">Getting here</h2>
       <p class="visit-lede">Jalan Penestanan, Ubud. A short walk up the steps from the Campuhan ridge.</p>
       <dl class="hours">
         {
