@@ -145,7 +145,7 @@ const en = {
       villa: {
         name: 'Laras Villas',
         kind: 'Private villa rentals',
-        text: 'Quiet luxury: Bodoni italics, big photos, villas from Ubud to Uluwatu, in two languages.',
+        text: 'Quiet luxury: bold, clear type, jungle green, big photos, villas from Ubud to Uluwatu, in two languages.',
       },
       surf: {
         name: 'Ombak',
@@ -355,7 +355,7 @@ const id: Content = {
       villa: {
         name: 'Laras Villas',
         kind: 'Sewa vila pribadi',
-        text: 'Tenang dan mewah: judul Bodoni miring, foto besar, vila dari Ubud sampai Uluwatu, dua bahasa.',
+        text: 'Tenang dan mewah: huruf tegas yang mudah dibaca, hijau hutan, foto besar, vila dari Ubud sampai Uluwatu, dua bahasa.',
       },
       surf: {
         name: 'Ombak',
