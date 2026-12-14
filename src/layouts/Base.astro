@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { t, page = 'home' } = Astro.props;
-const meta = page === 'work' ? t.workPage.meta : t.meta;
+const meta = page === 'work' ? t.workPage.meta : page === 'careers' ? t.careers.meta : t.meta;
 const site = Astro.site ?? new URL('http://localhost/');
 const enUrl = new URL(pageHref('en', page), site).href;
 const idUrl = new URL(pageHref('id', page), site).href;

@@ -18,9 +18,16 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export type Page = 'home' | 'work';
+export type Page = 'home' | 'work' | 'careers';
+
+// Slugs per language; the Indonesian careers page lives at /id/karir/.
+const slugs: Record<Page, Record<Lang, string>> = {
+  home: { en: '/', id: '/' },
+  work: { en: '/work/', id: '/work/' },
+  careers: { en: '/careers/', id: '/karir/' },
+};
 
 /** URL of one of the studio's own pages in the given language. */
 export function pageHref(lang: Lang, page: Page) {
-  return path((lang === 'en' ? '' : '/id') + (page === 'work' ? '/work/' : '/'));
+  return path((lang === 'en' ? '' : '/id') + slugs[page][lang]);
 }
