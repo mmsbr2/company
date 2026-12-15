@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { Content } from '../i18n/content';
-import { path, pageHref, whatsappLink } from '../data/site';
+import { path, pageHref, shotSrcset, whatsappLink } from '../data/site';
 
 interface Props {
   t: Content;
@@ -78,6 +78,8 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
         <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img
           src={path('/home/surf-desktop.webp')}
+          srcset={shotSrcset('surf', 'desktop')}
+          sizes="(max-width: 47.99rem) 92vw, 1100px"
           width="1200"
           height="717"
           alt={alt(w.desktopAlt, w.items.surf.name)}
@@ -85,10 +87,10 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
         />
       </div>
       <div class="phone ph-a" data-reveal>
-        <img src={path('/home/cafe-phone.webp')} width="520" height="1072" alt={alt(w.phoneAlt, w.items.cafe.name)} />
+        <img src={path('/home/cafe-phone.webp')} srcset={shotSrcset('cafe', 'phone')} sizes="(max-width: 47.99rem) 30vw, 300px" width="520" height="1072" alt={alt(w.phoneAlt, w.items.cafe.name)} />
       </div>
       <div class="phone ph-b" data-reveal>
-        <img src={path('/home/yoga-phone.webp')} width="520" height="1072" alt={alt(w.phoneAlt, w.items.yoga.name)} />
+        <img src={path('/home/yoga-phone.webp')} srcset={shotSrcset('yoga', 'phone')} sizes="(max-width: 47.99rem) 30vw, 300px" width="520" height="1072" alt={alt(w.phoneAlt, w.items.yoga.name)} />
       </div>
       <figcaption>{t.hero.caption}</figcaption>
     </figure>
@@ -534,30 +536,38 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
       if (!frame) frame = requestAnimationFrame(loop);
     };
 
-    build();
-    if (motion) {
-      start();
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting && !document.hidden;
-        if (visible) start();
-      }).observe(canvas);
-      document.addEventListener('visibilitychange', () => {
-        visible = !document.hidden;
-        if (visible) start();
-      });
-    } else {
-      draw(0);
-    }
-    requestAnimationFrame(() => canvas.classList.add('is-on'));
+    // Start once the page has loaded and the main thread is idle, so the field never
+    // competes with the first paint.
+    const boot = () => {
+      build();
+      if (motion) {
+        start();
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting && !document.hidden;
+          if (visible) start();
+        }).observe(canvas);
+        document.addEventListener('visibilitychange', () => {
+          visible = !document.hidden;
+          if (visible) start();
+        });
+      } else {
+        draw(0);
+      }
+      requestAnimationFrame(() => canvas.classList.add('is-on'));
 
-    let resizeTimer = 0;
-    new ResizeObserver(() => {
-      clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        build();
-        if (!motion) draw(0);
-      }, 150);
-    }).observe(canvas);
+      let resizeTimer = 0;
+      new ResizeObserver(() => {
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          build();
+          if (!motion) draw(0);
+        }, 150);
+      }).observe(canvas);
+    };
+    const idle = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 1200 }) : setTimeout(boot, 200);
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
 
     if (fine) {
       const hero = canvas.parentElement!;

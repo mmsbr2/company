@@ -14,6 +14,15 @@ export function path(p: string) {
   return import.meta.env.BASE_URL.replace(/\/$/, '') + p;
 }
 
+/**
+ * srcset for a sample-site screenshot in public/home. Each one also exists at a
+ * phone-friendly width (`-640` for desktop shots, `-260` for phone shots).
+ */
+export function shotSrcset(key: string, kind: 'desktop' | 'phone') {
+  const [small, full] = kind === 'desktop' ? [640, 1200] : [260, 520];
+  return `${path(`/home/${key}-${kind}-${small}.webp`)} ${small}w, ${path(`/home/${key}-${kind}.webp`)} ${full}w`;
+}
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
