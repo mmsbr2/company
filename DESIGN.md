@@ -1,5 +1,5 @@
 ---
-name: Cicak Studio
+name: MBC Studio
 description: Poster-scaled, honest design and development studio; one grey sheet, near-black ink, one turmeric accent.
 colors:
   ground: "#eeeeeb"
@@ -98,7 +98,7 @@ components:
     textColor: "{colors.ground-raised}"
 ---
 
-# Design System: Cicak Studio
+# Design System: MBC Studio
 
 ## Overview
 
@@ -106,7 +106,7 @@ components:
 
 One light grey sheet, rounded and inset from a near-black page, carries the whole story; a dark night ground closes it. Type does the shouting: Geist at heavy weight, tight tracking and sub-1 line height, set at poster scale and allowed to fill half a viewport. Everything else stays quiet so that a single turmeric accent (kunyit) can own whole fields rather than decorate edges.
 
-Density is low and rhythmic: generous section spacing, hairline rules dividing lists, and short notes set on the same row as a heading instead of labels above it. Depth is almost absent; the sheet edge, the dark close and the floating nav pill are the only layers. A giant, barely visible "cicak" watermark sits behind the opening and the close.
+Density is low and rhythmic: generous section spacing, hairline rules dividing lists, and short notes set on the same row as a heading instead of labels above it. Depth is almost absent; the sheet edge, the dark close and the floating nav pill are the only layers. A giant, barely visible "MBC STUDIO" wordmark sits behind the opening and the close.
 
 Form follows three registers: the sheet is softly rounded, interactive controls are full pills or circles, and content fields (the kunyit cards, photo tiles) are hard-cornered rectangles.
 
@@ -116,7 +116,7 @@ Form follows three registers: the sheet is softly rounded, interactive controls 
 - Heavy, tight Geist display at poster scale; regular Geist body.
 - Hairline rules and 2px ink top-rules structure content instead of boxes.
 - Pill and circle controls; square-cornered fields.
-- Giant faint "cicak" watermark behind the opening and the close.
+- Giant faint "MBC STUDIO" wordmark behind the opening and the close.
 
 ## Colors
 
@@ -213,7 +213,7 @@ The hero leaf card carries a punched binding hole: a circular mask cut through t
 Hairline-divided rows. Process rows: tabular step number, title, small text. FAQ rows use native details/summary with a plus icon that rotates 45deg when open.
 
 ### Watermark
-Giant 700-weight "cicak", -0.06em tracking, 0.75 line height, behind content: near-invisible ink on the sheet, night-raised on the close.
+Giant 700-weight "MBC STUDIO", -0.06em tracking, 0.75 line height, behind content: near-invisible ink on the sheet, night-raised on the close.
 
 ## Do's and Don'ts
 

@@ -5,11 +5,11 @@ export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
 const en = {
   lang: 'en' as Lang,
   meta: {
-    title: 'Cicak Studio · Design, websites, web apps and mobile apps',
+    title: 'MBC Studio · Design, websites, web apps and mobile apps',
     description:
-      'Cicak Studio is a design and development studio. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
+      'MBC Studio is a design and development studio. We design brands and interfaces, and build websites, web apps and iOS and Android apps.',
   },
-  waMessage: "Hi Cicak Studio, I'd like to talk about a project.",
+  waMessage: "Hi MBC Studio, I'd like to talk about a project.",
   skip: 'Skip to content',
   nav: {
     label: 'Main',
@@ -29,7 +29,7 @@ const en = {
     secondary: 'See our work',
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
-    caption: 'Ombak, Sekar and Rumah Napas, designed and built by Cicak.',
+    caption: 'Ombak, Sekar and Rumah Napas, designed and built by MBC Studio.',
     artAlt: 'Cicak, our yellow gecko mascot, waving hello.',
   },
   services: {
@@ -125,8 +125,8 @@ const en = {
   },
   workPage: {
     meta: {
-      title: 'Work · Cicak Studio',
-      description: 'Websites designed and built by Cicak Studio: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
+      title: 'Work · MBC Studio',
+      description: 'Websites designed and built by MBC Studio: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
     },
     label: 'Work',
     title: 'Our work',
@@ -201,12 +201,12 @@ const en = {
   },
   careers: {
     meta: {
-      title: 'Careers · Cicak Studio',
-      description: 'Work with Cicak Studio, a design and development studio. No open roles right now; designers and developers can send us their work.',
+      title: 'Careers · MBC Studio',
+      description: 'Work with MBC Studio, a design and development studio. No open roles right now; designers and developers can send us their work.',
     },
     label: 'Careers',
     title: 'Work with us',
-    intro: 'Cicak Studio is a small studio. We have no open roles right now, but we would like to meet good designers and developers early, so we know who to call when a project needs more hands.',
+    intro: 'MBC Studio is a small studio. We have no open roles right now, but we would like to meet good designers and developers early, so we know who to call when a project needs more hands.',
     heroAlt: 'Illustration of Cicak, the studio’s yellow gecko mascot, working at a small desk with a laptop, sketches and a plant.',
     openLabel: 'Open roles',
     open: 'None right now. When a role opens, it will be listed here with what it pays and how long it runs.',
@@ -219,8 +219,8 @@ const en = {
     ],
     applyLabel: 'How to get in touch',
     apply: 'Send a short message with a link to your work, what you do and where you are based. English or Bahasa Indonesia are both fine.',
-    emailSubject: 'Working with Cicak Studio',
-    waMessage: "Hi Cicak Studio, I'd like to work with you. Here is a link to my work:",
+    emailSubject: 'Working with MBC Studio',
+    waMessage: "Hi MBC Studio, I'd like to work with you. Here is a link to my work:",
   },
   contact: {
     label: 'Contact',
@@ -228,7 +228,7 @@ const en = {
     text: 'One message is enough: your business, what you need, and when. English or Indonesian.',
     wa: 'WhatsApp',
     email: 'Email',
-    place: 'Cicak Studio · Bali, Indonesia',
+    place: 'MBC Studio · Bali, Indonesia',
     top: 'Back to top',
   },
 };
@@ -238,11 +238,11 @@ export type Content = typeof en;
 const id: Content = {
   lang: 'id',
   meta: {
-    title: 'Cicak Studio · Desain, website, aplikasi web dan aplikasi mobile',
+    title: 'MBC Studio · Desain, website, aplikasi web dan aplikasi mobile',
     description:
-      'Cicak Studio adalah studio desain dan pengembangan. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
+      'MBC Studio adalah studio desain dan pengembangan. Kami mendesain brand dan antarmuka, serta membangun website, aplikasi web dan aplikasi iOS dan Android.',
   },
-  waMessage: 'Halo Cicak Studio, saya ingin membicarakan sebuah proyek.',
+  waMessage: 'Halo MBC Studio, saya ingin membicarakan sebuah proyek.',
   skip: 'Lewati ke konten',
   nav: {
     label: 'Utama',
@@ -262,7 +262,7 @@ const id: Content = {
     secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
-    caption: 'Ombak, Sekar dan Rumah Napas, didesain dan dibangun Cicak.',
+    caption: 'Ombak, Sekar dan Rumah Napas, didesain dan dibangun MBC Studio.',
     artAlt: 'Cicak, maskot cicak kuning kami, melambaikan tangan.',
   },
   services: {
@@ -358,8 +358,8 @@ const id: Content = {
   },
   workPage: {
     meta: {
-      title: 'Karya · Cicak Studio',
-      description: 'Website yang didesain dan dibangun Cicak Studio: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
+      title: 'Karya · MBC Studio',
+      description: 'Website yang didesain dan dibangun MBC Studio: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
     },
     label: 'Karya',
     title: 'Karya kami',
@@ -434,12 +434,12 @@ const id: Content = {
   },
   careers: {
     meta: {
-      title: 'Karir · Cicak Studio',
-      description: 'Bekerja bersama Cicak Studio, studio desain dan pengembangan. Belum ada lowongan saat ini; desainer dan developer bisa mengirim karyanya.',
+      title: 'Karir · MBC Studio',
+      description: 'Bekerja bersama MBC Studio, studio desain dan pengembangan. Belum ada lowongan saat ini; desainer dan developer bisa mengirim karyanya.',
     },
     label: 'Karir',
     title: 'Kerja bareng kami',
-    intro: 'Cicak Studio adalah studio kecil. Saat ini belum ada lowongan, tapi kami ingin kenal desainer dan developer yang bagus lebih awal, supaya tahu siapa yang dihubungi saat sebuah proyek butuh tambahan tangan.',
+    intro: 'MBC Studio adalah studio kecil. Saat ini belum ada lowongan, tapi kami ingin kenal desainer dan developer yang bagus lebih awal, supaya tahu siapa yang dihubungi saat sebuah proyek butuh tambahan tangan.',
     heroAlt: 'Ilustrasi Cicak, maskot cicak kuning studio kami, bekerja di meja kecil dengan laptop, sketsa dan tanaman.',
     openLabel: 'Lowongan',
     open: 'Belum ada saat ini. Kalau ada posisi terbuka, akan kami tulis di sini lengkap dengan bayaran dan lamanya.',
@@ -452,8 +452,8 @@ const id: Content = {
     ],
     applyLabel: 'Cara menghubungi kami',
     apply: 'Kirim pesan singkat berisi tautan karya Anda, bidang Anda dan domisili Anda. Boleh dalam Bahasa Indonesia atau Inggris.',
-    emailSubject: 'Ingin bekerja bersama Cicak Studio',
-    waMessage: 'Halo Cicak Studio, saya ingin bekerja bersama kalian. Ini tautan karya saya:',
+    emailSubject: 'Ingin bekerja bersama MBC Studio',
+    waMessage: 'Halo MBC Studio, saya ingin bekerja bersama kalian. Ini tautan karya saya:',
   },
   contact: {
     label: 'Kontak',
@@ -461,7 +461,7 @@ const id: Content = {
     text: 'Cukup satu pesan: bisnis Anda, apa yang dibutuhkan, dan kapan. Boleh bahasa Indonesia atau Inggris.',
     wa: 'WhatsApp',
     email: 'Email',
-    place: 'Cicak Studio · Bali, Indonesia',
+    place: 'MBC Studio · Bali, Indonesia',
     top: 'Kembali ke atas',
   },
 };
