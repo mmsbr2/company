@@ -97,7 +97,7 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
 
 <style>
   /* Screen one: title, intro and disciplines. Below it, the showcase: a stage sized
-     to fit one screen, its top edge one gap under the intro. A marigold slab starts
+     to fit one screen, its top edge one gap under the intro. A deep navy slab starts
      a third of the way down the browser and runs to Services, so the screens rise
      out of it and the colour change marks the section break. */
   .hero-top {
@@ -137,7 +137,7 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
     left: 50%;
     width: 100vw;
     translate: -50% 0;
-    background: var(--kunyit);
+    background: var(--night);
   }
 
   .main-shot {
@@ -345,7 +345,14 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
     text-align: center;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--ink);
+    color: var(--night-text);
+  }
+
+  /* On the navy slab the phones' dark frames need a hairline to hold their edge. */
+  .stage .phone {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 30px 60px -25px rgb(0 0 0 / 0.6);
   }
 
   @media (min-width: 64rem) {
