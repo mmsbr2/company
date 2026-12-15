@@ -2,7 +2,7 @@ import type { Lang } from '../i18n/content';
 
 // Business facts used by the home page and the sample-site banner.
 export const site = {
-  name: 'Cicak Studio',
+  name: 'MBC Studio',
   // International format without "+" or spaces, for wa.me links.
   whatsapp: '6289688996068',
   whatsappDisplay: '+62 896 8899 6068',

@@ -1,6 +1,7 @@
 ---
-// Cicak Studio mark: the gecko mascot's round head and two big eyes.
-// Drawn on a 32 grid so it stays readable at 16px. Decorative: the brand name sits beside it.
+// MBC Studio mark: a thick arch over a marigold dot, like something peeking over a wall.
+// Drawn on a 32 grid so it stays readable at 16px. The arch takes currentColor, so set
+// `color` on dark grounds. Decorative: the brand name sits beside it.
 interface Props {
   class?: string;
 }
@@ -8,10 +9,6 @@ const { class: className } = Astro.props;
 ---
 
 <svg class={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path d="M16 3.5C24.3 3.5 30 9.2 30 16.4c0 7-6 12.1-14 12.1S2 23.4 2 16.4C2 9.2 7.7 3.5 16 3.5Z" fill="#FFB300" stroke="#121211" stroke-width="2" />
-  <circle cx="10.2" cy="15.6" r="4.1" fill="#121211" />
-  <circle cx="21.8" cy="15.6" r="4.1" fill="#121211" />
-  <circle cx="9" cy="14.2" r="1.5" fill="#fff" />
-  <circle cx="20.6" cy="14.2" r="1.5" fill="#fff" />
-  <path d="M13.2 22.2q2.8 2 5.6 0" fill="none" stroke="#121211" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M5.57 23.25A11 11 0 1 1 26.43 23.25" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+  <circle cx="16" cy="19.75" r="6" fill="#FFB300" />
 </svg>

@@ -7,7 +7,7 @@ related_targets: []
 
 # Sample: Rumah Napas yoga (`/work/yoga/`)
 
-Scope: one fictional demo site for Cicak prospects. Mode: Persuade. Sample bar on every page; schedule and prices are demonstration data.
+Scope: one fictional demo site for MBC Studio prospects. Mode: Persuade. Sample bar on every page; schedule and prices are demonstration data.
 
 ## Direction contract
 

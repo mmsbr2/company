@@ -23,7 +23,7 @@ const links = [
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href={home}><LogoMark class="brand-mark" /><span class="word">Cicak<span class="dot" aria-hidden="true">.</span><span class="sr-only"> Studio</span></span></a>
+    <a class="brand" href={home}><LogoMark class="brand-mark" /><span class="word">MBC<span class="word-rest"> Studio</span></span></a>
     <nav aria-label={t.nav.label}>
       <ul>
         {links.map(([href, label, current]) => <li><a href={href} aria-current={current ? 'page' : undefined}>{label}</a></li>)}
@@ -65,11 +65,24 @@ const links = [
     font-size: 1.375rem;
     font-weight: 700;
     letter-spacing: -0.04em;
+    white-space: nowrap;
     text-decoration: none;
   }
 
-  .brand .dot {
-    color: var(--kunyit);
+  /* Phones have no room for the full name beside the CTA: show "MBC" and keep
+     " Studio" for screen readers. */
+  @media (max-width: 29.99rem) {
+    .nav-inner {
+      gap: 0.75rem;
+    }
+
+    .word-rest {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   .brand :global(.brand-mark) {
