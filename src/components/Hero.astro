@@ -92,7 +92,6 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
       <div class="phone ph-b" data-reveal>
         <img src={path('/home/yoga-phone.webp')} srcset={shotSrcset('yoga', 'phone')} sizes="(max-width: 47.99rem) 30vw, 300px" width="520" height="1072" alt={alt(w.phoneAlt, w.items.yoga.name)} />
       </div>
-      <figcaption>{t.hero.caption}</figcaption>
     </figure>
   </div>
 </section>
@@ -113,7 +112,7 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
   }
 
   .hero-stage {
-    --slab-tail: clamp(3rem, 9svh, 6rem);
+    --slab-tail: clamp(2.25rem, 7svh, 4.75rem);
     min-height: 0;
     padding-block: 0 var(--slab-tail);
   }
@@ -122,7 +121,6 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
     /* The browser fills the stage's content box, so cqi measures it. */
     --shot-h: calc(100cqi * 717 / 1200 + 1.75rem);
     --seam: calc(var(--shot-h) / 3);
-    --after: 0px;
     container-type: inline-size;
     isolation: isolate;
     width: min(100%, calc((var(--screen) - 2 * var(--fold-pad) - 2rem) * 1.65));
@@ -135,7 +133,7 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
     position: absolute;
     z-index: -1;
     top: var(--seam);
-    bottom: calc(-1 * (var(--slab-tail) + var(--after)));
+    bottom: calc(-1 * var(--slab-tail));
     left: 50%;
     width: 100vw;
     translate: -50% 0;
@@ -258,7 +256,7 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
   .intro {
     display: grid;
     gap: 2.5rem;
-    margin-top: clamp(2rem, 6svh, 4.5rem);
+    margin-top: clamp(1.5rem, 4.5svh, 3.5rem);
   }
 
   .lead {
@@ -339,16 +337,6 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
     bottom: 12%;
   }
 
-  figcaption {
-    position: absolute;
-    left: 25%;
-    right: 25%;
-    bottom: 0;
-    text-align: center;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--night-text);
-  }
 
   /* On the navy slab the phones' dark frames need a hairline to hold their edge. */
   .stage .phone {
@@ -385,20 +373,6 @@ const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
     .ph-b {
       right: 6%;
       bottom: 0;
-    }
-    /* The caption hangs under the phones; the bottom margin leaves room for its two lines,
-       and the slab runs on through it. */
-    .stage {
-      --after: 3.5rem;
-      margin-bottom: var(--after);
-    }
-    figcaption {
-      left: 0;
-      right: 0;
-      top: 100%;
-      bottom: auto;
-      margin-top: 1rem;
-      text-align: left;
     }
   }
 

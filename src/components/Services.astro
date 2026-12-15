@@ -321,10 +321,6 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
           </div>
         </div>
       </div>
-      <figcaption>
-        <span class="label">{c.label}</span>
-        <span class="muted">{c.text}</span>
-      </figcaption>
     </figure>
   </div>
 </section>
@@ -337,7 +333,7 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
   .row {
     display: grid;
     gap: 1rem 2.5rem;
-    padding: clamp(1.25rem, 3.2svh, 3rem) 0;
+    padding: clamp(1rem, 2.6svh, 2.4rem) 0;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -412,13 +408,6 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
     }
   }
 
-  figcaption {
-    display: grid;
-    gap: 0.35rem;
-    max-width: 44rem;
-    margin-top: 1rem;
-    font-size: 0.9375rem;
-  }
 
   .ico {
     flex: none;

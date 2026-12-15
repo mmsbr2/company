@@ -32,7 +32,6 @@ const en = {
     secondary: 'See our work',
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
-    caption: 'Ombak, Sekar and Rumah Napas, designed and built by MBC Studio.',
   },
   services: {
     label: 'Services',
@@ -65,8 +64,6 @@ const en = {
       },
     ],
     concept: {
-      label: 'App screens',
-      text: 'A booking back office for Laras Villas and a surf-report app for Ombak.',
       dash: {
         nav: ['Overview', 'Arrivals', 'Calendar', 'Villas', 'Guests', 'Requests'],
         user: 'Nadia Wirawan',
@@ -264,7 +261,6 @@ const id: Content = {
     secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
-    caption: 'Ombak, Sekar dan Rumah Napas, didesain dan dibangun MBC Studio.',
   },
   services: {
     label: 'Layanan',
@@ -297,8 +293,6 @@ const id: Content = {
       },
     ],
     concept: {
-      label: 'Layar aplikasi',
-      text: 'Back office booking untuk Laras Villas dan aplikasi laporan ombak untuk Ombak.',
       dash: {
         nav: ['Ringkasan', 'Kedatangan', 'Kalender', 'Vila', 'Tamu', 'Permintaan'],
         user: 'Nadia Wirawan',
