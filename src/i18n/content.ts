@@ -22,15 +22,18 @@ const en = {
     switchShort: 'ID',
   },
   hero: {
-    eyebrow: ['Design & development studio', 'English & Indonesian'],
-    title: ['Websites and apps', 'for your', 'business.'],
-    lead: 'From the first sketch to launch on the web, the App Store and Google Play.',
+    // {word} cycles through `words` on screen; the first word is the plain reading.
+    title: ['Websites and apps', 'for your', '{word}.'],
+    words: ['business', 'café', 'villa', 'surf school', 'yoga studio', 'roastery'],
+    lead: 'From the first sketch to launch on the web, the App Store and Google Play. In English and Indonesian.',
+    // Commitments from the Process section, repeated beside the first call to action.
+    promises: ['Written scope before work starts', 'A prototype you approve before we build', 'You own the code, domain and accounts'],
     primary: 'Chat on WhatsApp',
     secondary: 'See our work',
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
     caption: 'Ombak, Sekar and Rumah Napas, designed and built by MBC Studio.',
-      },
+  },
   services: {
     label: 'Services',
     title: 'What we do',
@@ -253,15 +256,16 @@ const id: Content = {
     switchShort: 'EN',
   },
   hero: {
-    eyebrow: ['Studio desain & pengembangan', 'Indonesia & Inggris'],
-    title: ['Website & aplikasi', 'untuk bisnis', 'Anda.'],
-    lead: 'Dari sketsa pertama sampai rilis di web, App Store dan Google Play.',
+    title: ['Website & aplikasi', 'untuk {word}', 'Anda.'],
+    words: ['bisnis', 'kafe', 'vila', 'sekolah', 'roastery'],
+    lead: 'Dari sketsa pertama sampai rilis di web, App Store dan Google Play. Dalam bahasa Indonesia dan Inggris.',
+    promises: ['Lingkup kerja tertulis sebelum mulai', 'Prototipe Anda setujui sebelum dibangun', 'Kode, domain dan akun milik Anda'],
     primary: 'Chat lewat WhatsApp',
     secondary: 'Lihat karya kami',
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
     caption: 'Ombak, Sekar dan Rumah Napas, didesain dan dibangun MBC Studio.',
-      },
+  },
   services: {
     label: 'Layanan',
     title: 'Yang kami kerjakan',

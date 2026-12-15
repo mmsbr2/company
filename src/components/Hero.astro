@@ -9,22 +9,37 @@ interface Props {
 const { t } = Astro.props;
 const w = t.work;
 const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
+const words = t.hero.words;
+// Screen readers and search engines get the plain sentence with the first word.
+const plainTitle = t.hero.title.join(' ').replace('{word}', words[0]);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap fold hero-top">
-    <p class="eyebrow label">
-      <span>{t.hero.eyebrow[0]}</span>
-      <span aria-hidden="true" class="dash"></span>
-      <span>{t.hero.eyebrow[1]}</span>
-    </p>
+    <canvas class="field" aria-hidden="true"></canvas>
 
     <h1 id="hero-title">
-      {t.hero.title.map((line, i) => (
-        <>
-          <span class="line"><span style={`--i:${i}`}>{line}</span></span>{' '}
-        </>
-      ))}
+      <span class="sr-only">{plainTitle}</span>
+      <span aria-hidden="true">
+        {t.hero.title.map((line, i) => {
+          const [before, after] = line.split('{word}');
+          return (
+            <>
+              <span class="line">
+                <span style={`--i:${i}`}>
+                  {after === undefined ? (
+                    line
+                  ) : (
+                    <>
+                      {before}<span class="word" data-words={JSON.stringify(words)}>{words[0]}</span><span class="caret"></span>{after}
+                    </>
+                  )}
+                </span>
+              </span>{' '}
+            </>
+          );
+        })}
+      </span>
     </h1>
 
     <div class="intro">
@@ -40,12 +55,17 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
             <Icon name="arrow-right" />
           </a>
         </div>
+        <ul class="promises">
+          {t.hero.promises.map((p) => (
+            <li><Icon name="check" />{p}</li>
+          ))}
+        </ul>
       </div>
       <div class="disc">
         <p class="label muted" id="disc-label">{t.hero.disciplinesLabel}</p>
         <ul aria-labelledby="disc-label">
-          {t.hero.disciplines.map((d, i) => (
-            <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{d}</li>
+          {t.hero.disciplines.map((d) => (
+            <li>{d}</li>
           ))}
         </ul>
       </div>
@@ -77,7 +97,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 
 <style>
   /* Screen one: title, intro and disciplines. Below it, the showcase: a stage sized
-     to fit one screen, its top edge one gap under the intro. A marigold slab starts
+     to fit one screen, its top edge one gap under the intro. A deep navy slab starts
      a third of the way down the browser and runs to Services, so the screens rise
      out of it and the colour change marks the section break. */
   .hero-top {
@@ -117,7 +137,7 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     left: 50%;
     width: 100vw;
     translate: -50% 0;
-    background: var(--kunyit);
+    background: var(--night);
   }
 
   .main-shot {
@@ -125,35 +145,63 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     z-index: 1;
   }
 
-  /* Screen one: eyebrow, headline and intro, centred in the fold. */
+  /* Screen one: headline and intro, centred in the fold. */
   .hero-top {
+    position: relative;
+    isolation: isolate;
     display: grid;
     align-content: center;
   }
 
-  .eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.9rem;
-    margin-bottom: clamp(1.25rem, 3.5svh, 2.5rem);
+  /* A field of small dashes behind screen one, full bleed. It flows on its own
+     and parts around the pointer. Strongest top right, where the headline
+     leaves room; it fades out toward the text and the showcase below. */
+  .field {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 100%;
+    translate: -50% 0;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(110% 85% at 78% 35%, #000 25%, transparent 80%);
+    mask-image: radial-gradient(110% 85% at 78% 35%, #000 25%, transparent 80%);
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-out);
   }
 
-  .dash {
-    width: 2rem;
-    height: 1px;
-    background: currentColor;
+  .field.is-on {
+    opacity: 1;
   }
 
-  @media (max-width: 40rem) {
-    .eyebrow {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
+  @media (max-width: 47.99rem) {
+    .field {
+      -webkit-mask-image: radial-gradient(130% 70% at 70% 20%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(130% 70% at 70% 20%, #000 20%, transparent 75%);
     }
-    .dash {
-      display: none;
-    }
+  }
+
+  /* The last word of the headline types itself out, one business after another. */
+  .caret {
+    display: none;
+  }
+
+  :global(.motion) .caret {
+    display: inline-block;
+    width: 0.07em;
+    height: 0.74em;
+    margin-left: 0.05em;
+    background: var(--kunyit);
+    animation: caret 1s steps(1) infinite;
+  }
+
+  :global(.motion) .caret.is-typing {
+    animation: none;
+  }
+
+  @keyframes caret {
+    50% { opacity: 0; }
   }
 
   h1 {
@@ -225,6 +273,33 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     margin-top: 2rem;
   }
 
+  /* What a client is promised before any money moves, right under the buttons. */
+  .promises {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .promises li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .promises :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--kunyit);
+    color: var(--ink);
+    stroke-width: 2.5;
+  }
+
   .disc ul {
     margin-top: 0.75rem;
     border-top: 1px solid var(--rule);
@@ -239,13 +314,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
     font-weight: 550;
     letter-spacing: -0.02em;
-  }
-
-  .n {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
   }
 
   .stage {
@@ -277,7 +345,14 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     text-align: center;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--ink);
+    color: var(--night-text);
+  }
+
+  /* On the navy slab the phones' dark frames need a hairline to hold their edge. */
+  .stage .phone {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 30px 60px -25px rgb(0 0 0 / 0.6);
   }
 
   @media (min-width: 64rem) {
@@ -333,3 +408,166 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     }
   }
 </style>
+
+<script>
+  const motion = document.documentElement.classList.contains('motion');
+
+  // Headline: delete the word, type the next one, hold, repeat.
+  const word = document.querySelector<HTMLElement>('.hero-top .word');
+  const caret = document.querySelector<HTMLElement>('.hero-top .caret');
+  if (motion && word && caret) {
+    const words: string[] = JSON.parse(word.dataset.words ?? '[]');
+    let index = 0;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const cycle = async () => {
+      await wait(2600);
+      while (true) {
+        caret.classList.add('is-typing');
+        for (let n = word.textContent!.length; n >= 0; n--) {
+          word.textContent = word.textContent!.slice(0, n);
+          await wait(40);
+        }
+        index = (index + 1) % words.length;
+        await wait(220);
+        for (const ch of words[index]) {
+          word.textContent += ch;
+          await wait(85);
+        }
+        caret.classList.remove('is-typing');
+        await wait(2400);
+      }
+    };
+    if (words.length > 1) cycle();
+  }
+
+  // Field: dashes sit on a loose grid, turn slowly with a drifting flow, and are
+  // pushed aside and swirled by the pointer, then spring home. Without a mouse a
+  // slow wandering point does the pushing, so phones get the motion too.
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero-top .field');
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    type Dash = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; a: number; len: number; gold: boolean };
+    let dashes: Dash[] = [];
+    let w = 0;
+    let h = 0;
+    let pointer: { x: number; y: number } | null = null;
+    let visible = true;
+    let frame = 0;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const build = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const gap = w < 768 ? 34 : 30;
+      dashes = [];
+      for (let y = gap / 2; y < h; y += gap) {
+        for (let x = gap / 2; x < w; x += gap) {
+          const hx = x + (Math.random() - 0.5) * gap * 0.7;
+          const hy = y + (Math.random() - 0.5) * gap * 0.7;
+          const gold = Math.random() < 0.14;
+          dashes.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0, a: 0, len: gold ? 11 : 8, gold });
+        }
+      }
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      // Where the push comes from: the pointer, or a slow figure-of-eight on the right.
+      const auto = { x: w * (0.72 + 0.18 * Math.sin(t * 0.00023)), y: h * (0.4 + 0.25 * Math.sin(t * 0.00041)) };
+      const src = pointer ?? auto;
+      const radius = pointer ? 190 : 140;
+      const strength = pointer ? 2.8 : 1.4;
+
+      const ink = new Path2D();
+      const gold = new Path2D();
+      for (const d of dashes) {
+        const flow = Math.sin(d.hx * 0.004 + t * 0.00035) * Math.cos(d.hy * 0.005 - t * 0.00025) * Math.PI;
+        let target = flow;
+        const dx = d.x - src.x;
+        const dy = d.y - src.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < radius && dist > 0.1) {
+          const f = (1 - dist / radius) ** 2 * strength;
+          d.vx += (dx / dist) * f - (dy / dist) * f * 0.6;
+          d.vy += (dy / dist) * f + (dx / dist) * f * 0.6;
+          target = Math.atan2(dx, -dy);
+        }
+        d.vx += (d.hx - d.x) * 0.018;
+        d.vy += (d.hy - d.y) * 0.018;
+        d.vx *= 0.86;
+        d.vy *= 0.86;
+        d.x += d.vx;
+        d.y += d.vy;
+        // Turn toward the target angle the short way round.
+        let turn = target - d.a;
+        turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+        d.a += turn * 0.08;
+
+        const cx = (Math.cos(d.a) * d.len) / 2;
+        const cy = (Math.sin(d.a) * d.len) / 2;
+        const p = d.gold ? gold : ink;
+        p.moveTo(d.x - cx, d.y - cy);
+        p.lineTo(d.x + cx, d.y + cy);
+      }
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = 'rgba(13, 20, 36, 0.3)';
+      ctx.stroke(ink);
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#FFB300';
+      ctx.stroke(gold);
+    };
+
+    const loop = (t: number) => {
+      draw(t);
+      frame = visible ? requestAnimationFrame(loop) : 0;
+    };
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(loop);
+    };
+
+    build();
+    if (motion) {
+      start();
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && !document.hidden;
+        if (visible) start();
+      }).observe(canvas);
+      document.addEventListener('visibilitychange', () => {
+        visible = !document.hidden;
+        if (visible) start();
+      });
+    } else {
+      draw(0);
+    }
+    requestAnimationFrame(() => canvas.classList.add('is-on'));
+
+    let resizeTimer = 0;
+    new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        build();
+        if (!motion) draw(0);
+      }, 150);
+    }).observe(canvas);
+
+    if (fine) {
+      const hero = canvas.parentElement!;
+      hero.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => {
+        pointer = null;
+      });
+    }
+  }
+</script>
