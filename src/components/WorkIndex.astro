@@ -25,7 +25,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
         <p class="label">{p.label}</p>
         <div class="title-row">
           <h1>{p.title}</h1>
-          <img class="mascot m-bob pointer" src={path('/mascot/point.webp')} width="900" height="898" alt="" aria-hidden="true" decoding="async" />
         </div>
         <p class="intro">{p.intro}</p>
       </header>
@@ -84,12 +83,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
     font-weight: 700;
     letter-spacing: -0.06em;
     line-height: 0.9;
-  }
-
-  /* Cicak points back at the title. */
-  .pointer {
-    width: clamp(4.5rem, 10vw, 9rem);
-    height: auto;
   }
 
   .intro {

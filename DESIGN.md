@@ -126,7 +126,7 @@ A near-monochrome warm-grey system with one saturated turmeric accent.
 - **Kunyit Turmeric** (`kunyit`): the only accent. Fills the tall hero leaf card, the process card, the primary pill button, the nav WhatsApp pill, site-type tags, the wordmark dot and text selection. Hover lightens to **Kunyit Light** (`kunyit-hover`). Text on kunyit is always ink.
 
 ### Neutral
-- **Cicak Grey** (`ground`): the sheet background; also the nav's active-section indicator on light.
+- **Studio Grey** (`ground`): the sheet background; also the nav's active-section indicator on light.
 - **Leaf White** (`ground-raised`): the nav pill surface on light and text on ink fields (round button, photo tiles).
 - **Ink** (`ink`): all primary text, 2px stat top-rules, the round arrow button, photo-tile backing and label knockouts.
 - **Ink Soft** (`ink-soft`): scrollbar thumb only.

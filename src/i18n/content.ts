@@ -30,8 +30,7 @@ const en = {
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
     caption: 'Ombak, Sekar and Rumah Napas, designed and built by MBC Studio.',
-    artAlt: 'Cicak, our yellow gecko mascot, waving hello.',
-  },
+      },
   services: {
     label: 'Services',
     title: 'What we do',
@@ -197,7 +196,6 @@ const en = {
       },
     ],
     own: 'You own it all: domain, code, design files and store accounts.',
-    bugs: 'We eat bugs for breakfast.',
   },
   careers: {
     meta: {
@@ -263,8 +261,7 @@ const id: Content = {
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
     caption: 'Ombak, Sekar dan Rumah Napas, didesain dan dibangun MBC Studio.',
-    artAlt: 'Cicak, maskot cicak kuning kami, melambaikan tangan.',
-  },
+      },
   services: {
     label: 'Layanan',
     title: 'Yang kami kerjakan',
@@ -430,7 +427,6 @@ const id: Content = {
       },
     ],
     own: 'Semuanya milik Anda: domain, kode, file desain dan akun store.',
-    bugs: 'Bug? Kami santap buat sarapan.',
   },
   careers: {
     meta: {

@@ -32,8 +32,8 @@ A design and development studio building bilingual (EN + ID) sites and apps for 
 
 ## Brand Commitments
 
-- Name: MBC Studio (renamed from Cicak Studio in December 2026). "MBC" is not an acronym: never spell it out or invent an expansion in copy. The mascot keeps its name, Cicak (the Indonesian house gecko).
-- Mascot: Cicak, a chibi marigold-yellow gecko, plush-toy cute, never creepy. Its story: it catches bugs (software bugs, drawn as a cute red error blob). Poses live in `public/mascot/`; source art in `assets-src/mascot/`.
+- Name: MBC Studio (renamed from Cicak Studio in December 2026). "MBC" is not an acronym: never spell it out or invent an expansion in copy.
+- No mascot on the home and work pages. The Cicak gecko was retired there in December 2026; those pages show the studio's own work (real screenshots of the sample sites) instead of illustrations or stock imagery. The careers page deliberately keeps its gecko illustrations.
 - No Bali or local positioning in studio copy: MBC Studio is a design and development studio, full stop. The location appears only as a contact or address fact (the footer `contact.place` line and contact details). Sample sites keep their own Bali settings.
 - Visual reference pinned by the owner: the "Mission / forge" landing page on Dribbble (light grey ground, heavy grotesk, one loud accent, dark closing section). Adapt, do not copy.
 

@@ -1,6 +1,5 @@
 ---
 import type { Content } from '../i18n/content';
-import { path } from '../data/site';
 
 interface Props {
   t: Content;
@@ -25,19 +24,12 @@ const p = t.process;
           <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
-          {i === p.steps.length - 1 && (
-            <img class="mascot m-wiggle bug" src={path('/mascot/bug.webp')} width="846" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          )}
         </li>
       ))}
     </ol>
 
     <div class="tail" data-reveal>
       <p class="own">{p.own}</p>
-      <p class="catch">
-        <img class="mascot m-bob net" src={path('/mascot/net.webp')} width="900" height="643" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <span>{p.bugs}</span>
-      </p>
     </div>
   </div>
 </section>
@@ -79,14 +71,6 @@ const p = t.process;
     color: var(--ink-soft);
   }
 
-  /* A small bug has landed on the last step; Cicak waits below with the net. */
-  .bug {
-    position: absolute;
-    top: -1.4rem;
-    right: 0;
-    width: 2.4rem;
-  }
-
   .tail {
     display: flex;
     flex-wrap: wrap;
@@ -103,19 +87,6 @@ const p = t.process;
     font-size: clamp(1.125rem, 1.6vw, 1.375rem);
     font-weight: 550;
     letter-spacing: -0.02em;
-  }
-
-  .catch {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .net {
-    flex: none;
-    width: clamp(5.5rem, 9vw, 8.5rem);
   }
 
   @media (min-width: 40rem) {
