@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 import type { Content } from '../i18n/content';
-import { path, pageHref, site, whatsappLink, type Page } from '../data/site';
+import { pageHref, site, whatsappLink, type Page } from '../data/site';
 
 interface Props {
   t: Content;
@@ -39,7 +39,6 @@ const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
     </div>
 
     <div class="rest" aria-hidden="true">
-      <img class="mascot m-breathe sleeper" src={path('/mascot/sleep.webp')} width="900" height="664" alt="" loading="lazy" decoding="async" />
       <svg class="giant" viewBox="0 0 1000 101" preserveAspectRatio="none" role="presentation"><text x="0" y="100" textLength="1000" lengthAdjust="spacingAndGlyphs">MBC STUDIO</text></svg>
     </div>
 
@@ -172,13 +171,9 @@ const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
     }
   }
 
-  /* Cicak asleep on top of a giant wordmark, closing the page. */
-  /* The sleeper is about 0.6 of its width tall; the top margin keeps it and its
-     "zzz" clear of the contact links above. */
+  /* A giant wordmark closes the page. */
   .rest {
-    --sleeper: clamp(6rem, 15vw, 13.5rem);
-    position: relative;
-    margin-top: calc(var(--sleeper) * 0.74 + clamp(1rem, 3svh, 2.5rem));
+    margin-top: clamp(3rem, 8svh, 6rem);
     user-select: none;
   }
 
@@ -195,14 +190,6 @@ const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
     font-size: 141px;
     font-weight: 700;
     fill: #2b2b2b;
-  }
-
-  /* Curled up on top of the letters, paws resting on the cap line. */
-  .sleeper {
-    position: absolute;
-    left: 31%;
-    bottom: calc(100% - var(--sleeper) * 0.03);
-    width: var(--sleeper);
   }
 
   .foot {

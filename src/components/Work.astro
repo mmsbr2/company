@@ -29,7 +29,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
                 <Icon name="arrow-right" />
               </a>
             </div>
-            <img class="mascot m-bob peek" src={path('/mascot/peek.webp')} width="506" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           </header>
         )}
         <article class="project" data-reveal>
@@ -58,26 +57,6 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 </section>
 
 <style>
-  /* Cicak peeks in from the right edge of the screen, level with the heading. */
-  .sec-head {
-    position: relative;
-  }
-
-  .peek {
-    display: none;
-    position: absolute;
-    top: 50%;
-    right: calc(-1 * var(--gutter) - max(0px, (100vw - 90rem) / 2));
-    width: clamp(5rem, 8vw, 7.5rem);
-    translate: 0 -50%;
-  }
-
-  @media (min-width: 48rem) {
-    .peek {
-      display: block;
-    }
-  }
-
   .all {
     display: inline-flex;
     align-items: center;

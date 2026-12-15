@@ -30,8 +30,7 @@ const en = {
     disciplinesLabel: 'Disciplines',
     disciplines: ['UI/UX design', 'Brand identity', 'Websites', 'Web apps', 'iOS & Android apps'],
     caption: 'Ombak, Sekar and Rumah Napas, designed and built by MBC Studio.',
-    artAlt: 'Cicak, our yellow gecko mascot, waving hello.',
-  },
+      },
   services: {
     label: 'Services',
     title: 'What we do',
@@ -197,7 +196,6 @@ const en = {
       },
     ],
     own: 'You own it all: domain, code, design files and store accounts.',
-    bugs: 'We eat bugs for breakfast.',
   },
   careers: {
     meta: {
@@ -207,7 +205,7 @@ const en = {
     label: 'Careers',
     title: 'Work with us',
     intro: 'MBC Studio is a small studio. We have no open roles right now, but we would like to meet good designers and developers early, so we know who to call when a project needs more hands.',
-    heroAlt: 'Illustration of Cicak, the studio’s yellow gecko mascot, working at a small desk with a laptop, sketches and a plant.',
+    heroAlt: 'A tidy desk: a tablet showing a simple layout, a notebook and pen, a cup and a yellow vase.',
     openLabel: 'Open roles',
     open: 'None right now. When a role opens, it will be listed here with what it pays and how long it runs.',
     whoLabel: 'Who we want to hear from',
@@ -263,8 +261,7 @@ const id: Content = {
     disciplinesLabel: 'Bidang',
     disciplines: ['Desain UI/UX', 'Identitas brand', 'Website', 'Aplikasi web', 'Aplikasi iOS & Android'],
     caption: 'Ombak, Sekar dan Rumah Napas, didesain dan dibangun MBC Studio.',
-    artAlt: 'Cicak, maskot cicak kuning kami, melambaikan tangan.',
-  },
+      },
   services: {
     label: 'Layanan',
     title: 'Yang kami kerjakan',
@@ -430,7 +427,6 @@ const id: Content = {
       },
     ],
     own: 'Semuanya milik Anda: domain, kode, file desain dan akun store.',
-    bugs: 'Bug? Kami santap buat sarapan.',
   },
   careers: {
     meta: {
@@ -440,7 +436,7 @@ const id: Content = {
     label: 'Karir',
     title: 'Kerja bareng kami',
     intro: 'MBC Studio adalah studio kecil. Saat ini belum ada lowongan, tapi kami ingin kenal desainer dan developer yang bagus lebih awal, supaya tahu siapa yang dihubungi saat sebuah proyek butuh tambahan tangan.',
-    heroAlt: 'Ilustrasi Cicak, maskot cicak kuning studio kami, bekerja di meja kecil dengan laptop, sketsa dan tanaman.',
+    heroAlt: 'Meja yang rapi: tablet dengan tata letak sederhana, buku catatan dan pena, cangkir, dan vas kuning.',
     openLabel: 'Lowongan',
     open: 'Belum ada saat ini. Kalau ada posisi terbuka, akan kami tulis di sini lengkap dengan bayaran dan lamanya.',
     whoLabel: 'Yang ingin kami kenal',
