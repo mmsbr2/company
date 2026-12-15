@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { Content, Sample } from '../i18n/content';
-import { path, pageHref } from '../data/site';
+import { path, shotSrcset, pageHref } from '../data/site';
 
 interface Props {
   t: Content;
@@ -35,10 +35,10 @@ const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
           <div class="shots">
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i></div>
-              <img src={path(`/home/${key}-desktop.webp`)} width="1200" height="717" alt={alt(w.desktopAlt, item.name)} loading="lazy" decoding="async" />
+              <img src={path(`/home/${key}-desktop.webp`)} srcset={shotSrcset(key, 'desktop')} sizes="(max-width: 63.99rem) 92vw, 55vw" width="1200" height="717" alt={alt(w.desktopAlt, item.name)} loading="lazy" decoding="async" />
             </div>
             <div class="phone">
-              <img src={path(`/home/${key}-phone.webp`)} width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading="lazy" decoding="async" />
+              <img src={path(`/home/${key}-phone.webp`)} srcset={shotSrcset(key, 'phone')} sizes="(max-width: 63.99rem) 28vw, 240px" width="520" height="1072" alt={alt(w.phoneAlt, item.name)} loading="lazy" decoding="async" />
             </div>
           </div>
           <div class="info">
