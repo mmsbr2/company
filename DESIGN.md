@@ -4,49 +4,49 @@ description: Poster-scaled, honest design and development studio; one grey sheet
 colors:
   ground: "#eeeeeb"
   ground-raised: "#fafaf8"
-  ink: "#121211"
+  ink: "#0d1424"
   ink-soft: "#2a2a28"
   muted: "#5c5c58"
   rule: "#d4d4cf"
   kunyit: "#ffb300"
   kunyit-hover: "#ffc233"
   kunyit-ink: "#3d2a00"
-  night: "#121211"
-  night-raised: "#1d1d1b"
-  night-rule: "#2e2e2b"
-  night-text: "#f4f4f1"
-  night-muted: "#a3a39e"
+  night: "#0b1a3a"
+  night-raised: "#142a57"
+  night-rule: "#26396b"
+  night-text: "#f3f5fa"
+  night-muted: "#a9b3cc"
 typography:
   display:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(3rem, 8.4vw, 7.75rem)"
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: "-0.045em"
   headline:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2.6rem, 6.4vw, 5.75rem)"
     fontWeight: 700
     lineHeight: 0.92
     letterSpacing: "-0.045em"
   title:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.375rem, 2.2vw, 1.75rem)"
     fontWeight: 650
     letterSpacing: "-0.03em"
   body:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "'ss01'"
   small:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 650
     letterSpacing: "0.08em"
@@ -104,7 +104,7 @@ components:
 
 **Creative North Star: "The Turmeric Poster"**
 
-One light grey sheet, rounded and inset from a near-black page, carries the whole story; a dark night ground closes it. Type does the shouting: Geist at heavy weight, tight tracking and sub-1 line height, set at poster scale and allowed to fill half a viewport. Everything else stays quiet so that a single turmeric accent (kunyit) can own whole fields rather than decorate edges.
+One light grey sheet, rounded and inset from a near-black page, carries the whole story; a dark night ground closes it. Type does the shouting: Schibsted Grotesk at heavy weight, tight tracking and sub-1 line height, set at poster scale and allowed to fill half a viewport. Everything else stays quiet so that a single turmeric accent (kunyit) can own whole fields rather than decorate edges.
 
 Density is low and rhythmic: generous section spacing, hairline rules dividing lists, and short notes set on the same row as a heading instead of labels above it. Depth is almost absent; the sheet edge, the dark close and the floating nav pill are the only layers. A giant, barely visible "MBC STUDIO" wordmark sits behind the opening and the close.
 
@@ -113,14 +113,14 @@ Form follows three registers: the sheet is softly rounded, interactive controls 
 **Key Characteristics:**
 - Neutral grey sheet on a near-black page, dark night section as the close.
 - One accent, kunyit, used as solid fields (cards, primary pill), never as tint or gradient.
-- Heavy, tight Geist display at poster scale; regular Geist body.
+- Heavy, tight Schibsted Grotesk display at poster scale; regular Schibsted Grotesk body.
 - Hairline rules and 2px ink top-rules structure content instead of boxes.
 - Pill and circle controls; square-cornered fields.
 - Giant faint "MBC STUDIO" wordmark behind the opening and the close.
 
 ## Colors
 
-A near-monochrome warm-grey system with one saturated turmeric accent.
+A white sheet with navy-black ink and a deep navy close, plus one saturated turmeric accent. Navy replaced pure black in December 2026: black with a large amber field read as a well-known adult-site palette, and navy reads as trust while sitting opposite kunyit on the colour wheel.
 
 ### Primary
 - **Kunyit Turmeric** (`kunyit`): the only accent. Fills the tall hero leaf card, the process card, the primary pill button, the nav WhatsApp pill, site-type tags, the wordmark dot and text selection. Hover lightens to **Kunyit Light** (`kunyit-hover`). Text on kunyit is always ink.
@@ -144,9 +144,9 @@ A near-monochrome warm-grey system with one saturated turmeric accent.
 
 ## Typography
 
-**Display Font:** Geist Variable (with ui-sans-serif, system-ui)
-**Body Font:** Geist Variable
-**Label Font:** Geist Variable, uppercase at small size
+**Display Font:** Schibsted Grotesk Variable (with ui-sans-serif, system-ui)
+**Body Font:** Schibsted Grotesk Variable
+**Label Font:** Schibsted Grotesk Variable, uppercase at small size
 
 **Character:** A single grotesk pushed to two extremes: compressed, heavy poster headlines against plain, regular reading text. Stylistic set `ss01` is on globally.
 

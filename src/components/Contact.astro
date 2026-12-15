@@ -16,7 +16,7 @@ const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
 <footer id="contact" class="contact on-night" aria-labelledby="contact-title">
   <div class="wrap screen">
     <div class="main">
-      <p class="label head">{c.label}</p>
+      <div class="head" aria-hidden="true"></div>
       <h2 id="contact-title" data-reveal>{c.title}</h2>
       <p class="text">{c.text}</p>
 
@@ -189,7 +189,7 @@ const other = pageHref(t.lang === 'en' ? 'id' : 'en', page);
     font-family: inherit;
     font-size: 141px;
     font-weight: 700;
-    fill: #2b2b2b;
+    fill: var(--night-raised);
   }
 
   .foot {
