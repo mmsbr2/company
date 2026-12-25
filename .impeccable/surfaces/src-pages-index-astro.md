@@ -12,7 +12,7 @@ The poster/"Mission forge" build described in DESIGN.md has been replaced by the
 
 Message: MBC Studio is a design and development studio. It does design (UI/UX, brand identity),
 websites, web apps and business systems, and iOS/Android apps. Primary action: WhatsApp
-(+62 896 8899 6068), with email (krismahadhika@gmail.com) as the second channel.
+(+62 896 8899 6068), with email (halo@mbcstudio.id) as the second channel.
 
 ## Hard rules
 

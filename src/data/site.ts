@@ -6,7 +6,7 @@ export const site = {
   // International format without "+" or spaces, for wa.me links.
   whatsapp: '6289688996068',
   whatsappDisplay: '+62 896 8899 6068',
-  email: 'krismahadhika@gmail.com',
+  email: 'halo@mbcstudio.id',
 };
 
 /** Root-relative path that respects the deploy base (e.g. /company on GitHub Pages). */
