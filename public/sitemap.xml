@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demo sites under /work/<name>/ are noindex, so they are left out. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mbcstudio.id/</loc></url>
+  <url><loc>https://mbcstudio.id/id/</loc></url>
+  <url><loc>https://mbcstudio.id/work/</loc></url>
+  <url><loc>https://mbcstudio.id/id/work/</loc></url>
+  <url><loc>https://mbcstudio.id/careers/</loc></url>
+  <url><loc>https://mbcstudio.id/id/karir/</loc></url>
+</urlset>
