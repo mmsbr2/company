@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/content';
+import type { ServiceKey } from '../i18n/services';
 
 // Business facts used by the home page and the sample-site banner.
 export const site = {
@@ -27,14 +28,26 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export type Page = 'home' | 'work' | 'careers';
+export type Page = 'home' | 'work' | 'careers' | ServiceKey;
 
-// Slugs per language; the Indonesian careers page lives at /id/karir/.
+// Slugs per language. Indonesian slugs use the words people search for.
 const slugs: Record<Page, Record<Lang, string>> = {
   home: { en: '/', id: '/' },
   work: { en: '/work/', id: '/work/' },
   careers: { en: '/careers/', id: '/karir/' },
+  design: { en: '/ui-ux-design/', id: '/jasa-desain-ui-ux/' },
+  website: { en: '/website-design/', id: '/jasa-pembuatan-website/' },
+  webapp: { en: '/web-app-development/', id: '/jasa-pembuatan-aplikasi-web/' },
+  mobile: { en: '/mobile-app-development/', id: '/jasa-pembuatan-aplikasi-mobile/' },
 };
+
+/** Every page of the studio's own site. */
+export const pages = Object.keys(slugs) as Page[];
+
+/** A page's slug without slashes, for dynamic routes. */
+export function pageSlug(lang: Lang, page: Page) {
+  return slugs[page][lang].replaceAll('/', '');
+}
 
 /** URL of one of the studio's own pages in the given language. */
 export function pageHref(lang: Lang, page: Page) {

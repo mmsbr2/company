@@ -1,6 +1,8 @@
 ---
 import type { Content } from '../i18n/content';
-import { path } from '../data/site';
+import { path, pageHref } from '../data/site';
+import { serviceKeys, servicesUi } from '../i18n/services';
+import Icon from './Icon.astro';
 
 interface Props {
   t: Content;
@@ -99,6 +101,10 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
           <div class="body">
             <p class="sub">{item.sub}</p>
             <p class="text">{item.text}</p>
+            <a class="more" href={pageHref(t.lang, serviceKeys[i])}>
+              {servicesUi[t.lang].more}<span class="sr-only">: {item.title}</span>
+              <Icon name="arrow-right" />
+            </a>
           </div>
           <ul class="list">
             {item.list.map((l) => <li>{l}</li>)}
@@ -358,6 +364,24 @@ const appLabel = `Ombak, ${a.place}: ${a.waves} ${a.size} ${a.unit}, ${a.period}
     max-width: 34rem;
     color: var(--ink-soft);
     font-size: 1.0625rem;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--kunyit);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .more :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
   }
 
   .list li {

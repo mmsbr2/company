@@ -8,10 +8,12 @@ import { path, pageHref, type Page } from '../data/site';
 interface Props {
   t: Content;
   page?: Page;
+  /** Title and description, for pages whose copy lives outside content.ts. */
+  meta?: Content['meta'];
 }
 
 const { t, page = 'home' } = Astro.props;
-const meta = page === 'work' ? t.workPage.meta : page === 'careers' ? t.careers.meta : t.meta;
+const meta = Astro.props.meta ?? (page === 'work' ? t.workPage.meta : page === 'careers' ? t.careers.meta : t.meta);
 const site = Astro.site ?? new URL('http://localhost/');
 const enUrl = new URL(pageHref('en', page), site).href;
 const idUrl = new URL(pageHref('id', page), site).href;

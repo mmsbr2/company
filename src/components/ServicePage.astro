@@ -1,0 +1,293 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+import { content, type Lang } from '../i18n/content';
+import { serviceKeys, servicePages, serviceSamples, servicesUi, type ServiceKey } from '../i18n/services';
+import { pageHref, path, shotSrcset, whatsappLink } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  service: ServiceKey;
+}
+const { lang, service } = Astro.props;
+const t = content[lang];
+const s = servicePages[lang][service];
+const ui = servicesUi[lang];
+const samples = serviceSamples[service] ?? [];
+const others = serviceKeys.filter((k) => k !== service);
+---
+
+<Base t={t} page={service} meta={s.meta}>
+  <a class="skip-link" href="#main">{t.skip}</a>
+  <Nav t={t} page={service} />
+  <main id="main">
+    <div class="wrap">
+      <header class="head">
+        <h1>{s.title}</h1>
+        <p class="intro">{s.intro}</p>
+        <p class="actions">
+          <a class="btn btn-primary" href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">
+            {t.hero.primary}
+            <Icon name="arrow-up-right" />
+          </a>
+          <a class="btn btn-ghost" href={pageHref(lang, 'work')}>
+            {t.hero.secondary}
+            <Icon name="arrow-right" />
+          </a>
+        </p>
+      </header>
+
+      <section class="block" aria-labelledby="gets-title">
+        <h2 id="gets-title">{ui.gets}</h2>
+        <ul class="pairs">
+          {s.gets.map((g) => (
+            <li>
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {samples.length > 0 && (
+        <section class="block" aria-labelledby="samples-title">
+          <h2 id="samples-title">{ui.samples}</h2>
+          <ul class="samples">
+            {samples.map((key) => (
+              <li>
+                <a href={path(`/work/${key}/`)}>
+                  <span class="browser">
+                    <span class="browser-bar"><i></i><i></i><i></i></span>
+                    <img src={path(`/home/${key}-desktop.webp`)} srcset={shotSrcset(key, 'desktop')} sizes="(max-width: 39.99rem) 92vw, 34vw" width="1200" height="717" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="name">{t.work.items[key].name}</span>
+                  <span class="kind">{t.work.items[key].kind}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="block" aria-labelledby="fits-title">
+        <h2 id="fits-title">{ui.fits}</h2>
+        <ul class="fits">
+          {s.fits.map((f) => <li>{f}</li>)}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="process-title">
+        <h2 id="process-title">{ui.process}</h2>
+        <ol class="pairs">
+          {t.process.steps.map((step, i) => (
+            <li>
+              <h3>{i + 1}. {step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="faq-title">
+        <h2 id="faq-title">{ui.faq}</h2>
+        <ul class="faq">
+          {s.faq.map((q) => (
+            <li>
+              <h3>{q.title}</h3>
+              <p>{q.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <nav class="block last" aria-labelledby="others-title">
+        <h2 id="others-title">{ui.others}</h2>
+        <ul class="others">
+          {others.map((k) => (
+            <li>
+              <a href={pageHref(lang, k)}>
+                {servicePages[lang][k].title}
+                <Icon name="arrow-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <Contact t={t} page={service} />
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(3rem, 10svh, 7rem);
+    padding-bottom: clamp(2.5rem, 7svh, 5rem);
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 8vw, 7rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .intro {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .block {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 6svh, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 56rem) {
+    .block {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .last {
+    padding-bottom: clamp(4rem, 12svh, 8rem);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .pairs,
+  .samples {
+    display: grid;
+    gap: 2rem clamp(1.6rem, 3.2vw, 3.2rem);
+  }
+
+  @media (min-width: 40rem) {
+    .pairs,
+    .samples {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  h3 + p {
+    max-width: 38rem;
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .samples a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .samples .browser {
+    display: block;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .samples a:hover .browser {
+    transform: translateY(-6px);
+  }
+
+  .name {
+    display: block;
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  .samples a:hover .name {
+    text-decoration: underline;
+    text-decoration-color: var(--kunyit);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .kind {
+    color: var(--muted);
+  }
+
+  .fits {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .fits li + li {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .faq {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .others a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 0.75rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .others li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .others a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--kunyit);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .others :global(svg) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .samples a:hover .browser {
+      transform: none;
+    }
+  }
+</style>
