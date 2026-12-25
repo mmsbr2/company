@@ -27,7 +27,7 @@ A design and development studio building bilingual (EN + ID) sites and apps for 
 
 - Primary action: WhatsApp chat with a prefilled message.
 - Site is bilingual: English at `/`, Indonesian at `/id/`.
-- Contact (in `src/data/site.ts`): WhatsApp +62 896 8899 6068, email halo@mbcstudio.id.
+- Contact (in `src/data/site.ts`): WhatsApp +62 812 2020 2204, email halo@mbcstudio.id.
 - The home page shows no prices, packages or costs.
 
 ## Brand Commitments

@@ -4,8 +4,8 @@ import type { Lang } from '../i18n/content';
 export const site = {
   name: 'MBC Studio',
   // International format without "+" or spaces, for wa.me links.
-  whatsapp: '6289688996068',
-  whatsappDisplay: '+62 896 8899 6068',
+  whatsapp: '6281220202204',
+  whatsappDisplay: '+62 812 2020 2204',
   email: 'halo@mbcstudio.id',
 };
 
