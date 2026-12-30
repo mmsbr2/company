@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'id';
 
-export type Sample = 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
+export type Sample = 'club' | 'villa' | 'surf' | 'yoga' | 'cafe' | 'kopi' | 'sekolah';
 
 const en = {
   lang: 'en' as Lang,
@@ -142,7 +142,7 @@ const en = {
   workPage: {
     meta: {
       title: 'Work · MBC Studio',
-      description: 'Websites designed and built by MBC Studio: a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
+      description: 'Websites designed and built by MBC Studio: a nightclub, a villa rental, a surf school, a yoga studio, a café, a coffee roaster and a kindergarten.',
     },
     label: 'Work',
     title: 'Our work',
@@ -158,6 +158,11 @@ const en = {
     desktopAlt: 'Desktop view of the {name} website',
     phoneAlt: 'Phone view of the {name} website',
     items: {
+      club: {
+        name: 'Levante',
+        kind: 'Nightclub',
+        text: 'One long night, from the opening film to sunrise. Line-up, set times and table booking.',
+      },
       villa: {
         name: 'Laras Villas',
         kind: 'Private villa rentals',
@@ -387,7 +392,7 @@ const id: Content = {
   workPage: {
     meta: {
       title: 'Karya · MBC Studio',
-      description: 'Website yang didesain dan dibangun MBC Studio: sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
+      description: 'Website yang didesain dan dibangun MBC Studio: club malam, sewa vila, sekolah surf, studio yoga, kafe, roastery kopi dan TK.',
     },
     label: 'Karya',
     title: 'Karya kami',
@@ -403,6 +408,11 @@ const id: Content = {
     desktopAlt: 'Tampilan desktop website {name}',
     phoneAlt: 'Tampilan ponsel website {name}',
     items: {
+      club: {
+        name: 'Levante',
+        kind: 'Club malam',
+        text: 'Satu malam penuh, dari video pembuka sampai matahari terbit. Line-up, jam main dan booking meja.',
+      },
       villa: {
         name: 'Laras Villas',
         kind: 'Sewa vila pribadi',

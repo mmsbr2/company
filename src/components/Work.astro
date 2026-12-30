@@ -1,21 +1,22 @@
 ---
 import Icon from './Icon.astro';
 import type { Content, Sample } from '../i18n/content';
-import { path, shotSrcset, pageHref } from '../data/site';
+import { path, sampleHref, shotSrcset, pageHref } from '../data/site';
 
 interface Props {
   t: Content;
 }
 const { t } = Astro.props;
 const w = t.work;
-const order: Sample[] = ['villa', 'surf', 'yoga', 'cafe', 'kopi', 'sekolah'];
+// Six on the home page; the work page lists them all.
+const order: Sample[] = ['club', 'villa', 'surf', 'yoga', 'kopi', 'sekolah'];
 const alt = (tpl: string, name: string) => tpl.replace('{name}', name);
 ---
 
 <section id="work" class="work" aria-labelledby="work-title">
   {order.map((key, i) => {
     const item = w.items[key];
-    const href = path(`/work/${key}/`);
+    const href = sampleHref(key);
     return (
       <div class="wrap fold">
         {i === 0 && (

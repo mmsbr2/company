@@ -24,6 +24,11 @@ export function shotSrcset(key: string, kind: 'desktop' | 'phone') {
   return `${path(`/home/${key}-${kind}-${small}.webp`)} ${small}w, ${path(`/home/${key}-${kind}.webp`)} ${full}w`;
 }
 
+/** The nightclub sample has its own short address; the others sit under /work/. */
+export function sampleHref(key: string) {
+  return path(key === 'club' ? '/club/' : `/work/${key}/`);
+}
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
