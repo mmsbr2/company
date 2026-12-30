@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
 import Services from './Services.astro';
+import Capabilities from './Capabilities.astro';
 import Work from './Work.astro';
 import Process from './Process.astro';
 import Contact from './Contact.astro';
@@ -20,6 +21,7 @@ const t = content[Astro.props.lang];
   <main id="main">
     <Hero t={t} />
     <Services t={t} />
+    <Capabilities t={t} />
     <Work t={t} />
     <Process t={t} />
   </main>

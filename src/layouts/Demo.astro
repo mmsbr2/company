@@ -10,8 +10,10 @@ interface Props {
   business: string;
   description: string;
   themeColor: string;
+  /** 1200x630 JPEG under public/, shown when the link is shared. */
+  shareImage?: string;
 }
-const { title, business, description, themeColor } = Astro.props;
+const { title, business, description, themeColor, shareImage } = Astro.props;
 const waText = `Hi MBC Studio, I saw the ${business} website you built and I'd like one like it.`;
 ---
 
@@ -24,6 +26,19 @@ const waText = `Hi MBC Studio, I saw the ${business} website you built and I'd l
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content={themeColor} />
+    {shareImage && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+        <meta property="og:image" content={new URL(path(shareImage), Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <link rel="icon" href={path('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

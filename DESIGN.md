@@ -231,3 +231,17 @@ Giant 700-weight "MBC STUDIO", -0.06em tracking, 0.75 line height, behind conten
 - **Don't** add shadows to cards, tiles or buttons; only the nav floats.
 - **Don't** round the kunyit fields or photo tiles.
 - **Don't** add a third ground between the grey sheet and the night close.
+
+## Exception: the club sample
+
+`/club/` is a fictional Bali nightclub, Levante, built on the same `Demo` shell as the sites under `/work/`, in English only. Its look is its own and none of it carries over to the studio pages.
+
+- **Idea:** the page is one night. It opens on midnight ink, cuts to first light at the reservation form and ends at sunrise. The cut is clean: an empty gradient band between the two read as a missing section. The header follows the ground it is over. In the close, LEVANTE rises from the sea horizon in silhouette as the page scrolls; with reduced motion it simply stands there.
+- **Wordmark:** LEVANTE in Playfair 300 (optical size 60), capitals, 0.02em tracking, ivory at night and ink by day. The subset `_playfair.woff2` and its OFL licence sit in `src/pages/club/`. Hero, header and close only.
+- **Type:** Albert Sans for everything else, 400 with 500 where needed, 350 for headings and 300 for artist names, sentence case, lining tabular figures. Five sizes: small 0.875rem, text 1rem, lead 1.25rem, section heading 1.5 to 2rem, artist name 2 to 2.375rem. After the wordmark, artist names are the largest text.
+- **Posters:** one series. Artist and sound at the bottom left, same size and margins on each; only the photo changes. On wide screens the next night headlines the rail at about twice the width.
+- **Colour:** ink `#0b0d12` and warm ivory `#f3eee4` by night; first light `#e6e2e0` running into the sky `#e2dad4` by day. No accent colour: photos and film carry all the warmth.
+- **Controls:** one main action per view, ivory with ink text on photos and ink with ivory text on light grounds; everything else is a hairline outline or underlined text. Form fields are square paper boxes with a full border, a label above and an example inside; bare hairlines did not read as a form; errors are one line below in `#8c2f2a`. Selected is an ink underline or a fine ink outline; sold out is greyed and says so. The studio bar and toast take the same treatment on this page.
+- **Copy:** plain club facts. Headings are one or two words.
+- **Structure:** full-screen film with the name centred, poster rail, running order by room, artist wall, venue, booth clip and gallery, working reservation form, visit, sunrise. Nights retire themselves by Bali time.
+- **Photos:** Unsplash stock, film clips from Pexels. Artists are invented, so their photos stay in silhouette, shadow or blur.

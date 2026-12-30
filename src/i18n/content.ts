@@ -122,6 +122,23 @@ const en = {
       },
     },
   },
+  // What the studio can build, not what it has delivered: keep the wording that way.
+  capabilities: {
+    label: 'Features',
+    title: 'Features we can build',
+    intro: 'Pick what your business needs. We scope it with you before any work starts.',
+    items: [
+      { title: 'Livestreaming', text: 'Broadcast an event, a class or a product launch on your own site.' },
+      { title: 'Online payments', text: 'QRIS, bank transfer, e-wallets and cards, with automatic receipts.' },
+      { title: 'Live booking', text: 'Customers see what is free right now and reserve it with a deposit.' },
+      { title: 'Tickets with QR', text: 'Sell tickets online and scan them at the door with a phone.' },
+      { title: 'AI assistant', text: 'Answers customer questions from your own business information.' },
+      { title: 'WhatsApp automation', text: 'Confirmations, reminders and invoices sent without anyone typing.' },
+      { title: 'Live maps', text: 'Follow couriers, drivers or a fleet as they move.' },
+      { title: 'AR product view', text: 'Shoppers place your product in their own room with their phone camera.' },
+    ],
+    club: 'Open our sample nightclub site',
+  },
   workPage: {
     meta: {
       title: 'Work · MBC Studio',
@@ -350,6 +367,22 @@ const id: Content = {
         tabs: ['Prakiraan', 'Spot', 'Kelas', 'Profil'],
       },
     },
+  },
+  capabilities: {
+    label: 'Fitur',
+    title: 'Fitur yang bisa kami bangun',
+    intro: 'Pilih yang bisnis Anda butuhkan. Lingkup kerjanya kita sepakati dulu sebelum mulai.',
+    items: [
+      { title: 'Livestreaming', text: 'Siarkan acara, kelas atau peluncuran produk di website Anda sendiri.' },
+      { title: 'Pembayaran online', text: 'QRIS, transfer bank, e-wallet dan kartu, bukti bayar terkirim otomatis.' },
+      { title: 'Booking langsung', text: 'Pelanggan lihat yang masih kosong saat itu juga, lalu pesan dengan DP.' },
+      { title: 'Tiket dengan QR', text: 'Jual tiket online, lalu pindai di pintu masuk pakai ponsel.' },
+      { title: 'Asisten AI', text: 'Menjawab pertanyaan pelanggan dari informasi bisnis Anda sendiri.' },
+      { title: 'WhatsApp otomatis', text: 'Konfirmasi, pengingat dan invoice terkirim tanpa diketik.' },
+      { title: 'Peta langsung', text: 'Pantau kurir, driver atau armada saat mereka bergerak.' },
+      { title: 'Produk dalam AR', text: 'Pembeli menaruh produk Anda di ruangannya lewat kamera ponsel.' },
+    ],
+    club: 'Buka contoh website club malam',
   },
   workPage: {
     meta: {

@@ -1,0 +1,2386 @@
+---
+import '@fontsource-variable/albert-sans';
+import Demo from '../../layouts/Demo.astro';
+import Icon from '../../components/Icon.astro';
+import { path, whatsappLink } from '../../data/site';
+
+// Levante is a fictional club. Photos are Unsplash stock and clips are Pexels stock, in public/work/club/.
+const file = (name: string) => path(`/work/club/${name}`);
+const pic = (name: string) => file(`${name}.webp`);
+
+const ZONE = 'Asia/Makassar';
+const HOUR = 3_600_000;
+
+interface Set {
+  act: string;
+  room: 'Main Room' | 'Terrace' | 'Pool';
+  from: string;
+  to: string;
+}
+interface Night {
+  id: string;
+  date: string;
+  /** Set when the night has a name of its own; otherwise the headliner is the title. */
+  title?: string;
+  headliner: string;
+  sound: string;
+  ticket: number;
+  tableRate: number;
+  guestList: boolean;
+  soldOut?: string[];
+  poster: string;
+  sets: Set[];
+}
+
+// Clock times before noon belong to the morning after `date`. The first set opens the doors.
+const nights: Night[] = [
+  {
+    id: 'nye', date: '2026-12-31', title: 'New Year’s Eve', headliner: 'Nerea Volk', sound: 'Melodic techno',
+    ticket: 1_500_000, tableRate: 2, guestList: false, soldOut: ['decks'], poster: 'nerea',
+    sets: [
+      { act: 'Raka Sunya', room: 'Terrace', from: '18:00', to: '20:30' },
+      { act: 'Lune Adair', room: 'Terrace', from: '20:30', to: '23:00' },
+      { act: 'Dario Vesk', room: 'Main Room', from: '22:00', to: '00:30' },
+      { act: 'Ilse Marrow', room: 'Main Room', from: '00:30', to: '03:00' },
+      { act: 'Nerea Volk', room: 'Main Room', from: '03:00', to: '06:30' },
+    ],
+  },
+  {
+    id: 'first-light', date: '2027-01-01', title: 'First Light', headliner: 'Raka Sunya', sound: 'Balearic and downtempo',
+    ticket: 350_000, tableRate: 1, guestList: true, poster: 'first',
+    sets: [
+      { act: 'Lune Adair', room: 'Pool', from: '14:00', to: '17:00' },
+      { act: 'Raka Sunya', room: 'Terrace', from: '17:00', to: '20:00' },
+      { act: 'Mirela Sand', room: 'Terrace', from: '20:00', to: '23:00' },
+    ],
+  },
+  {
+    id: 'dario', date: '2027-01-02', headliner: 'Dario Vesk', sound: 'House',
+    ticket: 450_000, tableRate: 1, guestList: true, poster: 'dario',
+    sets: [
+      { act: 'Raka Sunya', room: 'Terrace', from: '20:00', to: '23:00' },
+      { act: 'Odalys Crane', room: 'Main Room', from: '22:30', to: '01:00' },
+      { act: 'Dario Vesk', room: 'Main Room', from: '01:00', to: '04:00' },
+    ],
+  },
+  {
+    id: 'ilse', date: '2027-01-08', headliner: 'Ilse Marrow', sound: 'Minimal and deep techno',
+    ticket: 400_000, tableRate: 1, guestList: true, poster: 'ilse',
+    sets: [
+      { act: 'Lune Adair', room: 'Main Room', from: '21:00', to: '00:00' },
+      { act: 'Ilse Marrow', room: 'Main Room', from: '00:00', to: '04:00' },
+    ],
+  },
+  {
+    id: 'kaito', date: '2027-01-09', headliner: 'Kaito Renn', sound: 'Techno',
+    ticket: 500_000, tableRate: 1, guestList: true, poster: 'kaito',
+    sets: [
+      { act: 'Raka Sunya', room: 'Terrace', from: '20:00', to: '23:00' },
+      { act: 'Tomas Halvard', room: 'Main Room', from: '22:00', to: '01:00' },
+      { act: 'Kaito Renn', room: 'Main Room', from: '01:00', to: '04:00' },
+    ],
+  },
+  {
+    id: 'mirela', date: '2027-01-15', headliner: 'Mirela Sand', sound: 'Afro house',
+    ticket: 400_000, tableRate: 1, guestList: true, poster: 'mirela',
+    sets: [
+      { act: 'Raka Sunya', room: 'Terrace', from: '21:00', to: '23:30' },
+      { act: 'Mirela Sand', room: 'Main Room', from: '23:30', to: '04:00' },
+    ],
+  },
+  {
+    id: 'bastien', date: '2027-01-16', headliner: 'Bastien Okoro', sound: 'Disco and house',
+    ticket: 450_000, tableRate: 1, guestList: true, poster: 'bastien',
+    sets: [
+      { act: 'Lune Adair', room: 'Terrace', from: '20:00', to: '22:30' },
+      { act: 'Dario Vesk', room: 'Main Room', from: '22:00', to: '00:30' },
+      { act: 'Bastien Okoro', room: 'Main Room', from: '00:30', to: '04:00' },
+    ],
+  },
+  {
+    id: 'lune', date: '2027-01-22', headliner: 'Lune Adair', sound: 'Electronica',
+    ticket: 350_000, tableRate: 1, guestList: true, poster: 'lune',
+    sets: [
+      { act: 'Raka Sunya', room: 'Main Room', from: '21:00', to: '00:00' },
+      { act: 'Lune Adair', room: 'Main Room', from: '00:00', to: '04:00' },
+    ],
+  },
+  {
+    id: 'odalys', date: '2027-01-23', headliner: 'Odalys Crane', sound: 'Progressive house',
+    ticket: 450_000, tableRate: 1, guestList: true, poster: 'odalys',
+    sets: [
+      { act: 'Mirela Sand', room: 'Terrace', from: '20:00', to: '23:00' },
+      { act: 'Bastien Okoro', room: 'Main Room', from: '22:00', to: '01:00' },
+      { act: 'Odalys Crane', room: 'Main Room', from: '01:00', to: '04:00' },
+    ],
+  },
+  {
+    id: 'tomas', date: '2027-01-30', headliner: 'Tomas Halvard', sound: 'Hypnotic techno',
+    ticket: 450_000, tableRate: 1, guestList: true, poster: 'tomas',
+    sets: [
+      { act: 'Raka Sunya', room: 'Terrace', from: '20:00', to: '23:00' },
+      { act: 'Ilse Marrow', room: 'Main Room', from: '22:00', to: '01:00' },
+      { act: 'Tomas Halvard', room: 'Main Room', from: '01:00', to: '04:00' },
+    ],
+  },
+];
+
+const instant = (date: string, clock: string) =>
+  Date.parse(`${date}T${clock}:00+08:00`) + (Number(clock.slice(0, 2)) < 12 ? 24 * HOUR : 0);
+const part = (ms: number, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, ...options }).format(ms);
+const clock = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+};
+const idr = (n: number) => `IDR\u00a0${n.toLocaleString('en-US')}`;
+
+const programme = nights.map((n) => {
+  const start = Math.min(...n.sets.map((s) => instant(n.date, s.from)));
+  const end = Math.max(...n.sets.map((s) => instant(n.date, s.to)));
+  const share = (ms: number) => `${(((ms - start) / (end - start)) * 100).toFixed(3)}%`;
+  const opens = n.sets[0].from;
+  const closes = n.sets.at(-1)!.to;
+  // Names keep to one line when a list wraps.
+  const others = [...new Set(n.sets.map((s) => s.act).filter((a) => a !== n.headliner).reverse())];
+  return {
+    ...n,
+    start,
+    end,
+    name: n.title ?? n.headliner,
+    acts: (n.title ? [n.headliner, ...others] : others).map((a) => a.replace(' ', '\u00a0')),
+    weekday: part(start, { weekday: 'long' }),
+    day: part(start, { day: 'numeric' }),
+    month: part(start, { month: 'long' }),
+    opens: clock(opens),
+    hours: `${clock(opens)} to ${n.id === 'nye' ? 'sunrise' : clock(closes)}`,
+    rooms: [...new Set(n.sets.map((s) => s.room))].reverse(),
+    ticks: Array.from({ length: Math.floor((end - start) / HOUR / 2) + 1 }, (_, i) => {
+      const at = start + i * 2 * HOUR;
+      const label = clock(part(at, { hour: '2-digit', minute: '2-digit' }));
+      return { label: label === '12 am' ? 'Midnight' : label, left: share(at) };
+    }),
+    sets: n.sets.map((s) => ({
+      ...s,
+      left: share(instant(n.date, s.from)),
+      width: share(start + instant(n.date, s.to) - instant(n.date, s.from)),
+      lead: s.act === n.headliner,
+    })),
+  };
+});
+type Programmed = (typeof programme)[number];
+const next = programme[0];
+const longDate = (n: Programmed) => `${n.weekday} ${n.day} ${n.month}`;
+
+const artists = [
+  { name: 'Nerea Volk', sound: 'Melodic techno', photo: 'nerea' },
+  { name: 'Dario Vesk', sound: 'House', photo: 'dario' },
+  { name: 'Kaito Renn', sound: 'Techno', photo: 'kaito' },
+  { name: 'Odalys Crane', sound: 'Progressive house', photo: 'odalys' },
+  { name: 'Ilse Marrow', sound: 'Minimal and deep techno', photo: 'ilse' },
+  { name: 'Mirela Sand', sound: 'Afro house', photo: 'mirela' },
+  { name: 'Tomas Halvard', sound: 'Hypnotic techno', photo: 'tomas' },
+  { name: 'Bastien Okoro', sound: 'Disco and house', photo: 'bastien' },
+  { name: 'Lune Adair', sound: 'Electronica', photo: 'lune' },
+  { name: 'Raka Sunya', sound: 'Resident, Terrace', photo: 'raka' },
+].map((a) => ({ ...a, dates: programme.filter((n) => n.sets.some((s) => s.act === a.name)) }));
+
+const tables = [
+  { id: 'daybed', name: 'Pool daybed', seats: 4, spend: 4_000_000, photo: 'pool' },
+  { id: 'terrace', name: 'Terrace table', seats: 6, spend: 6_000_000, photo: 'terrace' },
+  { id: 'booth', name: 'Dance floor booth', seats: 10, spend: 15_000_000, photo: 'booth' },
+  { id: 'decks', name: 'Beside the decks', seats: 14, spend: 35_000_000, photo: 'decks' },
+];
+
+const gallery = [
+  { photo: 'confetti', alt: 'Confetti falling over a full dance floor', w: 1000, h: 1417 },
+  { photo: 'flash', alt: 'Three friends dancing, caught by a camera flash', w: 1200, h: 800 },
+  { photo: 'dance', alt: 'Women dancing with their hair flying', w: 1200, h: 800 },
+  { photo: 'ball', alt: 'People talking under a mirror ball', w: 900, h: 1200 },
+  { photo: 'djpool', alt: 'A DJ playing under string lights beside the pool', w: 800, h: 1000 },
+  { photo: 'bar', alt: 'Marble bar with lit shelves of bottles', w: 1200, h: 675 },
+  { photo: 'stripe', alt: 'Guests smiling on the dance floor', w: 900, h: 1200 },
+];
+
+const links = [
+  { href: '#nights', label: 'Upcoming' },
+  { href: '#times', label: 'Set times' },
+  { href: '#artists', label: 'Artists' },
+  { href: '#rooms', label: 'Venue' },
+  { href: '#visit', label: 'Visit' },
+];
+
+// What the page script needs to retire past nights and price a booking.
+const data = JSON.stringify({
+  nights: programme.map((n) => ({
+    id: n.id, start: n.start, end: n.end, name: n.name, acts: n.acts, sound: n.sound,
+    date: longDate(n), hours: n.hours, opens: n.opens, poster: pic(`poster-${n.poster}`),
+    ticket: n.ticket, tableRate: n.tableRate, guestList: n.guestList, soldOut: n.soldOut ?? [],
+  })),
+  tables: tables.map(({ id, name, seats, spend }) => ({ id, name, seats, spend })),
+}).replaceAll('<', '\\u003c');
+
+const wa = whatsappLink("Hi MBC Studio, I saw the Levante club site and I'd like one for my club.");
+---
+
+<Demo
+  title="Levante, Bali nightclub"
+  business="Levante"
+  description="Levante is a sample nightclub website designed and built by MBC Studio, with a programme, set times and table booking."
+  themeColor="#0b0d12"
+  shareImage="/work/club/share.jpg"
+>
+  <div class="levante" data-levante>
+    <header class="top" data-top>
+      <a class="wordmark" href="#top" aria-label="Levante, back to top">LEVANTE</a>
+      <nav aria-label="Main">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <a class="btn main" href="#book" data-live>Book</a>
+      <button class="menu-open" type="button" aria-haspopup="dialog" data-menu-open>Menu</button>
+    </header>
+
+    <dialog class="menu" aria-label="Menu" data-menu>
+      <button type="button" data-menu-close>Close</button>
+      <nav aria-label="Menu">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="#book" data-live>Book</a>
+      </nav>
+    </dialog>
+
+    <main id="top">
+      <section class="hero" data-hero aria-labelledby="hero-title">
+        <picture>
+          <source media="(max-width: 47.99rem)" srcset={pic('crowd-sm')} />
+          <img src={pic('crowd')} width="1280" height="720" alt="" fetchpriority="high" />
+        </picture>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-film data-wide={file('crowd.mp4')} data-tall={file('crowd-sm.mp4')}></video>
+
+        <h1 class="wordmark" id="hero-title" aria-label="Levante">LEVANTE</h1>
+
+        <div class="next">
+          <div>
+            <h2 data-next-name>{next.name}</h2>
+            <p class="when"><span data-next-date>{longDate(next)}</span>, <span data-next-hours>{next.hours}</span></p>
+          </div>
+          <div class="hero-actions" data-live>
+            <a class="btn main" href="#book" data-way="table">Book a table</a>
+          </div>
+        </div>
+        <button class="film-toggle" type="button" data-film-toggle hidden>Pause film</button>
+      </section>
+
+      <section class="nights" id="nights" aria-labelledby="nights-title">
+        <header class="row">
+          <h2 id="nights-title">Upcoming</h2>
+          <div class="rail-nav" data-live>
+            <button type="button" aria-label="Earlier nights" data-rail="-1"><Icon name="arrow-right" /></button>
+            <button type="button" aria-label="Later nights" data-rail="1"><Icon name="arrow-right" /></button>
+          </div>
+        </header>
+
+        <ul class="rail" tabindex="0" aria-labelledby="nights-title" data-rail-list>
+          {programme.map((n, i) => (
+            <li data-night={n.id}>
+              <a class="poster" href="#book" data-pick={n.id} aria-label={`Book ${n.name}, ${longDate(n)}`}>
+                <img src={pic(`poster-${n.poster}`)} width="800" height="1000" alt="" loading={i > 2 ? 'lazy' : 'eager'} />
+                <span class="ink" aria-hidden="true">
+                  <span class="name">{n.headliner}</span>
+                  <span>{n.sound}</span>
+                </span>
+              </a>
+              <div class="bill">
+                <h3>{longDate(n)}</h3>
+                <p>{n.title && `${n.title}, `}{n.hours}</p>
+                <p>Tickets {idr(n.ticket)}</p>
+              </div>
+              <p class="go">
+                <a href="#book" data-pick={n.id} data-way="ticket">Tickets<span class="sr"> for {n.name}</span></a>
+                <a href="#book" data-pick={n.id} data-way="table">Tables<span class="sr"> for {n.name}</span></a>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p class="over" data-over hidden>New dates soon.</p>
+      </section>
+
+      <section class="times" id="times" aria-labelledby="times-title" data-live>
+        <picture>
+          <source media="(max-width: 47.99rem)" srcset={pic('lasers-sm')} />
+          <img src={pic('lasers')} width="1920" height="1280" alt="" loading="lazy" />
+        </picture>
+        <div class="times-in">
+          <h2 id="times-title">Set times</h2>
+          <p class="countdown" data-countdown hidden></p>
+          {programme.map((n, i) => (
+            <div class="table" data-times={n.id} hidden={i > 0}>
+              <p class="times-night">{n.name}, {longDate(n)}</p>
+              <div class="grid" style={`--lanes:${n.rooms.length}`}>
+                <div class="ticks" aria-hidden="true">
+                  {n.ticks.map((t) => <span style={`left:${t.left}`}>{t.label}</span>)}
+                </div>
+                <ul class="lanes" aria-hidden="true">{n.rooms.map((r) => <li>{r}</li>)}</ul>
+                <ol>
+                  {n.sets.map((s) => (
+                    <li class:list={{ lead: s.lead }} style={`--left:${s.left};--width:${s.width};--lane:${n.rooms.indexOf(s.room)}`}>
+                      <span class="hours">{clock(s.from)} <span>to {s.lead && n.id === 'nye' ? 'sunrise' : clock(s.to)}</span></span>
+                      <b>{s.act}</b>
+                      <span class="room">{s.room}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="artists" id="artists" aria-labelledby="artists-title">
+        <h2 id="artists-title">Artists</h2>
+        <ul>
+          {artists.map((a) => (
+            <li>
+              <img src={pic(`poster-${a.photo}`)} class={a.photo} width="800" height="1000" alt="" loading="lazy" />
+              <div>
+                <h3>{a.name}</h3>
+                <p>{a.sound}</p>
+                <p class="dates">
+                  {a.dates.map((n) => (
+                    <a href="#book" data-night={n.id} data-pick={n.id} aria-label={`Book ${longDate(n)}`}>{n.day} {n.month.slice(0, 3)}</a>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+        <h2 id="rooms-title">Venue</h2>
+        <figure class="wide">
+          <picture>
+            <source media="(max-width: 47.99rem)" srcset={pic('room-sm')} />
+            <img src={pic('room')} width="1920" height="1087" alt="The Main Room with hands in the air under a ceiling of screens" loading="lazy" />
+          </picture>
+          <figcaption><h3>Main Room</h3><p>From 10 pm</p></figcaption>
+        </figure>
+        <figure>
+          <img src={pic('terrace')} width="1200" height="584" alt="Guests on the Terrace among palm trees after sunset" loading="lazy" />
+          <figcaption><h3>Terrace</h3><p>Dinner and sunset sets</p></figcaption>
+        </figure>
+        <figure>
+          <img src={pic('pool')} width="1200" height="800" alt="The lit pool at night with daybeds and palm trees" loading="lazy" />
+          <figcaption><h3>Pool</h3><p>Daybeds and bar service</p></figcaption>
+        </figure>
+      </section>
+
+      <section class="sets" aria-labelledby="sets-title">
+        <h2 id="sets-title">Gallery</h2>
+        <div class="player">
+          <video src={file('set.mp4')} poster={pic('set')} width="1120" height="630" muted loop playsinline preload="none" data-set></video>
+          <button type="button" data-set-play aria-label="Play the clip from the booth">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+          </button>
+          <p><b>Kaito Renn</b> Main Room, Saturday 12 December</p>
+        </div>
+        <ul class="gallery" aria-label="Photos from the club">
+          {gallery.map((g) => (
+            <li class={g.photo}><img src={pic(g.photo)} width={g.w} height={g.h} alt={g.alt} loading="lazy" /></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="book" data-day id="book" aria-labelledby="book-title" data-live>
+        <form data-book data-sample-action>
+          <div class="steps">
+            <h2 id="book-title">Reservations</h2>
+
+            <fieldset>
+              <legend>Night</legend>
+              <div class="picks">
+                {programme.map((n, i) => (
+                  <label data-night={n.id}>
+                    <input type="radio" name="night" value={n.id} checked={i === 0} />
+                    <span><img src={pic(`poster-${n.poster}`)} width="800" height="1000" alt="" loading="lazy" /><span class="d">{n.weekday.slice(0, 3)} {n.day} {n.month.slice(0, 3)}</span><b>{n.name}</b></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Entry</legend>
+              <div class="ways">
+                <label><input type="radio" name="way" value="table" checked /><span>Table</span></label>
+                <label><input type="radio" name="way" value="ticket" /><span>Tickets</span></label>
+                <label><input type="radio" name="way" value="list" /><span>Guest list</span></label>
+              </div>
+              <p class="hint" data-way-hint></p>
+            </fieldset>
+
+            <fieldset data-tables>
+              <legend>Table</legend>
+              <div class="tables">
+                {tables.map((t, i) => (
+                  <label>
+                    <input type="radio" name="table" value={t.id} checked={i === 0} />
+                    <span>
+                      <img src={pic(t.photo)} width="800" height="800" alt="" loading="lazy" />
+                      <span class="t"><b>{t.name}</b><span>Up to {t.seats} guests</span><span data-spend={t.id}>Minimum spend {idr(t.spend * next.tableRate)}</span></span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="who">
+              <div class="field guests">
+                <div class="label-row">
+                  <label for="guests">Guests</label>
+                  <span id="guests-limit" data-guest-limit>Up to 4</span>
+                </div>
+                <div class="line">
+                  <button type="button" aria-label="Fewer guests" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+                  <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="4" value="2" required aria-describedby="guests-limit" />
+                  <button type="button" aria-label="More guests" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+                </div>
+                <p class="sr" role="status" data-guest-status></p>
+              </div>
+              <div class="field">
+                <label for="name">Full name</label>
+                <input class="line" id="name" name="name" placeholder="Name for the booking" autocomplete="name" autocapitalize="words" required aria-describedby="name-error" />
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="phone">WhatsApp</label>
+                <input class="line" id="phone" name="phone" type="tel" inputmode="tel" placeholder="+62 812 3456 7890" autocomplete="tel" pattern={'[0-9+ \\-]{8,}'} required aria-describedby="phone-error" />
+                <p class="error" id="phone-error"></p>
+              </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="summary" aria-label="Your booking">
+            <img src={pic(`poster-${next.poster}`)} width="800" height="1000" alt="" loading="lazy" data-sum-poster />
+            <div>
+              <h3 data-sum-name>{next.name}</h3>
+              <p data-sum-date>{longDate(next)}, doors {next.opens}</p>
+              <dl>
+                <div><dt data-sum-kind>{tables[0].name}</dt><dd data-sum-guests>2 guests</dd></div>
+                <div class="total" aria-live="polite"><dt data-sum-label>Minimum spend</dt><dd data-sum-total>{idr(tables[0].spend * next.tableRate)}</dd></div>
+              </dl>
+              <button class="btn main" type="submit" data-sum-submit>Request this table</button>
+              <p class="hint" data-sum-note>The minimum spend covers entry and goes towards food and drinks.</p>
+            </div>
+          </aside>
+        </form>
+      </section>
+
+      <section class="visit" data-day id="visit" aria-labelledby="visit-title">
+        <h2 id="visit-title">Visit</h2>
+        <dl>
+          <div><dt>Where</dt><dd>Pererenan, on the west coast of Bali. Drop-off is at the Terrace gate.</dd></div>
+          <div><dt>Open</dt><dd>Fridays from 9 pm and Saturdays from 8 pm, until 4 am. Holiday hours are listed with each night.</dd></div>
+          <div><dt>At the door</dt><dd>21 and over, with photo ID. Smart dress. No swimwear, sportswear or flip-flops after 8 pm.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot-site" data-day>
+      <picture>
+        <source media="(max-width: 47.99rem)" srcset={pic('sunrise-sm')} />
+        <img src={pic('sunrise')} width="1920" height="1280" alt="" loading="lazy" />
+      </picture>
+      <div class="horizon" aria-hidden="true"><p class="wordmark">LEVANTE</p></div>
+      <div class="made">
+        <p>A sample site by MBC Studio.</p>
+        <a class="btn main" href={wa} target="_blank" rel="noopener">WhatsApp MBC Studio</a>
+      </div>
+    </footer>
+
+    <script is:inline type="application/json" data-programme set:html={data} />
+  </div>
+</Demo>
+
+<style>
+  /* Playfair, weight 300 at optical size 60 (OFL, licence alongside), cut to the
+     letters of the name. The wordmark only. */
+  @font-face {
+    font-family: 'Levante Wordmark';
+    src: url('./_playfair.woff2') format('woff2');
+    font-weight: 300;
+    font-display: block;
+  }
+
+  .levante {
+    --ink: #0b0d12;
+    --soft: #51555f;
+    --haze: #a9acb6;
+    /* First light, then the top of the sunrise photograph. */
+    --first: #e6e2e0;
+    --sky: #e2dad4;
+    --ivory: #f3eee4;
+    --line: #bfbab4;
+    --wrong: #8c2f2a;
+    /* The five sizes. Only the wordmark is larger. */
+    --small: 0.875rem;
+    --text: 1rem;
+    --lead: 1.25rem;
+    --head: clamp(1.5rem, 2.2vw, 2rem);
+    --name: clamp(2rem, 2.7vw, 2.375rem);
+    --gutter: clamp(1.125rem, 3.4vw, 3.25rem);
+    --section: clamp(4rem, 8.5vw, 7.5rem);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--ink);
+    color: var(--ink);
+    font-family: 'Albert Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text);
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.45;
+    accent-color: var(--ink);
+  }
+
+  .levante ::selection {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  [id] {
+    scroll-margin-top: 4rem;
+  }
+
+  h2,
+  h3 {
+    font-size: var(--head);
+    font-weight: 350;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  b {
+    font-weight: 500;
+  }
+
+  .wordmark {
+    font-family: 'Levante Wordmark', 'Times New Roman', serif;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.125rem;
+    padding: 0 2rem;
+    border: 1px solid transparent;
+    font-size: var(--text);
+    font-weight: 400;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.35s, border-color 0.35s, color 0.35s, opacity 0.35s, visibility 0.35s;
+  }
+
+  /* Ivory on photographs and ink; ink on the light grounds. */
+  .main {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+  .main:hover {
+    border-color: var(--ivory);
+    background: transparent;
+    color: var(--ivory);
+  }
+
+  .day .main,
+  .summary .main {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .day .main:hover,
+  .summary .main:hover {
+    border-color: var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* The studio bar and its toast, in the same quiet dress on this page only. */
+  :global(body .sample-bar .get),
+  :global(body .sample-toast.sample-toast.sample-toast a) {
+    border: 1px solid rgb(243 238 228 / 0.6);
+    border-radius: 0;
+    background: transparent;
+    color: #f3eee4;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  :global(body .sample-bar .get:hover),
+  :global(body .sample-toast.sample-toast.sample-toast a:hover) {
+    background: #f3eee4;
+    color: #0b0d12;
+  }
+
+  :global(body .sample-toast.sample-toast) {
+    border-radius: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    :global(body .sample-toast.sample-toast.sample-toast p) {
+      flex: 1 1 100%;
+    }
+  }
+
+  :global(body .sample-bar :focus-visible) {
+    outline-color: #f3eee4;
+  }
+
+  /* Header: clear over the film, then night, then first light with the page. */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    height: 4rem;
+    margin-bottom: -4rem;
+    padding: 0 var(--gutter);
+    color: #fff;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .top.solid {
+    background: var(--ink);
+    color: var(--ivory);
+    box-shadow: 0 1px 0 rgb(243 238 228 / 0.16);
+  }
+
+  .top.solid.day {
+    background: var(--first);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgb(11 13 18 / 0.14);
+  }
+
+  .top .wordmark {
+    margin-right: auto;
+    padding-block: 0.6rem;
+    font-size: 1.9rem;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  /* The name is already on the film; the header takes it over once the film has gone. */
+  .top:not(.solid) .wordmark,
+  .top:not(.solid) .btn {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .top nav {
+    display: none;
+    gap: clamp(1rem, 2.2vw, 2.1rem);
+  }
+
+  .top nav a {
+    padding-block: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+  }
+
+  .top nav a:hover {
+    text-decoration: underline;
+  }
+
+  .top .btn {
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+  }
+
+  .menu-open,
+  .menu > button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0 var(--gutter);
+    border: 0;
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .menu > button {
+    display: block;
+    height: 4rem;
+    margin-left: auto;
+  }
+
+  .menu nav {
+    display: grid;
+    margin-top: 1.5rem;
+  }
+
+  .menu nav a {
+    padding-block: 0.7rem;
+    font-size: var(--name);
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  /* Opening film */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(100svh - 2.5rem);
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .hero picture,
+  .hero img,
+  .hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero video {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+
+  .hero video.on {
+    opacity: 1;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(11 13 18 / 0.85), rgb(11 13 18 / 0.42) 34%);
+  }
+
+  .hero h1 {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    color: var(--ivory);
+  }
+
+  .hero h1,
+  .foot-site .wordmark {
+    margin-right: -0.02em;
+    font-size: 22.4vw;
+  }
+
+  .next {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+    padding: 0 var(--gutter) 1.25rem;
+  }
+
+  .hero h2 {
+    font-size: var(--text);
+    letter-spacing: 0;
+    line-height: inherit;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .film-toggle {
+    position: absolute;
+    top: 0.625rem;
+    left: var(--gutter);
+    z-index: 51;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--small);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    cursor: pointer;
+  }
+
+  /* Posters */
+  .nights {
+    color: var(--ivory);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+  }
+
+  .rail-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .rail-nav button {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 1px solid rgb(243 238 228 / 0.55);
+    background: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+
+  .rail-nav button:hover:not(:disabled) {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+  .rail-nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .rail-nav button:first-child :global(svg) {
+    transform: scaleX(-1);
+  }
+
+  .rail-nav :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .rail {
+    display: grid;
+    grid-auto-columns: min(76vw, 21.5rem);
+    grid-auto-flow: column;
+    gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    margin-top: 1.4rem;
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .rail > li {
+    position: relative;
+    scroll-snap-align: start;
+  }
+
+  .poster {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .poster img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .poster:hover img {
+    transform: scale(1.045);
+  }
+
+  /* One poster, ten photographs: artist and sound always in the same place. */
+  .ink {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.125rem;
+    background: linear-gradient(to top, rgb(11 13 18 / 0.85), rgb(11 13 18 / 0.45) 24%, transparent 50%);
+  }
+
+  .name,
+  .artists h3 {
+    font-size: var(--name);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .bill {
+    margin-top: 0.9rem;
+  }
+
+  .bill h3 {
+    margin-bottom: 0.25rem;
+    font-size: var(--lead);
+  }
+
+  .bill p {
+    color: var(--haze);
+  }
+
+  .go {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0.9rem;
+    border: 1px solid rgb(243 238 228 / 0.55);
+  }
+
+  .go a {
+    display: grid;
+    place-items: center;
+    min-height: 2.875rem;
+    font-size: var(--small);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .go a + a {
+    border-left: 1px solid rgb(243 238 228 / 0.55);
+  }
+
+  .go a:hover {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+  .over {
+    padding: 2rem var(--gutter) 0;
+    font-size: var(--lead);
+  }
+
+  /* Set times: a list on phones, a running order against the clock on wide screens. */
+  .times {
+    position: relative;
+    overflow: hidden;
+    background: #10144a;
+    color: #fff;
+  }
+
+  .times picture,
+  .times picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .times::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgb(11 13 30 / 0.94) 35%, rgb(11 13 30 / 0.68) 72%, rgb(11 13 30 / 0.15) 100%);
+  }
+
+  .times-in {
+    position: relative;
+    z-index: 1;
+    padding: clamp(11rem, 26vw, 22rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .countdown {
+    margin-top: 0.4rem;
+  }
+
+  .times-night {
+    margin-top: 0.2rem;
+  }
+
+  .ticks,
+  .lanes {
+    display: none;
+  }
+
+  .times ol {
+    margin-top: 1.5rem;
+  }
+
+  .times ol li {
+    display: grid;
+    grid-template-columns: 7.2rem 1fr;
+    align-items: baseline;
+    row-gap: 0.15rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid rgb(255 255 255 / 0.3);
+  }
+
+  .times ol b {
+    font-size: var(--lead);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .hours {
+    grid-row: span 2;
+    font-weight: 500;
+  }
+
+  .hours > span {
+    display: block;
+    font-size: var(--small);
+    font-weight: 400;
+  }
+
+  .room {
+    grid-column: 2;
+    font-size: var(--text);
+  }
+
+  .times ol .lead {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1rem var(--gutter);
+    border: 0;
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+  /* Artists */
+  .artists {
+    padding-top: var(--section);
+    color: var(--ivory);
+  }
+
+  .artists h2 {
+    padding-inline: var(--gutter);
+  }
+
+  .artists ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: clamp(1.5rem, 3vw, 2.75rem);
+    background: var(--ink);
+  }
+
+  .artists li {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .artists img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(1.45);
+    transition: filter 0.5s, transform 0.9s var(--ease);
+  }
+
+  /* Already bright enough to fight the name. */
+  .artists img.kaito {
+    filter: grayscale(1) brightness(0.85);
+  }
+
+  /* A pale photo: deepen it so the profile shows. */
+  .artists img.mirela {
+    filter: grayscale(1) contrast(1.9) brightness(0.95);
+  }
+
+  /* Two narrow columns: a smaller name on one line stays clear of the faces. */
+  @media (max-width: 47.99rem) {
+    .artists li {
+      aspect-ratio: 3 / 4;
+    }
+
+    .artists img {
+      object-position: 50% 0;
+    }
+
+    .artists h3 {
+      font-size: var(--lead);
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .artists li:hover img[class],
+  .artists li:focus-within img[class] {
+    filter: none;
+    transform: scale(1.04);
+  }
+
+  .artists li::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(to top, rgb(11 13 18 / 0.88), transparent);
+    pointer-events: none;
+  }
+
+  .artists li > div {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: clamp(0.8rem, 1.4vw, 1.4rem);
+  }
+
+  .artists p {
+    margin-top: 0.2rem;
+    font-size: var(--small);
+  }
+
+  .artists .dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.85rem;
+    margin-top: 0;
+  }
+
+  .dates a {
+    min-width: 2.75rem;
+    padding-block: 0.8rem;
+    font-weight: 500;
+    text-underline-offset: 0.3em;
+    white-space: nowrap;
+  }
+
+  /* The next three dates only; the script hides the ones that have passed. */
+  .dates a:nth-child(n + 4 of :not([hidden])) {
+    display: none;
+  }
+
+  .dates a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Rooms */
+  .rooms h2 {
+    grid-column: 1 / -1;
+    padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .rooms {
+    display: grid;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .rooms figure {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+  }
+
+  .rooms .wide {
+    aspect-ratio: 4 / 5;
+  }
+
+  .rooms img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rooms figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 6rem var(--gutter) 1.5rem;
+    background: linear-gradient(to top, rgb(11 13 18 / 0.9), transparent);
+  }
+
+  .rooms p {
+    max-width: 42ch;
+    margin-top: 0.4rem;
+  }
+
+  /* Booking */
+  .book {
+    padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0;
+    background: var(--first);
+  }
+
+  .book form {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .steps,
+  .steps > * {
+    min-width: 0;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    color: var(--soft);
+    font-size: var(--small);
+  }
+
+  .steps fieldset {
+    margin-top: 2.25rem;
+  }
+
+  .book input[type='radio'] {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .book label:has(input[type='radio']) {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .book label:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .book label:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  .picks {
+    display: grid;
+    grid-auto-columns: 9rem;
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 1.25rem;
+    overflow-x: auto;
+  }
+
+  /* A hairline to scroll by, in place of the default bar. */
+  .picks::-webkit-scrollbar {
+    height: 2px;
+  }
+
+  .picks::-webkit-scrollbar-track {
+    margin-inline: var(--gutter);
+    background: var(--line);
+  }
+
+  .picks::-webkit-scrollbar-thumb {
+    background: var(--ink);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .picks {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink) transparent;
+    }
+  }
+
+  .picks label > span {
+    display: block;
+    height: 100%;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .picks img {
+    width: 100%;
+    height: 7.5rem;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .picks .d,
+  .picks b {
+    display: block;
+    line-height: 1.3;
+  }
+
+  .picks .d {
+    margin-top: 0.7rem;
+    color: var(--soft);
+    font-size: var(--small);
+  }
+
+  .picks b {
+    font-weight: 400;
+  }
+
+  .picks input:checked + span,
+  .ways input:checked + span {
+    border-color: var(--ink);
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 30rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ways span {
+    display: grid;
+    place-items: center;
+    min-height: 3.125rem;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--soft);
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .ways input:checked + span,
+  .ways label:hover input:enabled + span {
+    color: var(--ink);
+  }
+
+  .ways input:disabled + span {
+    text-decoration: line-through;
+  }
+
+  .hint {
+    margin-top: 0.6rem;
+    color: var(--soft);
+    font-size: var(--text);
+  }
+
+  .hint:empty {
+    display: none;
+  }
+
+  .tables {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .tables label > span {
+    display: grid;
+    grid-template-columns: 6.75rem 1fr;
+    align-items: center;
+    border: 1px solid var(--line);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .tables label:hover input:enabled + span {
+    border-color: var(--soft);
+  }
+
+  .tables label input:checked + span {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .tables img {
+    width: 100%;
+    height: 100%;
+    min-height: 6.25rem;
+    padding: 2px;
+    object-fit: cover;
+  }
+
+  .t {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.8rem 1rem;
+    color: var(--soft);
+    font-size: var(--small);
+  }
+
+  .t b {
+    color: var(--ink);
+    font-size: var(--text);
+    font-weight: 400;
+  }
+
+  .tables input:disabled + span,
+  .tables input:disabled + span b {
+    color: var(--soft);
+  }
+
+  .tables input:disabled + span img {
+    filter: grayscale(1);
+    opacity: 0.4;
+  }
+
+  .who {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .field label {
+    font-size: var(--text);
+    font-weight: 500;
+  }
+
+  .label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .label-row span {
+    color: var(--soft);
+    font-size: var(--small);
+  }
+
+  /* Paper fields on the grey morning ground, so they read as places to write. */
+  .line {
+    width: 100%;
+    height: 3.5rem;
+    margin-top: 0.5rem;
+    border: 1px solid #85858a;
+    border-radius: 0;
+    background: #fdfcfa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input.line {
+    padding: 0 1rem;
+    font-size: 1.0625rem;
+  }
+
+  input.line::placeholder {
+    color: #6b6e77;
+    opacity: 1;
+  }
+
+  .line:hover {
+    border-color: var(--ink);
+  }
+
+  .line:focus,
+  .line:has(input:focus) {
+    border-color: var(--ink);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .line[aria-invalid='true'] {
+    border-color: var(--wrong);
+    box-shadow: inset 0 0 0 1px var(--wrong);
+  }
+
+  /* Autofill keeps the paper colour. */
+  .field input:autofill {
+    -webkit-text-fill-color: var(--ink);
+    transition: background-color 99999s;
+  }
+
+  .error {
+    margin-top: 0.6rem;
+    color: var(--wrong);
+    font-size: var(--small);
+  }
+
+  .error:empty {
+    display: none;
+  }
+
+  .guests .line {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr 3.5rem;
+  }
+
+  .guests input {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-inline: 1px solid var(--line);
+    border-radius: 0;
+    outline: none;
+    background: none;
+    font-size: var(--lead);
+    text-align: center;
+    appearance: textfield;
+  }
+
+  .guests input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  .guests button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+  }
+
+  .guests button:hover:not(:disabled) {
+    background: var(--first);
+  }
+
+  .guests button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -3px;
+  }
+
+  .guests button:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  .guests svg {
+    width: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: start;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1.25rem var(--gutter) 1.75rem;
+    gap: 0 1.1rem;
+    background: #f8f5f0;
+    color: var(--ink);
+  }
+
+  .summary img {
+    width: 100%;
+    height: auto;
+  }
+
+  .summary > div {
+    display: contents;
+  }
+
+  .summary h3 {
+    align-self: end;
+    font-size: var(--lead);
+  }
+
+  .summary img {
+    grid-row: 1 / span 2;
+  }
+
+  .summary h3 + p {
+    margin-top: 0.4rem;
+  }
+
+  .summary dl,
+  .summary .btn,
+  .summary .hint {
+    grid-column: 1 / -1;
+  }
+
+  .summary dl {
+    margin-top: 1.1rem;
+  }
+
+  .summary dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .summary .total dd {
+    font-size: var(--lead);
+    white-space: nowrap;
+  }
+
+  .summary .btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  /* Booth and gallery */
+  .sets {
+    padding-top: var(--section);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .sets h2 {
+    padding-inline: var(--gutter);
+  }
+
+  .player {
+    position: relative;
+    margin-top: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 46rem;
+    object-fit: cover;
+  }
+
+  .player button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .player svg {
+    width: clamp(4rem, 8vw, 6.5rem);
+    height: auto;
+    padding: 1.35rem;
+    border: 1px solid var(--ivory);
+    border-radius: 50%;
+    background: rgb(11 13 18 / 0.55);
+    fill: var(--ivory);
+    transition: opacity 0.35s, background-color 0.35s, fill 0.35s;
+  }
+
+  .player button:hover svg {
+    background: var(--ivory);
+    fill: var(--ink);
+  }
+
+  .player button.playing svg {
+    opacity: 0;
+  }
+
+  .player button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .player p {
+    padding: 0.85rem var(--gutter) 0;
+  }
+
+  .player b {
+    display: block;
+    font-weight: 500;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem;
+    margin-top: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .gallery li {
+    min-height: 0;
+  }
+
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery .confetti,
+  .gallery .ball,
+  .gallery .djpool,
+  .gallery .stripe {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery .flash,
+  .gallery .dance,
+  .gallery .bar {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery .flash {
+    order: -1;
+  }
+
+  .gallery .confetti,
+  .gallery .ball {
+    order: 0;
+  }
+
+  .gallery .dance {
+    order: 1;
+  }
+
+  .gallery .djpool,
+  .gallery .stripe {
+    order: 2;
+  }
+
+  .gallery .bar {
+    order: 3;
+  }
+
+  /* Visit and close */
+  .visit {
+    padding: var(--section) var(--gutter) clamp(3rem, 5vw, 4.5rem);
+    background: linear-gradient(var(--first), var(--sky));
+  }
+
+  .visit dl {
+    display: grid;
+    gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .visit dl div {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .visit dt {
+    font-weight: 500;
+  }
+
+  .visit dd {
+    max-width: 40ch;
+    margin-top: 0.5rem;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  /* The name sets over the film at the top of the page and rises here, in
+     silhouette. The horizon is 36.5% down both crops, so a matching object-position
+     keeps it 36.5% down the section at any size. */
+  .foot-site {
+    --horizon: 36.5%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: min(100svh, 62rem);
+    min-height: 36rem;
+    overflow: clip;
+    padding: 0 var(--gutter) clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--sky);
+    color: var(--ivory);
+    view-timeline: --dawn;
+  }
+
+  .foot-site picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% var(--horizon);
+    mask-image: linear-gradient(transparent, #000 16%);
+  }
+
+  .horizon {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: var(--horizon);
+    overflow: clip;
+    color: var(--ink);
+  }
+
+  /* Pull the line box down so the letters stand on the horizon. */
+  .horizon .wordmark {
+    margin-bottom: -0.2em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .horizon .wordmark {
+        animation: rise linear both;
+        animation-timeline: --dawn;
+        animation-range: entry 45% entry 98%;
+      }
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  .made {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    margin-top: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .made p {
+    max-width: 38ch;
+    font-size: var(--lead);
+    font-weight: 500;
+  }
+
+  @media (min-width: 48rem) {
+    .hero h1,
+    .foot-site .wordmark {
+      font-size: 19vw;
+    }
+
+    .next {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding-bottom: 2rem;
+    }
+
+    .hero-actions .btn {
+      width: auto;
+    }
+
+    .rail {
+      margin-top: 1.9rem;
+    }
+
+    /* Running order: one lane per room, each set as long as it plays. */
+    .grid {
+      position: relative;
+      height: calc(3rem + var(--lanes) * 7rem);
+      margin-top: 2.25rem;
+    }
+
+    .ticks {
+      position: absolute;
+      inset: 0 0 0 7.5rem;
+      display: block;
+    }
+
+    .ticks span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      padding-left: 0.5rem;
+      border-left: 1px solid rgb(255 255 255 / 0.32);
+      font-size: var(--text);
+        line-height: 1;
+      white-space: nowrap;
+    }
+
+    .lanes {
+      position: absolute;
+      inset: 2.5rem auto 0 0;
+      display: grid;
+      grid-auto-rows: 7rem;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .times ol {
+      position: absolute;
+      inset: 2.5rem 0 0 7.5rem;
+      margin: 0;
+    }
+
+    .times ol li,
+    .times ol .lead {
+      position: absolute;
+      top: calc(var(--lane) * 7rem);
+      left: var(--left);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: calc(var(--width) - 3px);
+      height: 6.5rem;
+      margin: 0;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid rgb(243 238 228 / 0.6);
+      background: rgb(11 13 30 / 0.82);
+      color: #fff;
+    }
+
+    .times ol .lead {
+      background: var(--ivory);
+      color: var(--ink);
+    }
+
+    .times ol b {
+      order: -1;
+    }
+
+    .times .hours > span {
+      display: inline;
+      font: inherit;
+    }
+
+    .room {
+      display: none;
+    }
+
+    /* The next night headlines the rail. */
+    .rail {
+      grid-auto-columns: auto;
+    }
+
+    .rail > li {
+      width: 19rem;
+    }
+
+    .rail > li:nth-child(1 of :not([hidden])) {
+      width: min(60vw, 42rem);
+    }
+
+    .poster img {
+      height: 27rem;
+      aspect-ratio: auto;
+      object-position: 50% 25%;
+    }
+
+    .artists li {
+      aspect-ratio: 5 / 4;
+    }
+
+    .artists img {
+      object-position: 50% 30%;
+    }
+
+    .rooms {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .rooms .wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 2 / 1;
+    }
+
+    .rooms figure {
+      aspect-ratio: 3 / 2;
+    }
+
+    .rooms figcaption {
+      padding-bottom: 2.5rem;
+    }
+
+    .tables {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tables label > span {
+      height: 100%;
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+
+    .tables img {
+      height: 11rem;
+    }
+
+    .t {
+      padding: 0.9rem 1rem 1.1rem;
+    }
+
+    .who {
+      grid-template-columns: 11.5rem 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: clamp(9rem, 17vw, 17rem);
+    }
+
+    .gallery li[class] {
+      order: 0;
+      aspect-ratio: auto;
+    }
+
+    .gallery .confetti {
+      grid-area: 1 / 1 / span 2 / span 4;
+    }
+
+    .gallery .flash {
+      grid-area: 1 / 5 / span 1 / span 5;
+    }
+
+    .gallery .dance {
+      grid-area: 2 / 5 / span 1 / span 5;
+    }
+
+    .gallery .ball {
+      grid-area: 1 / 10 / span 2 / span 3;
+    }
+
+    .gallery .djpool {
+      grid-area: 3 / 1 / span 1 / span 3;
+    }
+
+    .gallery .bar {
+      grid-area: 3 / 4 / span 1 / span 6;
+    }
+
+    .gallery .stripe {
+      grid-area: 3 / 10 / span 1 / span 3;
+    }
+
+    .visit dl {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .top nav {
+      display: flex;
+    }
+
+    .menu-open {
+      display: none;
+    }
+
+    .artists ul {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .artists li {
+      aspect-ratio: 4 / 5;
+    }
+
+    .book {
+      padding-bottom: var(--section);
+    }
+
+    .book form {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .picks::-webkit-scrollbar-track {
+      margin-inline: 0;
+    }
+
+    .picks {
+      grid-auto-columns: 9.5rem;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .summary {
+      position: sticky;
+      top: 5.25rem;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+
+    .summary img {
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+
+    .summary > div {
+      display: block;
+      padding: 1.4rem 1.4rem 1.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .levante *,
+    .levante *::before,
+    .levante *::after {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  interface Night {
+    id: string;
+    start: number;
+    end: number;
+    name: string;
+    acts: string[];
+    sound: string;
+    date: string;
+    hours: string;
+    opens: string;
+    poster: string;
+    ticket: number;
+    tableRate: number;
+    guestList: boolean;
+    soldOut: string[];
+  }
+  interface Table {
+    id: string;
+    name: string;
+    seats: number;
+    spend: number;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-levante]')!;
+  const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
+  const $$ = <T extends HTMLElement>(q: string) => [...root.querySelectorAll<T>(q)];
+  const { nights, tables }: { nights: Night[]; tables: Table[] } = JSON.parse($('[data-programme]').textContent!);
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const idr = (n: number) => `IDR\u00a0${n.toLocaleString('en-US')}`;
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  /* Booking */
+  const form = $<HTMLFormElement>('[data-book]');
+  const guests = form.elements.namedItem('guests') as HTMLInputElement;
+  const value = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
+  const radio = (name: string, v: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${v}"]`)!;
+
+  const price = () => {
+    const night = nights.find((n) => n.id === value('night')) ?? nights[0];
+
+    radio('way', 'list').disabled = !night.guestList;
+    if (!night.guestList && value('way') === 'list') radio('way', 'table').checked = true;
+    for (const t of tables) {
+      const gone = night.soldOut.includes(t.id);
+      radio('table', t.id).disabled = gone;
+      $(`[data-spend="${t.id}"]`).textContent = gone ? 'Sold out' : `Minimum spend ${idr(t.spend * night.tableRate)}`;
+    }
+    if (night.soldOut.includes(value('table'))) radio('table', tables.find((t) => !night.soldOut.includes(t.id))!.id).checked = true;
+
+    const way = value('way');
+    const table = tables.find((t) => t.id === value('table'))!;
+    const max = way === 'table' ? table.seats : way === 'ticket' ? 10 : 4;
+    const count = Math.min(max, Math.max(1, Math.round(Number(guests.value)) || 1));
+    guests.max = String(max);
+    guests.value = String(count);
+    $<HTMLButtonElement>('[data-step="-1"]').disabled = count <= 1;
+    $<HTMLButtonElement>('[data-step="1"]').disabled = count >= max;
+    $('[data-guest-limit]').textContent = `Up to ${max}`;
+    $('[data-guest-status]').textContent = `${plural(count, 'guest')}, up to ${max}`;
+    $('[data-tables]').hidden = way !== 'table';
+    $('[data-way-hint]').textContent = night.guestList ? '' : `The guest list is closed for ${night.name}.`;
+
+    const copy = {
+      table: { kind: table.name, label: 'Minimum spend', total: idr(table.spend * night.tableRate), go: 'Request this table', note: 'The minimum spend covers entry and goes towards food and drinks.' },
+      ticket: { kind: 'General entry', label: 'Total', total: idr(night.ticket * count), go: `Get ${plural(count, 'ticket')}`, note: 'Entry to every room until close.' },
+      list: { kind: 'Guest list', label: 'Entry', total: 'Free', go: 'Join the guest list', note: 'Free entry if you arrive before 11 pm.' },
+    }[way as 'table' | 'ticket' | 'list'];
+    $<HTMLImageElement>('[data-sum-poster]').src = night.poster;
+    $('[data-sum-name]').textContent = night.name;
+    $('[data-sum-date]').textContent = `${night.date}, doors ${night.opens.replace(' ', '\u00a0')}`;
+    $('[data-sum-kind]').textContent = copy.kind;
+    $('[data-sum-guests]').textContent = plural(count, 'guest');
+    $('[data-sum-label]').textContent = copy.label;
+    $('[data-sum-total]').textContent = copy.total;
+    $('[data-sum-submit]').textContent = copy.go;
+    $('[data-sum-note]').textContent = copy.note;
+  };
+
+  form.addEventListener('change', price);
+  // Errors sit under their field; without the script the browser's own checks still run.
+  form.noValidate = true;
+  const fields = $$<HTMLInputElement>('.field > input');
+  const check = (field: HTMLInputElement) => {
+    const { valid, valueMissing } = field.validity;
+    field.setAttribute('aria-invalid', String(!valid));
+    $(`#${field.id}-error`).textContent = valid
+      ? ''
+      : field.id === 'name'
+        ? 'Enter your full name.'
+        : valueMissing
+          ? 'Enter your WhatsApp number.'
+          : 'Enter at least 8 digits, numbers only.';
+    return valid;
+  };
+  for (const field of fields) field.addEventListener('input', () => field.ariaInvalid === 'true' && check(field));
+  // Caught on the way down, so the sample notice only answers a complete form.
+  root.addEventListener(
+    'submit',
+    (e) => {
+      const wrong = fields.filter((field) => !check(field));
+      if (!wrong.length) return;
+      e.preventDefault();
+      e.stopPropagation();
+      wrong[0].focus();
+    },
+    true,
+  );
+  form.addEventListener('submit', () => ($('[data-sum-note]').textContent = 'This is a sample site, so nothing was sent.'));
+  for (const b of $$<HTMLButtonElement>('[data-step]')) {
+    b.addEventListener('click', () => {
+      guests.value = String(Number(guests.value) + Number(b.dataset.step));
+      price();
+    });
+  }
+
+  // Every "book" link carries its night and way of entry into the form.
+  const reveal = (input: HTMLInputElement) => {
+    const list = input.closest<HTMLElement>('.picks')!;
+    const label = input.closest('label')!;
+    list.scrollLeft = label.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft);
+  };
+  root.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLElement>('a[data-pick], a[data-way]');
+    if (!link) return;
+    const night = radio('night', link.dataset.pick ?? current?.id ?? nights[0].id);
+    night.checked = true;
+    if (link.dataset.way) radio('way', link.dataset.way).checked = true;
+    price();
+    reveal(night);
+  });
+
+  /* Dates: retire nights that have ended and put the next one on the front. */
+  let current: Night | undefined;
+  const refresh = () => {
+    const now = Date.now();
+    const next = nights.find((n) => n.end > now);
+
+    for (const n of nights) if (n.end <= now) $$(`[data-night="${n.id}"]`).forEach((el) => (el.hidden = true));
+
+    if (!next) {
+      $$('[data-live]').forEach((el) => (el.hidden = true));
+      $('[data-over]').hidden = false;
+      $('[data-next-name]').textContent = 'New dates soon';
+      $('.when').hidden = true;
+      current = undefined;
+      return;
+    }
+
+    if (next !== current) {
+      current = next;
+      $('[data-next-date]').textContent = next.date;
+      $('[data-next-hours]').textContent = next.hours;
+      $('[data-next-name]').textContent = next.name;
+      $$('[data-times]').forEach((el) => (el.hidden = el.dataset.times !== next.id));
+      const chosen = nights.find((n) => n.id === value('night'));
+      if (!chosen || chosen.end <= now) radio('night', next.id).checked = true;
+      price();
+    }
+
+    const minutes = Math.ceil((next.start - now) / 60_000);
+    const countdown = $('[data-countdown]');
+    countdown.hidden = false;
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor((minutes % 1440) / 60);
+    countdown.textContent =
+      minutes <= 0
+        ? 'Doors are open'
+        : `Doors in ${[days && plural(days, 'day'), hours && plural(hours, 'hour'), !days && minutes % 60 && plural(minutes % 60, 'minute')].filter(Boolean).join(' ')}`;
+  };
+  refresh();
+  window.setInterval(refresh, 30_000);
+  document.addEventListener('visibilitychange', () => document.hidden || refresh());
+
+  /* Header and menu */
+  new IntersectionObserver(([e]) => $('[data-top]').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-55% 0px 0px' }).observe($('[data-hero]'));
+  const lit = new Set<Element>();
+  const daylight = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) lit[e.isIntersecting ? 'add' : 'delete'](e.target);
+      $('[data-top]').classList.toggle('day', lit.size > 0);
+    },
+    { rootMargin: '-66px 0px -88% 0px' },
+  );
+  $$('[data-day]').forEach((el) => daylight.observe(el));
+  const menu = $<HTMLDialogElement>('[data-menu]');
+  $('[data-menu-open]').addEventListener('click', () => menu.showModal());
+  $('[data-menu-close]').addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && menu.close());
+
+  /* Poster rail */
+  const rail = $('[data-rail-list]');
+  const arrows = $$<HTMLButtonElement>('[data-rail]');
+  const edges = () => {
+    arrows[0].disabled = rail.scrollLeft < 8;
+    arrows[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  };
+  for (const a of arrows) {
+    a.addEventListener('click', () => {
+      const card = rail.querySelector<HTMLElement>('li:not([hidden])')!.offsetWidth;
+      const step = Math.max(1, Math.floor(rail.clientWidth / card) - 1) * card;
+      rail.scrollBy({ left: Number(a.dataset.rail) * step, behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+  }
+  rail.addEventListener('scroll', edges, { passive: true });
+  window.addEventListener('resize', edges);
+  edges();
+
+  /* Opening film: phones get the upright cut, reduced motion keeps the still. */
+  const film = $<HTMLVideoElement>('[data-film]');
+  const filmToggle = $<HTMLButtonElement>('[data-film-toggle]');
+  const playFilm = () => {
+    if (!film.src) film.src = window.matchMedia('(max-width: 47.99rem)').matches ? film.dataset.tall! : film.dataset.wide!;
+    film.play().catch(() => {});
+  };
+  film.addEventListener('playing', () => {
+    film.classList.add('on');
+    filmToggle.hidden = false;
+    filmToggle.textContent = 'Pause film';
+  });
+  film.addEventListener('pause', () => (filmToggle.textContent = 'Play film'));
+  filmToggle.addEventListener('click', () => (film.paused ? playFilm() : film.pause()));
+  if (!calm.matches) playFilm();
+
+  /* Booth clip */
+  const clip = $<HTMLVideoElement>('[data-set]');
+  const play = $<HTMLButtonElement>('[data-set-play]');
+  play.addEventListener('click', () => (clip.paused ? clip.play().catch(() => {}) : clip.pause()));
+  for (const type of ['play', 'pause']) {
+    clip.addEventListener(type, () => {
+      play.classList.toggle('playing', !clip.paused);
+      play.setAttribute('aria-label', clip.paused ? 'Play the clip from the booth' : 'Pause the clip from the booth');
+    });
+  }
+
+  /* The running order fills in from doors to close, once, as it scrolls into view. */
+  const order = root.querySelector<HTMLElement>('[data-times]:not([hidden]) ol');
+  if (order && !calm.matches && window.matchMedia('(min-width: 48rem)').matches) {
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      [...order.children].forEach((li, i) =>
+        li.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], {
+          duration: 800,
+          delay: 200 + i * 160,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'backwards',
+        }),
+      );
+    });
+    seen.observe(order);
+  }
+</script>
